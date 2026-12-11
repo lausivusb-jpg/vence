@@ -277,7 +277,23 @@ details.texto-ley blockquote { white-space: pre-wrap; }
   border-radius: var(--radio); padding: 14px 16px; font-size: 15px;
 }
 
+/* variables, suspensiones e incidentes */
+.variables { background: #fbfaf7; border: 1px solid var(--linea); border-radius: var(--radio); padding: 6px 14px 14px; }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; margin-top: 12px; }
+.check input { margin-top: 3px; }
+.fila3 { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 10px; }
+.lista-simple { padding-left: 20px; margin: 6px 0; font-size: 14px; }
+.lista-simple li { margin: 8px 0; }
+.suspensiones { margin-top: 14px; }
+.plazo-caja.nivel-suspendido { background: #eef0f3; border-color: #d5d9e0; }
+.nivel-suspendido { border-left-color: #6b7280; }
+.nivel-suspendido .t-restan { color: #4b5563; }
+.fila-mini { display: inline-flex; gap: 6px; align-items: center; margin-left: 6px; }
+.fila-mini input { padding: 4px 6px; border: 1px solid var(--linea); border-radius: 8px; font: inherit; font-size: 13px; }
+.tipo-inc { font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
 @media (max-width: 640px) {
+  .fila3 { grid-template-columns: 1fr; }
   .barra { padding: 12px 16px; }
   .hoy { margin-left: 0; width: 100%; order: 3; }
   .tarjeta { flex-direction: column; }

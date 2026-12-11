@@ -82,7 +82,7 @@ const ACTUACIONES = [
   {
     id: 'sentencia',
     etiqueta: 'Sentencia',
-    patrones: [/se dicta sentencia/, /puntos? resolutivos?/, /r ?e ?s ?u ?e ?l ?v ?e ?:/, /la justicia de la union (?:no )?ampara y protege/, /se sobresee en el juicio/],
+    patrones: [/se dicta sentencia/, /puntos? resolutivos?/, /r ?e ?s ?u ?e ?l ?v ?e ?:/, /la justicia de la union (?:no )?ampara (?:y|ni) protege/, /se sobresee en el juicio/],
   },
   {
     id: 'alegatos',

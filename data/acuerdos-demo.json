@@ -1,0 +1,29 @@
+{
+  "nota": "Acuerdos FICTICIOS para probar el lector. No corresponden a ningún expediente real.",
+  "acuerdos": [
+    {
+      "id": "tfja-contestacion",
+      "etiqueta": "TFJA · contestación",
+      "asunto": "d-tfja-2",
+      "texto": "Ciudad de México, a diez de diciembre de dos mil veintiséis.\nAgréguese a sus autos el oficio de la autoridad demandada, por el que se tiene a la autoridad demandada produciendo contestación a la demanda en tiempo y forma. Con fundamento en la ley de la materia, se concede a la parte actora el término de diez días para ampliar su demanda. Notifíquese."
+    },
+    {
+      "id": "amparo-suspension",
+      "etiqueta": "Amparo · suspensión provisional",
+      "asunto": "d-amparo-admision",
+      "texto": "León, Guanajuato, a diez de diciembre de dos mil veintiséis.\nVista la demanda de amparo promovida por TALLER FICTICIO HERMANOS RUIZ, se niega la suspensión provisional solicitada, por las razones expuestas en el auto respectivo. Notifíquese."
+    },
+    {
+      "id": "jam-prevencion",
+      "etiqueta": "Juzgado de León · prevención",
+      "asunto": "d-jam-prevencion",
+      "texto": "León, Guanajuato, a nueve de diciembre de dos mil veintiséis.\nVisto el escrito de demanda, se previene a la parte actora para que dentro del término de cinco días aclare su demanda y exhiba el documento en que conste el acto impugnado, apercibida de que, de no hacerlo, se tendrá por no presentada. Notifíquese personalmente."
+    },
+    {
+      "id": "amparo-sentencia",
+      "etiqueta": "Amparo · sentencia",
+      "asunto": "d-amparo-admision",
+      "texto": "Por lo expuesto y fundado, se resuelve: PRIMERO. La Justicia de la Unión no ampara ni protege a la parte quejosa contra los actos reclamados. Notifíquese."
+    }
+  ]
+}
