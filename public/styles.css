@@ -363,6 +363,29 @@ blockquote {
 details.texto-ley summary { cursor: pointer; color: var(--enlace); font-size: var(--fs-sm); font-weight: 600; min-height: 32px; display: inline-flex; align-items: center; }
 details.texto-ley blockquote { white-space: pre-wrap; }
 
+/* a favor y en contra; opciones de actuación */
+.punto-lectura { margin-top: var(--s-6); }
+.punto-titulo { margin: 0; font-family: var(--fuente-titulo); font-size: 1.35rem; font-weight: 600; line-height: 1.25; }
+.comparacion-lecturas { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: var(--s-6); margin-top: var(--s-4); }
+.postura { border-top: 3px double var(--regla); padding-top: var(--s-3); }
+.postura-preventiva { border-top-color: var(--oro); }
+.postura-alternativa { border-top: 1px dashed var(--controvertido-texto); }
+.postura-sentido { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-secundario); }
+.postura-preventiva .postura-sentido { color: var(--oro-texto); }
+.postura-alternativa .postura-sentido { color: var(--controvertido-texto); }
+.postura-resumen { margin: var(--s-2) 0 0; font-size: var(--fs-sm); line-height: var(--lh-normal); }
+.fuentes-lectura { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
+.fuentes-lectura li { padding: var(--s-3) 0; border-top: 1px solid var(--regla); }
+.fuentes-lectura .pill { margin-right: var(--s-2); }
+.pill.clase-jurisprudencia, .pill.clase-precedente-obligatorio { color: var(--oro-texto); }
+.pill.clase-tesis-aislada { color: var(--texto-secundario); }
+.pill.clase-ley, .pill.clase-acuerdo { color: var(--plazo-texto); }
+.jugadas { list-style: none; margin: 0; padding: 0; counter-reset: jugada; }
+.jugada { counter-increment: jugada; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-4) 0; border-bottom: 1px solid var(--regla); }
+.jugada::before { content: counter(jugada); font-family: var(--fuente-titulo); font-size: var(--fs-2xl); font-weight: 500; line-height: 1; color: var(--oro-texto); text-align: right; }
+.jugada-situacion { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--texto-secundario); }
+.jugada-que { margin: var(--s-1) 0 0; font-size: var(--fs-base); font-weight: 500; }
+
 .historial { list-style: none; padding: 0; margin: 0; }
 .historial li { padding: var(--s-3) 0; border-bottom: 1px solid var(--regla); font-size: var(--fs-sm); }
 .historial .fecha { color: var(--oro-texto); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }

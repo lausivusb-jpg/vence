@@ -22,6 +22,7 @@ const estado = {
   lectura: null,
   abierto: null,
   presc: null,
+  lecturas: { puntos: [], jugadas: [] },
 };
 
 const $ = (sel, raiz = document) => raiz.querySelector(sel);
@@ -71,6 +72,11 @@ async function cargar() {
     estado.ia = (await obtener('/api/estado')).ia;
   } catch {
     estado.ia = false;
+  }
+  try {
+    estado.lecturas = await obtener('/data/lecturas.json');
+  } catch {
+    estado.lecturas = { puntos: [], jugadas: [] };
   }
   const guardado = localStorage.getItem(CLAVE);
   estado.asuntos = guardado ? JSON.parse(guardado) : sembrarDemo();
@@ -440,6 +446,55 @@ function plazoCaja(calc) {
   </div></div>`;
 }
 
+// ------------------------------------------------------------------ a favor y en contra; opciones de actuación
+
+/** ¿La regla de lecturas o la jugada aplica a este asunto? Por procedimiento, plazo o forma de notificación. */
+function aplicaA(regla, c, a) {
+  const ap = regla.aplica ?? {};
+  if (ap.procedimientos && !ap.procedimientos.includes(a.procedimiento)) return false;
+  if (ap.plazos && !ap.plazos.includes(a.plazo?.id)) return false;
+  if (ap.formas && !ap.formas.includes(c.principal?.forma?.id)) return false;
+  return true;
+}
+
+const CLASE_FUENTE = {
+  jurisprudencia: 'Jurisprudencia', 'precedente-obligatorio': 'Precedente obligatorio', 'tesis-aislada': 'Tesis aislada', ley: 'Ley', acuerdo: 'Acuerdo',
+};
+const SENTIDO_POSTURA = {
+  preventiva: 'Sostiene la fecha preventiva', alternativa: 'Sostiene la otra lectura', superado: 'Criterio superado', contexto: 'Para tener en cuenta',
+};
+
+function fuenteLecturaHtml(f) {
+  const cita = f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.cita)}</a>` : esc(f.cita);
+  return `<li><span class="pill clase-${esc(f.clase)}">${esc(CLASE_FUENTE[f.clase] ?? f.clase)}</span>
+    <span class="fuente">${cita}</span>
+    ${f.postura ? `<p class="ayuda">${esc(f.postura)}</p>` : ''}
+    ${f.texto ? `<details class="texto-ley"><summary>Ver el texto</summary><blockquote>${esc(f.texto)}</blockquote></details>` : ''}</li>`;
+}
+
+function lecturasHtml(a, c) {
+  const puntos = (estado.lecturas.puntos ?? []).filter((x) => aplicaA(x, c, a));
+  if (!puntos.length) return '';
+  return `<h3>A favor y en contra</h3>
+    <p class="ayuda">Sólo criterios y textos leídos y verificados en la fuente oficial: el Semanario Judicial por registro digital y la ley en su PDF oficial.</p>
+    ${puntos.map((x) => `<div class="punto-lectura">
+      <p class="punto-titulo">${esc(x.titulo)}</p>
+      <div class="comparacion-lecturas">${x.posturas.map((po) => `<div class="postura postura-${esc(po.sentido)}">
+        <p class="postura-sentido">${esc(SENTIDO_POSTURA[po.sentido] ?? po.sentido)}</p>
+        <p class="postura-resumen">${esc(po.resumen)}</p>
+        <ul class="fuentes-lectura">${po.fuentes.map(fuenteLecturaHtml).join('')}</ul></div>`).join('')}</div></div>`).join('')}`;
+}
+
+function jugadasHtml(a, c) {
+  const lista = (estado.lecturas.jugadas ?? []).filter((x) => aplicaA(x, c, a));
+  if (!lista.length) return '';
+  return `<h3>Opciones de actuación</h3>
+    <p class="ayuda">Puertas que deja la ley cuando el plazo aprieta. Cada una con su texto; ninguna garantiza recuperar un plazo vencido.</p>
+    <ol class="jugadas">${lista.map((j) => `<li class="jugada">
+      <div><p class="jugada-situacion">${esc(j.situacion)}</p><p class="jugada-que">${esc(j.jugada)}</p>
+      <ul class="fuentes-lectura">${j.fuentes.map(fuenteLecturaHtml).join('')}</ul></div></li>`).join('')}</ol>`;
+}
+
 // ------------------------------------------------------------------ detalle
 
 function variablesHtml(a, c) {
@@ -546,7 +601,9 @@ function abrirDetalle(id) {
     plazo = `${plazoCaja(c.principal)}
       ${variablesHtml(a, c)}
       <h3>La cuenta</h3>${cuentaHtml(c.principal)}
-      <h3>Fundamento</h3>${fundamentoHtml(c.principal)}`;
+      <h3>Fundamento</h3>${fundamentoHtml(c.principal)}
+      ${lecturasHtml(a, c)}
+      ${jugadasHtml(a, c)}`;
   }
 
   const historial = (a.historial ?? []).slice().reverse().map((h) => `

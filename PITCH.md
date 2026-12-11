@@ -11,13 +11,14 @@ Abre la demo en `http://localhost:4173/?hoy=2026-12-11` (o sin `?hoy` para usar 
 > «Desde 2023 cada Juzgado de Distrito toma su propia quincena de vacaciones. En León, el Cuarto descansa en diciembre y el Tercero en enero. Si tu calculadora supone que todos descansan en diciembre, te dice 11 de enero. En el Tercero, vence el 23 de diciembre. Llegas en enero y perdiste.»
 
 **[0:35–1:10] Demostración**
-1. Abro el asunto de *Comercializadora Ejemplo*: Juzgado Cuarto, **vence el 11 de enero**. Cambio el juzgado al Tercero: **23 de diciembre**. La cuenta enseña por qué, con el calendario oficial del Órgano de Administración Judicial enlazado.
+1. Abro el asunto de *Comercializadora Ejemplo*: el sello de término dice **«Vence el 11 · enero · 2027»** (Juzgado Cuarto). Cambio el juzgado al Tercero y el sello cambia a **23 de diciembre**. La cuenta enseña por qué: los días rayados son las vacaciones de cada juzgado, con el calendario oficial del Órgano de Administración Judicial enlazado.
 2. **Leer acuerdo** → «TFJA · contestación». Vence entiende la actuación, enseña la frase literal y propone la ampliación: **19 de enero de 2027**. El TFJA cerró del 14 de diciembre al 1 de enero (Acuerdo SS/2/2026) y la notificación por Boletín surte al segundo día hábil (art. 65): surte el 5 de enero. Si rige todavía el tercer día (transitorio Tercero), sería el 20, y Vence lo avisa.
 3. Enseño las variables: el **plazo doble** de León cuando el acto no dijo el medio de defensa; un **incidente** de nulidad de notificaciones que, al promoverse, **suspende el juicio**; la **suspensión «hasta un año»** por fallecimiento.
-4. **Prescripción y caducidad** → «crédito fiscal municipal en Guanajuato». Exigible desde el 14 de agosto de 2020, con un requerimiento de pago notificado el 20 de febrero de 2023: se consuma el **lunes 21 de febrero de 2028** (la interrupción reinicia los cinco años y el domingo 20 se recorre al día hábil siguiente).
+4. **Vista del cliente**: el mismo asunto, como lo ve el cliente. Es una carta del despacho: «Tenemos hasta el 11 de enero de 2027», en qué etapa va, qué días no trabaja el juzgado y qué necesitamos de él. Sin artículos ni jurisprudencia.
+5. **Prescripción y caducidad** → «crédito fiscal municipal en Guanajuato». Exigible desde el 14 de agosto de 2020, con un requerimiento de pago notificado el 20 de febrero de 2023: se consuma el **lunes 21 de febrero de 2028** (la interrupción reinicia los cinco años y el domingo 20 se recorre al día hábil siguiente).
 
 **[1:10–1:30] Cierre**
-> «Cada regla tiene su texto literal y su página en la fuente oficial; las pruebas no dejan entrar ninguna que no la tenga. Cuando la ley admite dos lecturas, Vence no adivina: te da la fecha segura y te enseña la otra. Es para el despacho que no se puede dar el lujo de perder un plazo.»
+> «Cada regla tiene su texto literal y su página en la fuente oficial; las pruebas no dejan entrar ninguna que no la tenga. Cuando la ley admite dos lecturas, Vence no adivina: te da la fecha preventiva y te enseña la otra. Es para el despacho que no se puede dar el lujo de perder un plazo.»
 
 ## Preguntas que nos pueden hacer
 
@@ -37,7 +38,10 @@ Cada regla se copió por script del PDF oficial y trae su página; la ventana *F
 Cada procedimiento es un conjunto de datos: etapas, plazos con su artículo, formas de cómputo, incidentes y el calendario del órgano. Agregar civil, laboral o penal es agregar datos verificados, no reescribir el motor.
 
 **¿Y los datos de los clientes?**
-Los asuntos viven en el navegador del despacho. Sólo el lector con IA envía el documento a Claude, y sólo si el despacho lo activa.
+Los asuntos viven en el navegador del despacho. Sólo el lector con IA envía el documento a Claude, y sólo si el despacho lo activa. La vista del cliente enseña únicamente su etapa, su fecha y lo que necesitamos de él. En producción, cada cliente entraría con un enlace con token por asunto, y el servidor le enviaría sólo esos campos.
+
+**¿Por qué se ve así?**
+Es la identidad del despacho (negro, oro y marfil) y la metáfora del oficio: el libro de gobierno y el expediente. El sistema de diseño lo trabajaron dos modelos: Astra (GPT-6.2) propuso; Carlos rechazó la primera versión por genérica; la segunda se careó con Astra sobre capturas reales, de 5/10 a 8/10. Cada contraste se verificó con la fórmula WCAG (`docs/sistema-de-diseno.md`).
 
 **¿Lo empezaron antes del hackathon?**
 No. El repositorio nace el día del arranque y el historial de commits lo muestra paso a paso. Trajimos lo que sabemos de litigio; el código, los datos y las reglas se escribieron y verificaron durante el evento.

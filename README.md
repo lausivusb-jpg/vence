@@ -1,6 +1,6 @@
 # Vence
 
-**Que no se te venza ningún plazo.** Tablero de plazos y etapas para el despacho litigante.
+**Que no se te venza ningún plazo.** La agenda de términos de Cruz Díaz Legal: plazos y etapas para el despacho litigante, y «Mi asunto», la vista pública para sus clientes.
 
 > Proyecto de hackathon, construido desde cero a partir del 11 de diciembre de 2026. Los asuntos y acuerdos de demostración son ficticios.
 
@@ -25,8 +25,10 @@ Hoy eso se hace a mano, en Excel o con calculadoras que dan una fecha sin enseñ
 | **Todas las variables** | Forma de notificación (en amparo: a una parte, a una autoridad o electrónica); el juzgado y sus vacaciones; plazo doble cuando el acto no indicó el medio de defensa; suspensiones del plazo (con su tope legal, por ejemplo «hasta un año»); interrupción por aclaración de sentencia; plazos en días hábiles, naturales, meses o años fecha a fecha; vencimiento en día inhábil que se recorre. |
 | **Incidentes** | Cada incidente con su plazo propio. Los que suspenden el juicio (nulidad de notificaciones en el TFJA y en los juzgados de León) detienen el plazo principal desde que se promueven y hasta que se resuelven. |
 | **Prescripción y caducidad** | Crédito fiscal federal (CFF 146: interrupciones, suspensiones y tope de diez años), caducidad de facultades (CFF 67), crédito fiscal municipal de Guanajuato (Ley Hacendaria Municipal 262-264), caducidad municipal (241) e inactividad procesal (CPJAEMG 262-IV). |
-| **Nunca adivina** | Cuando la ley admite dos lecturas o un dato no se pudo verificar, Vence te da la fecha segura: la más temprana para presentar, la más tardía para alegar una prescripción. Te dice también la otra fecha y por qué. |
-| **Tablero, cliente y calendario** | Qué vence hoy y qué cruza vacaciones; un mensaje en lenguaje sencillo para el cliente; el vencimiento en tu calendario (.ics) con recordatorios. |
+| **Nunca adivina** | Cuando la ley admite dos lecturas o un dato no se pudo verificar, Vence te da la **fecha preventiva**: la más temprana para presentar, la más tardía para alegar una prescripción. Te dice también la otra fecha y por qué. |
+| **Tablero y calendario** | La agenda de términos del despacho, ordenada por vencimiento: qué urge, qué cruza vacaciones, qué está suspendido. El vencimiento en tu calendario (.ics). |
+| **Mi asunto: la vista del cliente** | Una carta del despacho, en palabras llanas: «Tenemos hasta el 11 de enero de 2027», en qué etapa va, qué días no trabaja el juzgado, qué necesitamos de ti y qué estamos haciendo. Sin artículos ni jurisprudencia. |
+| **Ficha imprimible** | La ficha del vencimiento en A4: datos usados, la cuenta día por día, el fundamento con sus enlaces y un espacio para la validación del abogado responsable. |
 
 ## Procedimientos incluidos
 
@@ -47,6 +49,18 @@ Además, todas las reglas pasaron por un **careo con GPT-6.2**: seis errores rea
 
 `npm test` corre una **compuerta de datos**: falla si cualquier plazo, forma de cómputo, suspensión, incidente, día inhábil o regla de prescripción no trae artículo, texto literal, página y enlace a una fuente oficial.
 
+## Diseño: dos modelos y dos careos
+
+El sistema de diseño lo trabajamos Astra (GPT-6.2) y yo, con la identidad del despacho: negro, oro y marfil; Cormorant Garamond en lo editorial e Inter en los datos. La metáfora es el libro de gobierno y el expediente:
+- la agenda va en renglones;
+- el estado es un sello de oficialía;
+- la cuenta lleva rayados los días que no corren;
+- la firma visual es el **sello de término**.
+
+La primera versión (v1, de Astra) la rechazó Carlos por genérica. La v2 se careó con Astra sobre capturas reales: de 5/10 a 8/10, y se aplicaron sus doce correcciones.
+
+Cada razón de contraste se recalculó con la fórmula WCAG; todas las de texto pasan AA. El detalle está en `docs/sistema-de-diseno.md`.
+
 ## Cómo correrlo
 
 Requiere Node.js 20 o superior.
@@ -57,7 +71,7 @@ npm start        # http://localhost:4173
 npm test         # 39 pruebas: motor, variables, prescripción, lector, calendario y compuerta de datos
 ```
 
-Para fijar la fecha de la demostración: `http://localhost:4173/?hoy=2026-12-11`.
+Para fijar la fecha de la demostración: `http://localhost:4173/?hoy=2026-12-11`. La vista del cliente de un asunto: `http://localhost:4173/?cliente=d-amparo-revision`.
 
 ### Lector con IA (opcional)
 
@@ -83,11 +97,14 @@ Para probarlo hay un acuerdo **ficticio** en PDF en `public/demo/acuerdo-fictici
 - `src/prescripcion.js` — prescripción y caducidad con interrupciones, suspensiones y tope.
 - `src/lector.js` y `src/lector-ia.mjs` — lector de acuerdos por reglas y con IA.
 - `data/` — reglas, calendarios, prescripciones, asuntos y acuerdos ficticios.
-- `public/` — interfaz sin compilación.
+- `public/` — interfaz sin compilación: `tokens.css` (sistema de diseño), `styles.css` y `app.js`.
 
 Los asuntos se guardan en el navegador (localStorage). Sólo el lector con IA envía el documento a Claude, y sólo cuando está activado.
 
 ## Límites conocidos
+
+- «Mi asunto» lee los asuntos del mismo navegador para la demostración. En producción, cada cliente entra con un enlace con token por asunto, y el servidor le envía sólo los campos autorizados.
+- Las fuentes Inter y Cormorant se cargan de Google Fonts si hay red; sin red, Vence usa Segoe UI y Georgia. En producción conviene alojarlas en el propio servidor.
 
 - Es una herramienta de apoyo: el abogado confirma cada lectura y cada fecha.
 - Calendarios cargados: del TFJA, sus fines de semana y su cierre del 14 de diciembre de 2026 al 1 de enero de 2027; de los Juzgados de León, su segundo periodo de vacaciones de 2026; de los Juzgados de Distrito, la quincena de invierno de cada uno. Los calendarios de 2027 aún no se publican. Lo que no está cargado se cuenta como hábil, y la fecha sale antes, nunca después.
