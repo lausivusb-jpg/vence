@@ -141,7 +141,7 @@ function suspensionesDe(a, proc) {
 /** Calcula un plazo con todas sus variables. */
 function calcularUno({ a, proc, def, plazo, suspensiones = [] }) {
   const forma = formaDe(proc, def, plazo.forma);
-  const cal = estado.calendarios[a.calendario ?? def.calendario ?? proc.calendario];
+  const cal = estado.calendarios[def.calendario ?? a.calendario ?? proc.calendario];
   const mods = (def.modificadores ?? []).filter((m) => (plazo.modificadores ?? []).includes(m.id));
   const notificacion = plazo.interrupcion?.fecha ?? plazo.notificacion;
   const r = calcularConEscenarios({

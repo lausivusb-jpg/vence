@@ -131,6 +131,16 @@ test('datos: los asuntos de demostración son ficticios y calculan', () => {
   }
 });
 
+test('datos: la demanda de amparo no se suspende por las vacaciones de un juzgado', () => {
+  // Se presenta antes de que haya juzgado; los juzgados que no están de vacaciones cuentan de manera ordinaria.
+  for (const id of ['lamp-demanda', 'lamp-demanda-autoaplicativa']) {
+    assert.equal(reglas.plazos[id].calendario, 'pjf', `${id}: debe contarse con el calendario base de la Ley de Amparo`);
+  }
+  assert.ok(!calPorId.pjf.dias.some((r) => r.tipo === 'rango'), 'el calendario base del amparo no debe traer vacaciones de un juzgado');
+  assert.ok(calPorId['pjf-dic'].dias.some((r) => r.tipo === 'rango' && r.desde === '2026-12-16' && r.hasta === '2026-12-31'));
+  assert.ok(calPorId['pjf-ene'].dias.some((r) => r.tipo === 'rango' && r.desde === '2027-01-01' && r.hasta === '2027-01-15'));
+});
+
 test('datos: el lector reconoce cada acuerdo de ejemplo', () => {
   for (const e of acuerdos) {
     const r = leerAcuerdo(e.texto);

@@ -92,7 +92,9 @@
             }
           ]
         }
-      ]
+      ],
+      "calendario": "pjf",
+      "nota": "Este plazo se cuenta sólo con los días inhábiles de la Ley de Amparo: la demanda se presenta antes de que haya juzgado y, mientras unos juzgados están de vacaciones, en los demás los plazos corren de manera ordinaria (artículo 16 Decies del Acuerdo General del CJF de 07-09-2023)."
     },
     "lamp-demanda-autoaplicativa": {
       "actuacion": "Demanda de amparo contra una norma autoaplicativa",
@@ -123,7 +125,9 @@
             }
           ]
         }
-      ]
+      ],
+      "calendario": "pjf",
+      "nota": "Este plazo se cuenta sólo con los días inhábiles de la Ley de Amparo: la demanda se presenta antes de que haya juzgado y, mientras unos juzgados están de vacaciones, en los demás los plazos corren de manera ordinaria (artículo 16 Decies del Acuerdo General del CJF de 07-09-2023)."
     },
     "lamp-revision": {
       "actuacion": "Interponer el recurso de revisión",
