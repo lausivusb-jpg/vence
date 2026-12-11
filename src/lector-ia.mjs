@@ -235,7 +235,11 @@ ${claves}`;
     }
     return normalizar(extraerJson(envoltura.result ?? ''), 'claude-code', Object.keys(envoltura.modelUsage ?? {})[0] ?? 'claude-code');
   } finally {
-    await rm(carpeta, { recursive: true, force: true });
+    // En Windows, Claude Code puede soltar la carpeta un instante después de cerrar (EBUSY). La limpieza
+    // reintenta y, si aun así falla, no tumba la lectura: la carpeta temporal la limpia el sistema.
+    await rm(carpeta, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch((error) => {
+      console.warn(`No pude borrar la carpeta temporal ${carpeta}: ${error.code ?? error.message}`);
+    });
   }
 }
 
