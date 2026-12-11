@@ -55,15 +55,15 @@ Si no hay red, `tokens.css` cae en Georgia y Segoe UI sin romper la composición
 
 ## Componentes
 
-- **Banda negra**: sello «V», marca en versalitas con interletrado amplio y filete dorado inferior.
-- **Cifras**: cuatro números grandes en Cormorant, separados por reglas finas, como la cabecera de un periódico.
+- **Banda negra**: firma tipográfica «VENCE / CRUZ DÍAZ LEGAL» con doble regla asimétrica; las acciones van en el mismo renglón.
+- **Línea de fecha y cifras**: «León, Guanajuato · viernes 11 de diciembre de 2026» y cuatro cifras en Cormorant; la de atención inmediata, mayor.
 - **Renglón del libro de gobierno**: número de asiento, fecha grande (en oro, o en crítico si urge), cliente en Cormorant, actuación, órgano y expediente. Las notas llevan rombos dorados y el estado, un sello.
 - **Sello de estado**: rectángulo de 2 px de radio, borde y texto del color del estado, ícono SVG local y palabra en versalitas.
-- **Expediente**: panel con filete dorado, secciones numeradas en romano y la escalera de etapas también en romano, con la etapa actual subrayada en oro.
-- **Término**: doble filete dorado, «Presenta a más tardar el» y la fecha en Cormorant.
+- **Expediente**: hoja de pantalla completa. Las secciones van numeradas en romano al margen; las etapas, en 01, 02, 03, con la actual subrayada en oro.
+- **Sello de término** (firma visual): doble filete, el día grande, mes, año y día de la semana; coral si urge. Al lado, «Presenta a más tardar el» y la fecha completa.
 - **La cuenta**: un asiento por tramo. Lo inhábil va rayado a 135°; el vencimiento cierra con doble regla del color crítico.
 - **Cita literal**: el texto de la ley en Cormorant, con filete dorado de 1 px y enlace a la página del PDF oficial.
-- **Mi asunto (carta al cliente)**: sello «CD», saludo y el gesto de la portada del despacho («Tenemos hasta el / *11 de enero de 2027.*» en oro). Siguen los días que no cuentan, cuatro secciones en romano y la firma «Atentamente, Cruz Díaz Legal».
+- **Mi asunto (carta al cliente)**: firma tipográfica del despacho, saludo y el gesto de la portada del despacho («Tenemos hasta el / *11 de enero de 2027.*» en oro). Siguen los días que no cuentan, cuatro secciones en romano y la firma «Atentamente, Cruz Díaz Legal».
 - **Ficha imprimible**: datos utilizados, la cuenta, el fundamento y un espacio de validación profesional.
 
 ## Qué no hacer
@@ -77,4 +77,19 @@ Si no hay red, `tokens.css` cae en Georgia y Segoe UI sin romper la composición
 
 ## Careo de diseño v2 con Astra
 
-Pendiente de integrar: se registra aquí al aplicarse.
+Astra calificó la v1 con **5/10** («funcional, pero genérica») y la v2 con **8/10** («identidad reconocible y una buena metáfora visual»). Propuso correcciones con el cambio CSS exacto. Verifiqué con la fórmula los 8 contrastes que citó: los 8 coinciden, y el único que falla (oro claro sobre marfil, 1.69:1) ya no se usaba como texto en papel.
+
+| Propuesta de Astra | Veredicto | Qué se hizo |
+|---|---|---|
+| La retícula de fondo es el recurso más genérico | Aceptada | Se quitó; la geometría la dan las reglas del libro |
+| La banda parece barra de herramientas | Aceptada | Un solo renglón; la fecha pasa a línea de periódico: «León, Guanajuato · viernes…» |
+| Las cifras parecen tablero financiero | Aceptada | Sin divisiones verticales; la de atención inmediata manda (1.3fr, 3.75 rem); etiquetas en minúscula de oración |
+| El renglón necesita columnas permanentes | Aceptada | Asiento · fecha · asunto · sello alineado a la derecha |
+| El expediente sigue siendo un modal | Aceptada | Hoja de pantalla completa, con doble filete dorado bajo la cabecera |
+| Los romanos deben numerar el documento, no las etapas | Aceptada | Secciones en romano al margen; etapas en 01, 02, 03 |
+| La carta al cliente sigue siendo procesal | Aceptada | Frases llanas por actuación («pedir que un tribunal superior revise la decisión del juzgado»); «días de trabajo del juzgado» |
+| Los monogramas circulares son comunes | Aceptada | Firma tipográfica con doble regla asimétrica (100 % y 40 %) en la banda y la carta |
+| Demasiadas versalitas espaciadas | Aceptada en parte | Interletrado de 0.16 a 0.07 em; versalitas sólo en etiquetas cortas y sellos |
+| El rayado de inhábiles estorba la lectura | Aceptada | El rayado queda en una franja lateral de 10 px |
+| Botón dorado en lugar del verde azulado | Aceptada | Era ya la decisión de la v2; Astra retiró su propuesta de la v1 |
+| Firma visual: el **sello de término** | Aceptada | Doble filete, «Vence el» (o «Fecha preventiva» si hay dos lecturas), el día en Cormorant de 5 rem, mes, año y día de la semana. No aparece si el plazo está suspendido o faltan datos |

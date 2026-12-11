@@ -238,7 +238,7 @@ function calcularSeguro(a) {
 }
 
 function render() {
-  $('#hoy').innerHTML = `Hoy · <strong>${esc(fechaLarga(estado.hoy))}</strong>${estado.hoyFijado ? ' · fecha de demostración' : ''}`;
+  $('#hoy').innerHTML = `León, Guanajuato · <strong>${esc(fechaLarga(estado.hoy))}</strong>${estado.hoyFijado ? ' · fecha de demostración' : ''}`;
   const calculados = estado.asuntos.map((a) => ({ a, c: calcularSeguro(a) }));
   calculados.sort((x, y) => (x.c.vence ?? '9999').localeCompare(y.c.vence ?? '9999'));
 
@@ -247,10 +247,10 @@ function render() {
   const vacaciones = calculados.filter(({ c }) => c.cruzaVacaciones).length;
   const especiales = calculados.filter(({ c }) => c.principal?.r.difieren || c.nivel === 'suspendido' || c.principal?.suspendidoHoy || c.incidentes.length).length;
   $('#resumen').innerHTML = `
-    <div class="cifra nivel-urgente"><span class="cifra-n">${dosCifras(urgentes)}</span><span class="cifra-t">vencidos o con tres días hábiles o menos</span></div>
-    <div class="cifra nivel-pronto"><span class="cifra-n">${dosCifras(semana)}</span><span class="cifra-t">vencen en los próximos cinco días hábiles</span></div>
-    <div class="cifra"><span class="cifra-n">${dosCifras(vacaciones)}</span><span class="cifra-t">cruzan vacaciones del tribunal</span></div>
-    <div class="cifra" data-estado="controvertido"><span class="cifra-n">${dosCifras(especiales)}</span><span class="cifra-t">con suspensión, incidente o dos lecturas</span></div>`;
+    <div class="cifra nivel-urgente"><span class="cifra-n">${dosCifras(urgentes)}</span><span class="cifra-t">Atención inmediata: vencidos o con tres días hábiles o menos</span></div>
+    <div class="cifra nivel-pronto"><span class="cifra-n">${dosCifras(semana)}</span><span class="cifra-t">Vencen en los próximos cinco días hábiles</span></div>
+    <div class="cifra"><span class="cifra-n">${dosCifras(vacaciones)}</span><span class="cifra-t">Cruzan vacaciones del tribunal</span></div>
+    <div class="cifra" data-estado="controvertido"><span class="cifra-n">${dosCifras(especiales)}</span><span class="cifra-t">Requieren revisión: suspensión, incidente o dos lecturas</span></div>`;
 
   if (!calculados.length) {
     $('#lista').innerHTML = '<p class="vacio">No hay asuntos. Crea uno o lee un acuerdo.</p>';
@@ -425,13 +425,19 @@ function plazoCaja(calc) {
        <strong>${esc(fechaLarga(r.probable.vence))}</strong>. Vence te da la fecha preventiva: la más temprana.</div>`
     : '';
   const doble = calc.mods.length ? ` (${nombreDias(def)} × ${calc.mods.map((m) => m.multiplicar).join(' × ')})` : '';
-  return `<div class="plazo-caja nivel-${calc.nivel}">
+  const [anio, mes, dia] = calc.vence.split('-').map(Number);
+  const sello = `<div class="sello-termino" aria-hidden="true">
+      <span class="sello-termino__titulo">${r.difieren ? 'Fecha preventiva' : 'Vence el'}</span>
+      <time datetime="${esc(calc.vence)}"><strong>${dia}</strong><span>${MESES[mes - 1]} · ${anio}</span></time>
+      <span class="sello-termino__pie">${esc(nombreDia(calc.vence))}</span>
+    </div>`;
+  return `<div class="plazo-caja nivel-${calc.nivel}">${sello}<div class="plazo-texto">
     <p class="accion">${esc(def.actuacion)} <span>· ${esc(nombreDias(def, r.seguro.dias))}${esc(doble)}${def.quien ? ` · ${esc(def.quien)}` : ''}</span></p>
     <p class="vence">Presenta a más tardar el <strong>${esc(fechaLarga(calc.vence))}</strong></p>
     <p class="restan">${iconoNivel(calc.nivel)}${esc(textoRestantes(calc))}</p>
     ${r.seguro.avisos.map((t) => `<div class="duda">${esc(t)}</div>`).join('')}
     ${duda}
-  </div>`;
+  </div></div>`;
 }
 
 // ------------------------------------------------------------------ detalle
@@ -1113,13 +1119,30 @@ function pausasLlanas(calc) {
     .map((g) => ({ rango: rango(g.desde, g.hasta), motivo: g.principal?.motivo ?? 'días inhábiles' }));
 }
 
+/** La actuación, dicha como se la diríamos al cliente. Si no hay frase llana, se usa la del plazo. */
+function accionLlana(actuacion) {
+  const t = actuacion.toLowerCase();
+  if (t.includes('recurso de revisión')) return 'pedir que un tribunal superior revise la decisión del juzgado';
+  if (t.includes('cumplimiento')) return 'reclamar que la autoridad no ha cumplido la sentencia como debe';
+  if (t.includes('queja')) return 'presentar una queja contra esa decisión';
+  if (t.includes('ampliar la demanda')) return 'ampliar la demanda con lo que contestó la autoridad';
+  if (t.includes('alegatos')) return 'presentar nuestros argumentos finales';
+  if (t.includes('nulidad de notificaciones')) return 'impugnar una notificación mal hecha';
+  if (t.includes('reclamación')) return 'pedir que el propio tribunal revise esa decisión';
+  if (t.includes('recusar')) return 'pedir que el perito del tribunal sea apartado del asunto';
+  if (t.includes('aclaración')) return 'pedir que el juzgado aclare su sentencia';
+  if (t.includes('prevención')) return 'corregir lo que nos pidió el juzgado en la demanda';
+  if (t.startsWith('presentar la demanda') || t.includes('demanda de')) return 'presentar la demanda';
+  return actuacion.charAt(0).toLowerCase() + actuacion.slice(1);
+}
+
 function renderCliente(id) {
   document.body.classList.add('modo-cliente');
   const raiz = $('#vista-cliente');
   raiz.hidden = false;
   const a = buscarAsunto(id);
-  const barra = `<header class="c-barra"><span class="c-sello" aria-hidden="true">CD</span>
-    <div class="c-marca"><strong>Cruz Díaz Legal</strong><span>Mi asunto</span></div></header>`;
+  const barra = `<header class="c-barra"><div class="firma-marca">
+    <p class="firma-marca__nombre">Cruz Díaz Legal</p><p class="firma-marca__legal">Mi asunto</p></div></header>`;
   if (!a) {
     raiz.innerHTML = `${barra}<main class="c-hoja"><p class="c-texto">No encontramos este asunto. Pídele a tu abogado un enlace nuevo.</p></main>`;
     return;
@@ -1143,18 +1166,18 @@ function renderCliente(id) {
   let pausas = '';
   let haciendo;
   if (p?.vence) {
-    const accion = p.def.actuacion.charAt(0).toLowerCase() + p.def.actuacion.slice(1);
+    const accion = accionLlana(p.def.actuacion);
     const [anio, mes, dia] = p.vence.split('-').map(Number);
     const conAnio = anio !== Number(estado.hoy.slice(0, 4)) ? ` de ${anio}` : '';
     titulo = `Tenemos hasta el<em>${dia} de ${MESES[mes - 1]}${conAnio}.</em>`;
     lead = `Ese ${esc(nombreDia(p.vence))} vence el plazo para ${esc(accion)}. Nosotros nos encargamos.`;
-    let restan = `Faltan ${plural(p.restantes, 'día hábil', 'días hábiles')}`;
+    let restan = `Faltan ${plural(p.restantes, 'día de trabajo', 'días de trabajo')} del juzgado`;
     if (p.nivel === 'hoy') restan = 'La fecha límite es hoy';
     if (p.nivel === 'vencido') restan = 'Tu abogado te confirmará cómo quedó';
     sellos = `<span class="sello-estado nivel-${p.nivel}">${iconoNivel(p.nivel)}${esc(restan)}</span>`;
     if (p.r.difieren) sellos += `<span class="sello-estado" data-estado="controvertido">${icono('controvertido')}Trabajamos con la fecha más prudente</span>`;
     const lista = pausasLlanas(p).map((x) => `<li><strong>${esc(x.rango)}</strong> · ${esc(x.motivo)}</li>`).join('');
-    if (lista) pausas = `<div class="c-pausas"><p>Estos días no cuentan para el plazo</p><ul>${lista}</ul></div>`;
+    if (lista) pausas = `<div class="c-pausas"><p>El juzgado no trabaja estos días; no cuentan para el plazo</p><ul>${lista}</ul></div>`;
     haciendo = `Preparamos el escrito para ${esc(accion)}. Lo presentaremos antes de la fecha límite.`;
   } else if (p?.r.suspendido) {
     titulo = 'Por ahora, el plazo<em>está detenido.</em>';

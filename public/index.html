@@ -16,14 +16,10 @@
 </head>
 <body>
   <header class="barra banda-negra">
-    <div class="marca">
-      <span class="sello" aria-hidden="true">V</span>
-      <div>
-        <h1>Vence</h1>
-        <p>Cruz Díaz Legal · Agenda de términos</p>
-      </div>
+    <div class="marca firma-marca">
+      <h1 class="firma-marca__nombre">Vence</h1>
+      <p class="firma-marca__legal">Cruz Díaz Legal</p>
     </div>
-    <div class="hoy" id="hoy"></div>
     <nav class="acciones" aria-label="Acciones">
       <button class="btn primario" data-accion="leer">Leer acuerdo</button>
       <button class="btn" data-accion="nuevo">Nuevo asunto</button>
@@ -34,6 +30,7 @@
   </header>
 
   <main>
+    <p class="dateline" id="hoy"></p>
     <section id="resumen" class="resumen" aria-label="Resumen"></section>
     <section id="lista" class="lista" aria-label="Asuntos"></section>
     <p class="pie">
