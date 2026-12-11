@@ -1,0 +1,127 @@
+/* Vence · sistema de diseño v2 (Cruz Díaz Legal)
+   Identidad: negro, oro y marfil del despacho; Cormorant Garamond en lo editorial, Inter en los datos.
+   Tema por omisión: «noche» (negro y oro). [data-tema="papel"] en <html>: marfil, tinta y oro legible.
+   Los estados semánticos y los neutros son los que propuso Astra (GPT-6.2); Laishamon recalculó cada
+   razón de contraste con la fórmula WCAG 2.x (docs/sistema-de-diseno.md). */
+
+:root {
+  color-scheme: dark;
+
+  /* Neutros (noche) */
+  --fondo: #07070A;
+  --reticula: rgb(216 188 94 / 5%);   /* retícula del despacho: decorativa */
+  --superficie: #0F0F13;
+  --superficie-elevada: #17171C;
+  --renglon-hover: #121217;
+  --borde: #777A83;                    /* bordes de control: 4.69:1 */
+  --regla: #2A2A31;                    /* reglas finas: decorativas */
+  --regla-oro: rgb(216 188 94 / 38%);  /* filete dorado: decorativo */
+  --texto: #F6F4EE;
+  --texto-secundario: #C5C2B9;
+
+  /* Marca */
+  --oro: #D8BC5E;                      /* sobre negro: 10.80:1, sirve para texto */
+  --oro-profundo: #C9A227;
+  --oro-texto: #D8BC5E;
+
+  /* Acción: el oro manda */
+  --accion: #D8BC5E;
+  --accion-hover: #E6CF84;
+  --accion-texto: #07070A;
+  --enlace: #E6CF84;
+  --foco: #D8BC5E;
+
+  /* Estados (noche) */
+  --critico-texto: #DD806F;       --critico-fondo: #3D201D;
+  --proximo-texto: #F6D17B;       --proximo-fondo: #382B15;
+  --plazo-texto: #AAEDD7;         --plazo-fondo: #14372E;
+  --suspendido-texto: #A4AAB6;    --suspendido-fondo: #303541;
+  --controvertido-texto: #EBA3C5; --controvertido-fondo: #422333;
+  --insuficiente-texto: #D0BCF8;  --insuficiente-fondo: #30263F;
+  --info-texto: #D3EEFB;          --info-fondo: #183341;
+
+  /* Tipografía */
+  --fuente-titulo: "Cormorant Garamond", "Cormorant", Garamond, Georgia, "Times New Roman", serif;
+  --fuente-texto: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.75rem;
+  --fs-4xl: 3.75rem;
+  --lh-compacto: 1.15;
+  --lh-normal: 1.5;
+  --lh-lectura: 1.65;
+  --versalitas: 0.16em;               /* interletrado de las etiquetas en versalitas */
+
+  /* Espaciado: base 4 px */
+  --s-1: 0.25rem; --s-2: 0.5rem; --s-3: 0.75rem; --s-4: 1rem; --s-5: 1.25rem;
+  --s-6: 1.5rem; --s-8: 2rem; --s-10: 2.5rem; --s-12: 3rem; --s-16: 4rem;
+
+  /* Geometría: esquinas rectas, reglas finas */
+  --radio: 2px;
+  --control-min: 44px;
+  --foco-ancho: 2px;
+  --foco-separacion: 3px;
+
+  /* Movimiento */
+  --mov-rapido: 140ms;
+  --mov-easing: cubic-bezier(.2, .8, .2, 1);
+
+  /* Anchos */
+  --ancho-tablero: 1180px;
+  --ancho-carta: 760px;
+  --ancho-lectura: 68ch;
+}
+
+[data-tema="papel"] {
+  color-scheme: light;
+
+  --fondo: #F6F4EE;
+  --reticula: rgb(118 89 10 / 6%);
+  --superficie: #FBF9F4;
+  --superficie-elevada: #FFFFFF;
+  --renglon-hover: #EFEBE0;
+  --borde: #807B70;
+  --regla: #D9D3C4;
+  --regla-oro: rgb(201 162 39 / 60%);
+  --texto: #17171C;
+  --texto-secundario: #54534E;
+
+  --oro: #C9A227;                      /* sobre marfil sólo decorativo: 2.20:1 */
+  --oro-profundo: #C9A227;
+  --oro-texto: #76590A;                /* oro legible: 5.96:1 */
+
+  --accion: #17171C;
+  --accion-hover: #000000;
+  --accion-texto: #F6F4EE;
+  --enlace: #76590A;
+  --foco: #76590A;
+
+  --critico-texto: #6E2119;       --critico-fondo: #FCE7E2;
+  --proximo-texto: #80500B;       --proximo-fondo: #FFF0CB;
+  --plazo-texto: #266E62;         --plazo-fondo: #E2F3EE;
+  --suspendido-texto: #444853;    --suspendido-fondo: #E5E7EC;
+  --controvertido-texto: #893552; --controvertido-fondo: #F8E6ED;
+  --insuficiente-texto: #2F2746;  --insuficiente-fondo: #EFEAF9;
+  --info-texto: #317289;          --info-fondo: #E5F2FA;
+}
+
+/* La banda superior es siempre negra con oro, en los dos temas */
+.banda-negra {
+  --texto: #F6F4EE;
+  --texto-secundario: #C5C2B9;
+  --accion: #D8BC5E;
+  --accion-hover: #E6CF84;
+  --accion-texto: #07070A;
+  --borde: #777A83;
+  --regla: #2A2A31;
+  --oro: #D8BC5E;
+  --oro-texto: #D8BC5E;
+  --foco: #D8BC5E;
+  --superficie: #07070A;
+  --superficie-elevada: #17171C;
+}

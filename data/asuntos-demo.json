@@ -9,10 +9,20 @@
       "procedimiento": "nulidad-federal",
       "organo": "Sala Regional del TFJA",
       "etapa": "ampliacion",
-      "plazo": { "id": "lfpca-ampliacion", "notificacionHaceDias": 0 },
+      "plazo": {
+        "id": "lfpca-ampliacion",
+        "notificacionHaceDias": 0
+      },
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Se tuvo por contestada la demanda; corre el plazo para ampliarla." }]
+      "historial": [
+        {
+          "texto": "Se tuvo por contestada la demanda; corre el plazo para ampliarla."
+        }
+      ],
+      "paraElCliente": [
+        "Enviarnos una foto legible de la constancia de notificación que te dejaron."
+      ]
     },
     {
       "id": "d-tfja-2",
@@ -25,7 +35,11 @@
       "plazo": null,
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "La Sala admitió la demanda; esperamos la contestación." }]
+      "historial": [
+        {
+          "texto": "La Sala admitió la demanda; esperamos la contestación."
+        }
+      ]
     },
     {
       "id": "d-amparo-queja",
@@ -36,10 +50,18 @@
       "organo": "Juzgado Tercero de Distrito en el Estado de Guanajuato (León)",
       "calendario": "pjf-ene",
       "etapa": "suspension-provisional",
-      "plazo": { "id": "lamp-queja-suspension", "notificacionHaceDias": 1, "forma": "parte" },
+      "plazo": {
+        "id": "lamp-queja-suspension",
+        "notificacionHaceDias": 1,
+        "forma": "parte"
+      },
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Se negó la suspensión provisional." }]
+      "historial": [
+        {
+          "texto": "Se negó la suspensión provisional."
+        }
+      ]
     },
     {
       "id": "d-amparo-revision",
@@ -50,10 +72,21 @@
       "organo": "Juzgado Cuarto de Distrito en el Estado de Guanajuato (León)",
       "calendario": "pjf-dic",
       "etapa": "sentencia",
-      "plazo": { "id": "lamp-revision", "notificacionHaceDias": 3, "forma": "parte" },
+      "plazo": {
+        "id": "lamp-revision",
+        "notificacionHaceDias": 3,
+        "forma": "parte"
+      },
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Se notificó la sentencia, que no nos favorece." }]
+      "historial": [
+        {
+          "texto": "Se notificó la sentencia, que no nos favorece."
+        }
+      ],
+      "paraElCliente": [
+        "Confirmarnos por escrito si quieres que recurramos la sentencia."
+      ]
     },
     {
       "id": "d-amparo-admision",
@@ -67,7 +100,11 @@
       "plazo": null,
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Presentamos la demanda de amparo con petición de suspensión." }]
+      "historial": [
+        {
+          "texto": "Presentamos la demanda de amparo con petición de suspensión."
+        }
+      ]
     },
     {
       "id": "d-jam-doble",
@@ -77,10 +114,20 @@
       "procedimiento": "jam-ordinaria",
       "organo": "Juzgado Administrativo Municipal de León",
       "etapa": "acto",
-      "plazo": { "id": "cpj-demanda", "notificacionHaceDias": 20, "modificadores": ["sin-medio-defensa"] },
+      "plazo": {
+        "id": "cpj-demanda",
+        "notificacionHaceDias": 20,
+        "modificadores": [
+          "sin-medio-defensa"
+        ]
+      },
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Nos notificaron una multa que no dice qué medio de defensa procede, ante quién ni en qué plazo." }]
+      "historial": [
+        {
+          "texto": "Nos notificaron una multa que no dice qué medio de defensa procede, ante quién ni en qué plazo."
+        }
+      ]
     },
     {
       "id": "d-jam-sumaria",
@@ -90,10 +137,28 @@
       "procedimiento": "jam-sumaria",
       "organo": "Juzgado Administrativo Municipal de León",
       "etapa": "ampliacion",
-      "plazo": { "id": "cpj-sumaria-ampliacion", "notificacionHaceDias": 2 },
+      "plazo": {
+        "id": "cpj-sumaria-ampliacion",
+        "notificacionHaceDias": 2
+      },
       "suspensiones": [],
-      "incidentes": [{ "tipo": "cpj-nulidad-notificaciones", "notificacionHaceDias": 1, "promovido": null, "resuelto": null }],
-      "historial": [{ "texto": "La autoridad contestó; en la vía sumaria la ampliación es de tres días. Además, detectamos una notificación mal hecha." }]
+      "incidentes": [
+        {
+          "tipo": "cpj-nulidad-notificaciones",
+          "notificacionHaceDias": 1,
+          "promovido": null,
+          "resuelto": null
+        }
+      ],
+      "historial": [
+        {
+          "texto": "La autoridad contestó; en la vía sumaria la ampliación es de tres días. Además, detectamos una notificación mal hecha."
+        }
+      ],
+      "paraElCliente": [
+        "Traernos el original del recibo de pago de la multa.",
+        "Firmar el escrito de ampliación en el despacho."
+      ]
     },
     {
       "id": "d-jam-prevencion",
@@ -106,7 +171,11 @@
       "plazo": null,
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Presentamos la demanda de nulidad." }]
+      "historial": [
+        {
+          "texto": "Presentamos la demanda de nulidad."
+        }
+      ]
     },
     {
       "id": "d-jam-aclaracion",
@@ -116,10 +185,20 @@
       "procedimiento": "jam-ordinaria",
       "organo": "Juzgado Administrativo Municipal de León",
       "etapa": "sentencia",
-      "plazo": { "id": "cpj-revision", "notificacionHaceDias": 15, "interrupcion": { "fechaHaceDias": 2 } },
+      "plazo": {
+        "id": "cpj-revision",
+        "notificacionHaceDias": 15,
+        "interrupcion": {
+          "fechaHaceDias": 2
+        }
+      },
       "suspensiones": [],
       "incidentes": [],
-      "historial": [{ "texto": "Pedimos aclaración de la sentencia; su resolución interrumpió el término para impugnarla." }]
+      "historial": [
+        {
+          "texto": "Pedimos aclaración de la sentencia; su resolución interrumpió el término para impugnarla."
+        }
+      ]
     },
     {
       "id": "d-tfja-suspendido",
@@ -129,10 +208,23 @@
       "procedimiento": "nulidad-federal",
       "organo": "Sala Regional del TFJA",
       "etapa": "acto",
-      "plazo": { "id": "lfpca-demanda", "notificacionHaceDias": 25 },
-      "suspensiones": [{ "preset": "fallecimiento", "desdeHaceDias": 10, "hasta": null }],
+      "plazo": {
+        "id": "lfpca-demanda",
+        "notificacionHaceDias": 25
+      },
+      "suspensiones": [
+        {
+          "preset": "fallecimiento",
+          "desdeHaceDias": 10,
+          "hasta": null
+        }
+      ],
       "incidentes": [],
-      "historial": [{ "texto": "La persona interesada falleció durante el plazo para demandar; no se ha aceptado el cargo de representante de la sucesión." }]
+      "historial": [
+        {
+          "texto": "La persona interesada falleció durante el plazo para demandar; no se ha aceptado el cargo de representante de la sucesión."
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 import {
-  hoyIso, fechaLarga, fechaMini, fechaCorta, sumarDias, esIsoValida, diaSemana, diasEntre,
+  hoyIso, fechaLarga, fechaMini, fechaCorta, sumarDias, esIsoValida, diaSemana, diasEntre, nombreDia, MESES,
 } from '/src/fechas.js';
 import { calcularConEscenarios, resumirPasos, conSuspensiones } from '/src/motor.js';
 import { diasHabilesEntre, motivosDelDia } from '/src/calendario.js';
@@ -30,6 +30,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
 }[c]));
 const plural = (n, uno, varios) => `${n} ${Math.abs(n) === 1 ? uno : varios}`;
 const inicial = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+/** Cada nivel de urgencia lleva color, ícono y palabra (nunca sólo color). */
+const ESTADO_DE_NIVEL = { vencido: 'critico', hoy: 'critico', urgente: 'critico', pronto: 'proximo', tranquilo: 'plazo', suspendido: 'suspendido', sin: 'info', error: 'insuficiente' };
+const icono = (nombre) => `<span class="icono icono-${nombre}" aria-hidden="true"></span>`;
+const iconoNivel = (nivel) => icono(ESTADO_DE_NIVEL[nivel] ?? 'info');
 const nombreDias = (def, n = def.dias) => {
   if (def.tipoDias === 'naturales') return plural(n, 'día natural', 'días naturales');
   if (def.tipoDias === 'meses') return plural(n, 'mes', 'meses');
@@ -70,6 +74,11 @@ async function cargar() {
   }
   const guardado = localStorage.getItem(CLAVE);
   estado.asuntos = guardado ? JSON.parse(guardado) : sembrarDemo();
+  const idCliente = params.get('cliente');
+  if (idCliente) {
+    renderCliente(idCliente);
+    return;
+  }
   render();
 }
 
@@ -201,16 +210,36 @@ function calcularAsunto(a) {
 function textoRestantes(c) {
   if (c.nivel === 'sin') return 'Sin plazo en curso';
   if (c.nivel === 'suspendido') return 'Plazo suspendido';
-  if (c.nivel === 'vencido') return `Venció hace ${plural(-c.restantes, 'día hábil', 'días hábiles')}`;
+  if (c.nivel === 'vencido') {
+    const n = Math.abs(c.restantes ?? 0);
+    return n ? `Venció hace ${plural(n, 'día hábil', 'días hábiles')}` : `Venció el ${fechaLarga(c.vence)}`;
+  }
   if (c.nivel === 'hoy') return 'Vence hoy';
   return `Quedan ${plural(c.restantes, 'día hábil', 'días hábiles')}, contando hoy`;
 }
 
 // ------------------------------------------------------------------ tablero
 
+const MES_CORTO = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const ETIQUETA_NIVEL = {
+  vencido: 'Vencido', hoy: 'Vence hoy', urgente: 'Urgente', pronto: 'Próximo',
+  tranquilo: 'En plazo', suspendido: 'Suspendido', sin: 'Sin plazo en curso', error: 'Revisar datos',
+};
+const dosCifras = (n) => String(n).padStart(2, '0');
+
+/** Calcula sin tumbar el tablero: si un asunto truena, se marca «revisar datos» y los demás siguen. */
+function calcularSeguro(a) {
+  try {
+    return calcularAsunto(a);
+  } catch (error) {
+    console.error(error);
+    return { proc: procedimiento(a.procedimiento), etapa: null, nivel: 'error', principal: null, incidentes: [], vence: null, error: error.message };
+  }
+}
+
 function render() {
-  $('#hoy').innerHTML = `Hoy: <strong>${esc(fechaLarga(estado.hoy))}</strong>${estado.hoyFijado ? ' · fecha de demostración' : ''}`;
-  const calculados = estado.asuntos.map((a) => ({ a, c: calcularAsunto(a) }));
+  $('#hoy').innerHTML = `Hoy · <strong>${esc(fechaLarga(estado.hoy))}</strong>${estado.hoyFijado ? ' · fecha de demostración' : ''}`;
+  const calculados = estado.asuntos.map((a) => ({ a, c: calcularSeguro(a) }));
   calculados.sort((x, y) => (x.c.vence ?? '9999').localeCompare(y.c.vence ?? '9999'));
 
   const urgentes = calculados.filter(({ c }) => ['vencido', 'hoy', 'urgente'].includes(c.nivel)).length;
@@ -218,47 +247,62 @@ function render() {
   const vacaciones = calculados.filter(({ c }) => c.cruzaVacaciones).length;
   const especiales = calculados.filter(({ c }) => c.principal?.r.difieren || c.nivel === 'suspendido' || c.principal?.suspendidoHoy || c.incidentes.length).length;
   $('#resumen').innerHTML = `
-    <div class="chip rojo"><div class="n">${urgentes}</div><div class="t">vencidos o con 3 días hábiles o menos</div></div>
-    <div class="chip naranja"><div class="n">${semana}</div><div class="t">vencen en los próximos 5 días hábiles</div></div>
-    <div class="chip"><div class="n">${vacaciones}</div><div class="t">cruzan vacaciones del tribunal</div></div>
-    <div class="chip ambar"><div class="n">${especiales}</div><div class="t">con suspensión, incidente o un día por confirmar</div></div>`;
+    <div class="cifra nivel-urgente"><span class="cifra-n">${dosCifras(urgentes)}</span><span class="cifra-t">vencidos o con tres días hábiles o menos</span></div>
+    <div class="cifra nivel-pronto"><span class="cifra-n">${dosCifras(semana)}</span><span class="cifra-t">vencen en los próximos cinco días hábiles</span></div>
+    <div class="cifra"><span class="cifra-n">${dosCifras(vacaciones)}</span><span class="cifra-t">cruzan vacaciones del tribunal</span></div>
+    <div class="cifra" data-estado="controvertido"><span class="cifra-n">${dosCifras(especiales)}</span><span class="cifra-t">con suspensión, incidente o dos lecturas</span></div>`;
 
   if (!calculados.length) {
     $('#lista').innerHTML = '<p class="vacio">No hay asuntos. Crea uno o lee un acuerdo.</p>';
     return;
   }
-  $('#lista').innerHTML = `<h2 class="titulo-lista">Asuntos, por vencimiento</h2>${calculados.map(({ a, c }) => tarjeta(a, c)).join('')}`;
+  $('#lista').innerHTML = `<h2 class="titulo-lista"><span>Agenda de términos</span><small>${plural(calculados.length, 'asunto', 'asuntos')}, por fecha de vencimiento</small></h2>
+    ${calculados.map(({ a, c }, i) => tarjeta(a, c, i)).join('')}`;
 }
 
-function tarjeta(a, c) {
+/** Un renglón del libro de gobierno: fecha, asunto y sello de estado. */
+function tarjeta(a, c, i = 0) {
   const p = c.principal;
-  const etiquetas = [
-    `<span class="pill">${esc(c.etapa?.nombre ?? a.etapa)}</span>`,
-    c.cruzaVacaciones ? '<span class="pill gris">cruza vacaciones</span>' : '',
-    p?.mods.length ? `<span class="pill">plazo ${p.mods.map((m) => (m.multiplicar === 2 ? 'doble' : 'modificado')).join(', ')}</span>` : '',
-    p?.nivel === 'suspendido' || p?.suspendidoHoy ? '<span class="pill aviso">plazo suspendido hoy</span>' : '',
-    c.incidentes.length ? `<span class="pill aviso">${plural(c.incidentes.length, 'incidente', 'incidentes')} por promover</span>` : '',
-    p?.r.difieren ? '<span class="pill aviso">⚠ dos lecturas</span>' : '',
-    a.ficticio ? '<span class="pill gris">ficticio</span>' : '',
-  ].join('');
-  let plazo = '<div class="t-accion">Sin plazo en curso</div>';
-  if (c.proximo) {
-    const fecha = c.vence.slice(0, 4) === estado.hoy.slice(0, 4) ? fechaMini(c.vence) : fechaCorta(c.vence);
-    plazo = `<div class="t-accion">${esc(c.proximo.def.actuacion)}</div>
-       <div class="t-fecha">${esc(inicial(fecha))}</div>
-       <div class="t-restan">${esc(textoRestantes(c))}</div>`;
+  const notas = [
+    c.etapa?.nombre ?? '',
+    c.cruzaVacaciones ? 'cruza vacaciones' : '',
+    p?.mods.length ? `plazo ${p.mods.map((m) => (m.multiplicar === 2 ? 'doble' : 'modificado')).join(', ')}` : '',
+    p?.nivel === 'suspendido' || p?.suspendidoHoy ? 'plazo suspendido hoy' : '',
+    c.incidentes.length ? `${plural(c.incidentes.length, 'incidente', 'incidentes')} por promover` : '',
+    a.ficticio ? 'ficticio' : '',
+  ].filter(Boolean).map((n) => `<span>${esc(n)}</span>`).join('');
+  const lecturas = p?.r.difieren ? `<span class="r-lecturas">${icono('controvertido')}dos lecturas</span>` : '';
+
+  let fecha = '<div class="r-fecha"><span class="r-dia">—</span></div>';
+  let accion = 'Sin plazo en curso';
+  let restan = '';
+  if (c.nivel === 'error') {
+    accion = 'No pude calcular este asunto';
+    restan = c.error;
+  } else if (c.proximo) {
+    const [anio, mes, dia] = c.vence.split('-').map(Number);
+    fecha = `<div class="r-fecha"><span class="r-dia">${dia}</span><span class="r-mes">${MES_CORTO[mes - 1]} · ${anio}</span><span class="r-semana">${esc(nombreDia(c.vence))}</span></div>`;
+    accion = c.proximo.def.actuacion;
+    restan = textoRestantes(c);
   } else if (c.nivel === 'suspendido') {
-    plazo = `<div class="t-accion">${esc(p.def.actuacion)}</div><div class="t-fecha">Detenido</div>
-       <div class="t-restan">Faltan ${plural(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude</div>`;
+    fecha = '<div class="r-fecha"><span class="r-dia">∥</span><span class="r-mes">detenido</span></div>';
+    accion = p.def.actuacion;
+    restan = `Faltan ${plural(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude`;
   }
   return `
-    <article class="tarjeta nivel-${c.nivel}" data-abrir="${esc(a.id)}" tabindex="0">
-      <div>
-        <div class="t-cliente">${esc(a.cliente)}</div>
-        <div class="t-meta">${esc(c.proc?.nombre ?? '')}${c.proc?.via ? ` · ${esc(c.proc.via)}` : ''} · ${esc(a.organo)} · Exp. ${esc(a.expediente)}</div>
-        <div class="t-etiquetas">${etiquetas}</div>
+    <article class="renglon nivel-${c.nivel}" data-abrir="${esc(a.id)}" tabindex="0">
+      <div class="r-num">${dosCifras(i + 1)}</div>
+      ${fecha}
+      <div class="r-asunto">
+        <h3 class="r-cliente">${esc(a.cliente)}</h3>
+        <p class="r-accion">${esc(accion)}</p>
+        <p class="r-meta">${esc(c.proc?.nombre ?? '')}${c.proc?.via ? ` · ${esc(c.proc.via)}` : ''} · ${esc(a.organo)} · Exp. ${esc(a.expediente)}</p>
+        <p class="r-notas">${notas}${lecturas}</p>
       </div>
-      <div class="t-plazo">${plazo}</div>
+      <div class="r-estado">
+        <span class="sello-estado">${iconoNivel(c.nivel === 'error' ? 'error' : c.nivel)}${ETIQUETA_NIVEL[c.nivel] ?? ''}</span>
+        <span class="r-restan">${esc(restan)}</span>
+      </div>
     </article>`;
 }
 
@@ -373,18 +417,18 @@ function plazoCaja(calc) {
     return `<div class="plazo-caja nivel-suspendido">
       <p class="accion">${esc(def.actuacion)} <span>· ${esc(nombreDias(def, r.seguro.dias))}</span></p>
       <p class="vence">Plazo <strong>suspendido</strong> desde el ${esc(fechaLarga(r.suspendido.desde))}</p>
-      <p class="restan">Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')}. Al registrar el fin de la suspensión, Vence recalcula.</p>
+      <p class="restan">${icono('suspendido')}Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')}. Al registrar el fin de la suspensión, Vence recalcula.</p>
     </div>`;
   }
   const duda = r.difieren
-    ? `<div class="duda">⚠ ${esc(r.dudas.map((d) => d.motivo).join('; '))}. Con la otra lectura vencería el
-       <strong>${esc(fechaLarga(r.probable.vence))}</strong>. Vence te da la fecha más temprana.</div>`
+    ? `<div class="duda">${icono('controvertido')} <strong>Dos lecturas.</strong> ${esc(inicial(r.dudas.map((d) => d.motivo).join('; ')))}. Con la otra lectura vencería el
+       <strong>${esc(fechaLarga(r.probable.vence))}</strong>. Vence te da la fecha preventiva: la más temprana.</div>`
     : '';
   const doble = calc.mods.length ? ` (${nombreDias(def)} × ${calc.mods.map((m) => m.multiplicar).join(' × ')})` : '';
   return `<div class="plazo-caja nivel-${calc.nivel}">
     <p class="accion">${esc(def.actuacion)} <span>· ${esc(nombreDias(def, r.seguro.dias))}${esc(doble)}${def.quien ? ` · ${esc(def.quien)}` : ''}</span></p>
     <p class="vence">Presenta a más tardar el <strong>${esc(fechaLarga(calc.vence))}</strong></p>
-    <p class="restan">${esc(textoRestantes(calc))}</p>
+    <p class="restan">${iconoNivel(calc.nivel)}${esc(textoRestantes(calc))}</p>
     ${r.seguro.avisos.map((t) => `<div class="duda">${esc(t)}</div>`).join('')}
     ${duda}
   </div>`;
@@ -473,15 +517,19 @@ function incidentesHtml(a, c) {
     </div>` : ''}`;
 }
 
+/** La escalera de etapas: las ramas (prevención, desechamiento, suspensión) sólo aparecen cuando el asunto está en ellas. */
+function lineaDeEtapas(c, a) {
+  const RAMAS = new Set(['prevencion', 'desechamiento', 'suspension', 'suspension-provisional', 'suspension-definitiva']);
+  const linea = (c.proc?.etapas ?? []).filter((e) => !RAMAS.has(e.id) || e.id === a.etapa);
+  return { linea, indiceActual: linea.findIndex((e) => e.id === a.etapa) };
+}
+
 function abrirDetalle(id) {
   const a = buscarAsunto(id);
   if (!a) return;
   estado.abierto = id;
   const c = calcularAsunto(a);
-  // Las ramas (prevención, desechamiento, suspensión) sólo aparecen cuando el asunto está en ellas.
-  const RAMAS = new Set(['prevencion', 'desechamiento', 'suspension', 'suspension-provisional', 'suspension-definitiva']);
-  const linea = (c.proc?.etapas ?? []).filter((e) => !RAMAS.has(e.id) || e.id === a.etapa);
-  const indiceActual = linea.findIndex((e) => e.id === a.etapa);
+  const { linea, indiceActual } = lineaDeEtapas(c, a);
   const etapas = linea.map((e, i) => {
     const clase = i < indiceActual ? 'hecha' : i === indiceActual ? 'actual' : '';
     return `<li class="${clase}">${esc(e.nombre)}</li>`;
@@ -515,11 +563,17 @@ function abrirDetalle(id) {
       ${c.etapa?.llano ? `<p class="ayuda">${esc(c.etapa.llano)}</p>` : ''}
       ${plazo}
       ${incidentesHtml(a, c)}
+      <h3>Lo que el cliente ve</h3>
+      <label class="campo">Lo que necesitamos del cliente (uno por renglón)
+        <textarea data-cliente="pendientes" rows="3" placeholder="Por ejemplo: firmar la carta poder">${esc((a.paraElCliente ?? []).join('\n'))}</textarea></label>
+      <p class="ayuda">Aparece en su vista con la etapa y la próxima fecha, en palabras llanas; sin artículos ni jurisprudencia.</p>
       ${historial ? `<h3>Historial</h3><ul class="historial">${historial}</ul>` : ''}
     </div>
     <footer class="pie-panel">
       <button class="btn primario" data-accion="leer" data-id="${esc(a.id)}">Leer un acuerdo de este asunto</button>
+      <a class="btn" href="/?cliente=${encodeURIComponent(a.id)}${estado.hoyFijado ? `&hoy=${estado.hoy}` : ''}" target="_blank" rel="noopener">Vista del cliente</a>
       <button class="btn" data-accion="cliente" data-id="${esc(a.id)}">Mensaje para el cliente</button>
+      ${c.principal ? `<button class="btn" data-accion="imprimir" data-id="${esc(a.id)}">Imprimir ficha</button>` : ''}
       ${c.vence ? `<button class="btn" data-accion="ics" data-id="${esc(a.id)}">Agregar al calendario</button>` : ''}
       <button class="btn peligro derecha" data-accion="borrar" data-id="${esc(a.id)}">Eliminar</button>
     </footer>`;
@@ -914,7 +968,7 @@ function calcularPresc() {
         <p class="accion">${esc(p.nombre)}</p>
         <p class="vence">Si nadie impulsa el proceso, el plazo se cumple el <strong>${esc(fechaLarga(r.seguro.vence))}</strong></p>
         <p class="restan">${consumada ? 'Ya se cumplió.' : `Faltan ${plural(diasEntre(estado.hoy, r.seguro.vence), 'día natural', 'días naturales')}. Promueve antes.`}</p>
-        <div class="duda">⚠ Contados como días hábiles, se cumpliría el ${esc(fechaLarga(r.probable.vence))}. Vence te da la fecha más temprana para que no te sobresean.</div>
+        <div class="duda">⚠ Contados como días hábiles, se cumpliría el ${esc(fechaLarga(r.probable.vence))}. Vence te da la fecha preventiva, la más temprana, para que no te sobresean.</div>
       </div>`;
   } else {
     const base = { inicio: p.inicioDiaSiguiente ? sumarDias(s.inicio, 1) : s.inicio, anios: p.anios, topeAnios: p.topeAnios ?? null, calendario: cal, hoy: estado.hoy };
@@ -996,7 +1050,7 @@ function abrirFuentes() {
     </header>
     <div class="cuerpo">
       <p class="ayuda">Cada plazo, cada día inhábil y cada regla de prescripción enlaza a la página exacta de su fuente oficial, con su texto literal.
-      Lo marcado ⚠ admite dos lecturas o no se pudo verificar: Vence te da la fecha más segura y te dice la otra.</p>
+      Lo marcado ⚠ admite dos lecturas o no se pudo verificar: Vence te da la fecha preventiva y te dice la otra.</p>
       ${procs}
       <h2 style="margin-top:28px;font-size:18px">Prescripción y caducidad</h2>${presc}
       <h2 style="margin-top:28px;font-size:18px">Calendarios de días inhábiles</h2>${cals}
@@ -1048,6 +1102,134 @@ function abrirCliente(id) {
     </div>
     <footer class="pie-panel"><button class="btn primario" data-accion="copiar">Copiar mensaje</button><span class="ayuda" id="c-ok"></span></footer>`;
   if (!dlg.open) dlg.showModal();
+}
+
+// ------------------------------------------------------------------ vista pública del cliente
+
+/** Tramos que no cuentan, en palabras llanas: los inhábiles de tres o más días seguidos (vacaciones, suspensiones). */
+function pausasLlanas(calc) {
+  return resumirPasos(calc.r.seguro.pasos)
+    .filter((g) => g.tipo === 'inhabil' && g.cuantos >= 3)
+    .map((g) => ({ rango: rango(g.desde, g.hasta), motivo: g.principal?.motivo ?? 'días inhábiles' }));
+}
+
+function renderCliente(id) {
+  document.body.classList.add('modo-cliente');
+  const raiz = $('#vista-cliente');
+  raiz.hidden = false;
+  const a = buscarAsunto(id);
+  const barra = `<header class="c-barra"><span class="c-sello" aria-hidden="true">CD</span>
+    <div class="c-marca"><strong>Cruz Díaz Legal</strong><span>Mi asunto</span></div></header>`;
+  if (!a) {
+    raiz.innerHTML = `${barra}<main class="c-hoja"><p class="c-texto">No encontramos este asunto. Pídele a tu abogado un enlace nuevo.</p></main>`;
+    return;
+  }
+  const c = calcularSeguro(a);
+  const p = c.principal;
+  document.title = `${a.cliente} · Mi asunto · Cruz Díaz Legal`;
+
+  const { linea, indiceActual } = lineaDeEtapas(c, a);
+  const etapas = linea.map((e, i) => {
+    const paso = i < indiceActual ? 'hecha' : i === indiceActual ? 'actual' : 'pendiente';
+    const marca = { hecha: 'Listo', actual: 'Aquí vamos', pendiente: 'Después' }[paso];
+    return `<li class="c-etapa ${paso}"${paso === 'actual' ? ' aria-current="step"' : ''}>
+      <div><p class="c-etapa-nombre">${esc(e.nombre)}</p><p class="c-etapa-estado">${marca}</p>
+      ${paso === 'actual' && e.llano ? `<p class="c-etapa-llano">${esc(e.llano)}</p>` : ''}</div></li>`;
+  }).join('');
+
+  let titulo;
+  let lead;
+  let sellos = '';
+  let pausas = '';
+  let haciendo;
+  if (p?.vence) {
+    const accion = p.def.actuacion.charAt(0).toLowerCase() + p.def.actuacion.slice(1);
+    const [anio, mes, dia] = p.vence.split('-').map(Number);
+    const conAnio = anio !== Number(estado.hoy.slice(0, 4)) ? ` de ${anio}` : '';
+    titulo = `Tenemos hasta el<em>${dia} de ${MESES[mes - 1]}${conAnio}.</em>`;
+    lead = `Ese ${esc(nombreDia(p.vence))} vence el plazo para ${esc(accion)}. Nosotros nos encargamos.`;
+    let restan = `Faltan ${plural(p.restantes, 'día hábil', 'días hábiles')}`;
+    if (p.nivel === 'hoy') restan = 'La fecha límite es hoy';
+    if (p.nivel === 'vencido') restan = 'Tu abogado te confirmará cómo quedó';
+    sellos = `<span class="sello-estado nivel-${p.nivel}">${iconoNivel(p.nivel)}${esc(restan)}</span>`;
+    if (p.r.difieren) sellos += `<span class="sello-estado" data-estado="controvertido">${icono('controvertido')}Trabajamos con la fecha más prudente</span>`;
+    const lista = pausasLlanas(p).map((x) => `<li><strong>${esc(x.rango)}</strong> · ${esc(x.motivo)}</li>`).join('');
+    if (lista) pausas = `<div class="c-pausas"><p>Estos días no cuentan para el plazo</p><ul>${lista}</ul></div>`;
+    haciendo = `Preparamos el escrito para ${esc(accion)}. Lo presentaremos antes de la fecha límite.`;
+  } else if (p?.r.suspendido) {
+    titulo = 'Por ahora, el plazo<em>está detenido.</em>';
+    lead = 'El juzgado o la ley detuvieron el plazo. Te avisamos en cuanto vuelva a correr.';
+    sellos = `<span class="sello-estado nivel-suspendido">${icono('suspendido')}Plazo suspendido</span>`;
+    haciendo = 'Seguimos tu asunto mientras el plazo está detenido; te avisamos en cuanto cambie.';
+  } else {
+    titulo = 'Tu asunto<em>sigue su curso.</em>';
+    lead = 'Por ahora no corre ningún plazo de nuestro lado: esperamos lo que resuelva el juzgado.';
+    haciendo = 'Estamos pendientes del juzgado. Tu asunto sigue abierto y te avisamos en cuanto haya novedades.';
+  }
+
+  const pendientesLista = a.paraElCliente ?? [];
+  const pendientes = pendientesLista.length
+    ? `<ul class="c-pendientes">${pendientesLista.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`
+    : '<p class="c-texto">Por ahora no necesitas hacer nada. Te avisaremos si esto cambia.</p>';
+  const ultima = (a.historial ?? []).map((h) => h.fecha).filter(Boolean).sort().pop();
+
+  raiz.innerHTML = `${barra}
+    <main class="c-hoja">
+      <p class="c-saludo">Hola, ${esc(a.cliente)}</p>
+      <h1 class="c-titulo">${titulo}</h1>
+      <p class="c-lead">${lead}</p>
+      ${sellos ? `<div class="c-sellos">${sellos}</div>` : ''}
+      ${pausas}
+      <section class="c-seccion" aria-labelledby="c-va"><h2 id="c-va"><span class="c-num">I.</span>En qué va</h2><ol class="c-etapas">${etapas}</ol></section>
+      <section class="c-seccion" aria-labelledby="c-ti"><h2 id="c-ti"><span class="c-num">II.</span>Qué necesitamos de ti</h2>${pendientes}</section>
+      <section class="c-seccion" aria-labelledby="c-ha"><h2 id="c-ha"><span class="c-num">III.</span>Qué estamos haciendo</h2><p class="c-texto">${haciendo}</p></section>
+      <section class="c-seccion" aria-labelledby="c-du"><h2 id="c-du"><span class="c-num">IV.</span>¿Dudas?</h2><p class="c-texto">Escríbele a tu abogado: con gusto te explicamos cada paso.</p></section>
+      <footer class="c-pie">
+        <p class="c-atentamente">Atentamente,</p>
+        <p class="c-firma">Cruz Díaz Legal</p>
+        <p class="c-chico">${esc(c.proc?.nombre ?? '')} · Expediente ${esc(a.expediente)} · ${esc(a.organo)}<br>
+        ${ultima ? `Actualizado el ${esc(fechaLarga(ultima))}. ` : ''}Las fechas usan el calendario oficial del juzgado · con tecnología de Vence${a.ficticio ? ' · asunto ficticio de demostración' : ''}</p>
+      </footer>
+    </main>`;
+}
+
+/** Ficha del vencimiento para imprimir o guardar en PDF: datos usados, la cuenta, fundamentos y advertencias, sin controles. */
+function imprimirFicha(id) {
+  const a = buscarAsunto(id);
+  const c = calcularAsunto(a);
+  const p = c.principal;
+  if (!p) return;
+  let ficha = $('#ficha-impresion');
+  if (!ficha) {
+    ficha = document.createElement('div');
+    ficha.id = 'ficha-impresion';
+    document.body.append(ficha);
+  }
+  const datos = [
+    ['Asunto', `${a.cliente} · Exp. ${a.expediente}`],
+    ['Órgano', a.organo],
+    ['Procedimiento', `${c.proc?.nombre ?? ''}${c.proc?.via ? ` · ${c.proc.via}` : ''}`],
+    ['Etapa', c.etapa?.nombre ?? a.etapa],
+    ['Actuación', p.def.actuacion],
+    ['Notificación', fechaLarga(p.notificacion)],
+    ['Forma de notificación o cómputo', p.forma?.nombre ?? '—'],
+    ['Calendario', p.cal?.nombre ?? '—'],
+  ];
+  ficha.innerHTML = `<div class="cuerpo">
+    <p class="c-firma">Cruz Díaz Legal · Vence · Ficha de control procesal</p>
+    <h2 class="c-titulo" style="font-size: 20pt">Ficha del vencimiento</h2>
+    <p class="ayuda">Generada el ${esc(fechaLarga(estado.hoy))}${a.ficticio ? ' · asunto ficticio de demostración' : ''}</p>
+    ${plazoCaja(p)}
+    <h3>Datos utilizados</h3>
+    <table class="tabla"><tbody>${datos.map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+    <h3>La cuenta, día por día</h3>${cuentaHtml(p)}
+    <h3>Fundamento</h3>${fundamentoHtml(p)}
+    <h3>Validación profesional</h3>
+    <p>Responsable: ____________________ · Fecha: ____________ · Lectura elegida: ____________</p></div>`;
+  ficha.querySelectorAll('details').forEach((d) => { d.open = true; });
+  document.body.classList.add('imprimiendo');
+  window.addEventListener('afterprint', () => document.body.classList.remove('imprimiendo'), { once: true });
+  window.print();
 }
 
 function descargarIcs(id) {
@@ -1218,6 +1400,7 @@ document.addEventListener('click', async (e) => {
   else if (accion === 'confirmar-lectura') confirmarLectura();
   else if (accion === 'cliente') abrirCliente(id);
   else if (accion === 'ics') descargarIcs(id);
+  else if (accion === 'imprimir') imprimirFicha(id);
   else if (accion === 'copiar') {
     await navigator.clipboard.writeText($('#c-mensaje').textContent);
     $('#c-ok').textContent = 'Copiado.';
@@ -1232,14 +1415,36 @@ document.addEventListener('click', async (e) => {
     localStorage.removeItem(CLAVE);
     estado.asuntos = sembrarDemo();
     render();
+  } else if (accion === 'tema') {
+    ponerTema(document.documentElement.dataset.tema === 'papel' ? 'noche' : 'papel');
   }
 });
+
+/** Tema: «noche» (negro y oro del despacho) por omisión; «papel» (marfil y tinta) como alterno. */
+function ponerTema(tema) {
+  const t = tema === 'papel' ? 'papel' : 'noche';
+  document.documentElement.dataset.tema = t;
+  localStorage.setItem('vence.tema', t);
+  const boton = $('[data-accion="tema"]');
+  if (boton) {
+    boton.setAttribute('aria-pressed', String(t === 'papel'));
+    boton.textContent = t === 'papel' ? 'Modo noche' : 'Modo papel';
+  }
+}
+ponerTema(localStorage.getItem('vence.tema'));
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.matches('[data-abrir]')) abrirDetalle(e.target.dataset.abrir);
 });
 
 document.addEventListener('change', (e) => {
+  if (e.target.matches('[data-cliente="pendientes"]')) {
+    const a = buscarAsunto(estado.abierto);
+    if (!a) return;
+    a.paraElCliente = e.target.value.split('\n').map((x) => x.trim()).filter(Boolean);
+    guardar();
+    return;
+  }
   if (e.target.matches('[data-var]')) {
     cambiarVariable(e.target);
     return;
