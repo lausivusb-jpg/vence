@@ -1,0 +1,14 @@
+{
+  "name": "vence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tablero de plazos y etapas para el despacho litigante.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
