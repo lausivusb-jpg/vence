@@ -77,7 +77,7 @@ async function leerAcuerdoApi(req, res) {
   if (archivo?.base64) {
     if (!iaDisponible()) {
       return enviarJson(res, 503, {
-        error: 'Para leer PDFs y fotos, Vence necesita credenciales de Claude (ant auth login o ANTHROPIC_API_KEY). Mientras tanto, pega el texto del acuerdo.',
+        error: 'Para leer PDFs y fotos, Vence necesita el API de Claude (ant auth login o ANTHROPIC_API_KEY) o Claude Code instalado en esta computadora. Mientras tanto, pega el texto del acuerdo.',
       });
     }
     try {
@@ -119,5 +119,5 @@ servidor.listen(PUERTO, () => {
   console.log(`Vence corriendo en http://localhost:${PUERTO}`);
   console.log(iaDisponible()
     ? 'Lector con IA: activo.'
-    : 'Lector con IA: sin credenciales (ant auth login o ANTHROPIC_API_KEY). El lector de reglas funciona igual.');
+    : 'Lector con IA: sin credenciales del API ni Claude Code en esta computadora. El lector de reglas funciona igual.');
 });

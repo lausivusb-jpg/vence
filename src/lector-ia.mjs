@@ -1,11 +1,17 @@
-// Lector de acuerdos con IA (sólo en el servidor): lee PDFs y fotos con Claude y devuelve
-// la actuación, las fechas, el plazo que menciona el acuerdo y la frase literal de la que salió.
-// Si no hay credenciales, el servidor responde que este lector no está disponible y la
-// interfaz ofrece el lector de reglas sobre el texto pegado.
+// Lector de acuerdos con IA (sólo en el servidor): lee PDFs y fotos y devuelve la actuación,
+// las fechas, el plazo que menciona el acuerdo y la frase literal de la que salió.
+//
+// Dos motores, en este orden:
+//   1. El API de Claude (SDK oficial), si hay credenciales.
+//   2. Claude Code instalado en la misma computadora (`claude -p`), con la sesión de quien lo usa.
+//      Sirve cuando no hay llave del API o la cuenta no tiene saldo.
+// Si ninguno está disponible, la interfaz ofrece el lector de reglas sobre el texto pegado.
 
 import { existsSync } from 'node:fs';
-import { homedir } from 'node:os';
+import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { spawn, spawnSync } from 'node:child_process';
 import Anthropic from '@anthropic-ai/sdk';
 
 const MODELO = 'claude-opus-5-5';
@@ -50,14 +56,76 @@ Tu trabajo es clasificar la actuación y extraer datos para calcular plazos. Reg
   desechamiento; otra.`;
 
 const TIPOS_IMAGEN = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+const EXTENSION = { 'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
 
-export function iaDisponible() {
+export class ErrorDeLector extends Error {
+  constructor(mensaje, estado = 502) {
+    super(mensaje);
+    this.estado = estado;
+  }
+}
+
+// ---------------------------------------------------------------- disponibilidad
+
+export function apiDisponible() {
   return Boolean(
     process.env.ANTHROPIC_API_KEY
     || process.env.ANTHROPIC_AUTH_TOKEN
     || existsSync(join(homedir(), '.config', 'anthropic')),
   );
 }
+
+let claudeCode = null;
+export function claudeCodeDisponible() {
+  if (claudeCode === null) {
+    const r = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['claude'], { encoding: 'utf8' });
+    claudeCode = r.status === 0 && Boolean(r.stdout.trim());
+  }
+  return claudeCode;
+}
+
+export function iaDisponible() {
+  return apiDisponible() || claudeCodeDisponible();
+}
+
+// ---------------------------------------------------------------- normalización común
+
+const fechaValida = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s ?? '') ? s : null);
+
+function normalizar(datos, motor, modelo) {
+  const actuacion = ACTUACIONES.includes(datos.actuacion) ? datos.actuacion : 'otra';
+  const dias = Number.isInteger(datos.plazoDias) ? datos.plazoDias : Number.parseInt(datos.plazoDias, 10) || 0;
+  return {
+    actuacion: actuacion === 'otra' ? 'desconocida' : actuacion,
+    etiqueta: datos.etiqueta || 'Actuación',
+    cita: datos.cita || null,
+    fechaAcuerdo: fechaValida(datos.fechaAcuerdo),
+    citaFecha: datos.citaFecha || null,
+    fechaNotificacion: fechaValida(datos.fechaNotificacion),
+    plazoEnTexto: dias > 0 ? { dias, tipoDias: datos.plazoTipoDias || null, cita: datos.citaPlazo || null } : null,
+    organo: datos.organo || null,
+    expediente: datos.expediente || null,
+    confianza: datos.cita ? 'alta' : 'media',
+    motor,
+    modelo,
+  };
+}
+
+/** Saca el primer objeto JSON de un texto (por si viene envuelto en un bloque de código). */
+function extraerJson(texto) {
+  const inicio = texto.indexOf('{');
+  const fin = texto.lastIndexOf('}');
+  if (inicio < 0 || fin <= inicio) throw new ErrorDeLector('La respuesta no trajo los datos en el formato esperado.', 502);
+  try {
+    return JSON.parse(texto.slice(inicio, fin + 1));
+  } catch {
+    throw new ErrorDeLector('La respuesta no trajo los datos en el formato esperado.', 502);
+  }
+}
+
+// ---------------------------------------------------------------- motor 1: API de Claude
+
+let cliente = null;
 
 function bloqueDeArchivo({ base64, tipo }) {
   if (tipo === 'application/pdf') {
@@ -69,16 +137,7 @@ function bloqueDeArchivo({ base64, tipo }) {
   throw new ErrorDeLector(`Tipo de archivo no soportado: ${tipo}. Usa PDF, PNG, JPG o WEBP.`, 400);
 }
 
-export class ErrorDeLector extends Error {
-  constructor(mensaje, estado = 502) {
-    super(mensaje);
-    this.estado = estado;
-  }
-}
-
-let cliente = null;
-
-export async function leerConIA({ base64, tipo, nombre }) {
+export async function leerConApi({ base64, tipo, nombre }) {
   cliente ??= new Anthropic();
   const bloque = bloqueDeArchivo({ base64: base64.replace(/\s+/g, ''), tipo });
   let respuesta;
@@ -96,43 +155,111 @@ export async function leerConIA({ base64, tipo, nombre }) {
       }],
     });
   } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError) throw new ErrorDeLector('Las credenciales de Claude no son válidas.', 503);
-    if (error instanceof Anthropic.RateLimitError) throw new ErrorDeLector('Claude está saturado; intenta en un momento.', 503);
+    if (error instanceof Anthropic.AuthenticationError) throw new ErrorDeLector('Las credenciales del API de Claude no son válidas.', 503);
+    if (error instanceof Anthropic.RateLimitError) throw new ErrorDeLector('El API de Claude está saturado; intenta en un momento.', 503);
     if (error instanceof Anthropic.BadRequestError) {
-      throw new ErrorDeLector(`Claude no aceptó la petición (revisa el documento o el saldo de la cuenta del API). Detalle: ${error.message}`, 400);
+      throw new ErrorDeLector(`El API de Claude no aceptó la petición (revisa el documento o el saldo de la cuenta). Detalle: ${error.message}`, 400);
     }
-    if (error instanceof Anthropic.APIConnectionError) throw new ErrorDeLector('No hay conexión con Claude.', 503);
-    if (error instanceof Anthropic.APIError) throw new ErrorDeLector(`Error de Claude (${error.status}).`, 502);
+    if (error instanceof Anthropic.APIConnectionError) throw new ErrorDeLector('No hay conexión con el API de Claude.', 503);
+    if (error instanceof Anthropic.APIError) throw new ErrorDeLector(`Error del API de Claude (${error.status}).`, 502);
     throw error;
   }
-
   if (respuesta.stop_reason === 'refusal') throw new ErrorDeLector('Claude no quiso leer este documento.', 422);
   const texto = respuesta.content.find((b) => b.type === 'text')?.text;
   if (!texto) throw new ErrorDeLector('Claude no devolvió datos.', 502);
+  return normalizar(extraerJson(texto), 'ia', respuesta.model);
+}
 
-  let datos;
+// ---------------------------------------------------------------- motor 2: Claude Code local
+
+function correr(comando, args, entrada, cwd, limiteMs) {
+  return new Promise((resolver, rechazar) => {
+    const env = { ...process.env };
+    // Que Claude Code use la sesión de la persona, no una llave del API sin saldo.
+    delete env.ANTHROPIC_API_KEY;
+    const hijo = spawn(comando, args, { cwd, env, shell: process.platform === 'win32', windowsHide: true });
+    let salida = '';
+    let errores = '';
+    const reloj = setTimeout(() => {
+      hijo.kill();
+      rechazar(new ErrorDeLector('Claude Code tardó demasiado en leer el acuerdo.', 504));
+    }, limiteMs);
+    hijo.stdout.on('data', (d) => { salida += d; });
+    hijo.stderr.on('data', (d) => { errores += d; });
+    hijo.on('error', (e) => {
+      clearTimeout(reloj);
+      rechazar(new ErrorDeLector(`No pude abrir Claude Code: ${e.message}`, 503));
+    });
+    hijo.on('close', () => {
+      clearTimeout(reloj);
+      if (!salida.trim()) rechazar(new ErrorDeLector(`Claude Code no respondió. ${errores.slice(0, 300)}`, 502));
+      else resolver(salida);
+    });
+    hijo.stdin.end(entrada);
+  });
+}
+
+export async function leerConClaudeCode({ base64, tipo }) {
+  const ext = EXTENSION[tipo];
+  if (!ext) throw new ErrorDeLector(`Tipo de archivo no soportado: ${tipo}. Usa PDF, PNG, JPG o WEBP.`, 400);
+  const carpeta = await mkdtemp(join(tmpdir(), 'vence-'));
+  const archivo = `acuerdo.${ext}`;
+  await writeFile(join(carpeta, archivo), Buffer.from(base64, 'base64'));
+  const claves = Object.entries(ESQUEMA.properties)
+    .map(([k, v]) => `- ${k}${v.enum ? ` (uno de: ${v.enum.filter(Boolean).join(', ')} o cadena vacía)` : ''}${v.description ? `: ${v.description}` : ''}`)
+    .join('\n');
+  const instruccion = `${SISTEMA}
+
+Lee con la herramienta Read el archivo «${archivo}» que está en la carpeta actual. Después responde ÚNICAMENTE con un
+objeto JSON, sin texto antes ni después y sin bloque de código, con estas claves:
+${claves}`;
   try {
-    datos = JSON.parse(texto);
-  } catch {
-    throw new ErrorDeLector('La respuesta de Claude no vino en el formato esperado.', 502);
+    const salida = await correr(
+      'claude',
+      ['-p', '--output-format', 'json', '--allowedTools', 'Read', '--max-turns', '4'],
+      instruccion,
+      carpeta,
+      180000,
+    );
+    let envoltura;
+    try {
+      envoltura = JSON.parse(salida);
+    } catch {
+      throw new ErrorDeLector('Claude Code respondió en un formato inesperado.', 502);
+    }
+    if (envoltura.is_error) {
+      if (/authenticat|log ?in|oauth/i.test(envoltura.result ?? '')) {
+        throw new ErrorDeLector('Claude Code no tiene la sesión iniciada en esta computadora: abre una terminal, corre «claude» y escribe /login.', 503);
+      }
+      throw new ErrorDeLector(`Claude Code no pudo leer el acuerdo: ${envoltura.result ?? 'error desconocido'}`, 502);
+    }
+    return normalizar(extraerJson(envoltura.result ?? ''), 'claude-code', Object.keys(envoltura.modelUsage ?? {})[0] ?? 'claude-code');
+  } finally {
+    await rm(carpeta, { recursive: true, force: true });
   }
-  if (!ACTUACIONES.includes(datos.actuacion)) datos.actuacion = 'otra';
-  const fecha = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s ?? '') ? s : null);
+}
 
-  return {
-    actuacion: datos.actuacion === 'otra' ? 'desconocida' : datos.actuacion,
-    etiqueta: datos.etiqueta || 'Actuación',
-    cita: datos.cita || null,
-    fechaAcuerdo: fecha(datos.fechaAcuerdo),
-    citaFecha: datos.citaFecha || null,
-    fechaNotificacion: fecha(datos.fechaNotificacion),
-    plazoEnTexto: datos.plazoDias > 0
-      ? { dias: datos.plazoDias, tipoDias: datos.plazoTipoDias || null, cita: datos.citaPlazo || null }
-      : null,
-    organo: datos.organo || null,
-    expediente: datos.expediente || null,
-    confianza: datos.cita ? 'alta' : 'media',
-    motor: 'ia',
-    modelo: respuesta.model,
-  };
+// ---------------------------------------------------------------- orden de los motores
+
+export async function leerConIA(archivo) {
+  let errorApi = null;
+  if (apiDisponible()) {
+    try {
+      return await leerConApi(archivo);
+    } catch (error) {
+      if (!(error instanceof ErrorDeLector) || error.estado === 422) throw error;
+      errorApi = error;
+    }
+  }
+  if (claudeCodeDisponible()) {
+    try {
+      return await leerConClaudeCode(archivo);
+    } catch (error) {
+      if (errorApi && error instanceof ErrorDeLector) {
+        throw new ErrorDeLector(`${errorApi.message} Y con Claude Code local: ${error.message}`, error.estado);
+      }
+      throw error;
+    }
+  }
+  throw errorApi ?? new ErrorDeLector('No hay ningún motor de IA disponible en este servidor.', 503);
 }

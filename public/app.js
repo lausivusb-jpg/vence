@@ -482,7 +482,7 @@ function abrirDetalle(id) {
   }
 
   const historial = (a.historial ?? []).slice().reverse().map((h) => `
-    <li><div class="fecha">${esc(h.fecha ? fechaLarga(h.fecha) : '')}${h.motor ? ` · ${h.motor === 'ia' ? 'leído con IA' : 'leído por reglas'}` : ''}</div>
+    <li><div class="fecha">${esc(h.fecha ? fechaLarga(h.fecha) : '')}${h.motor ? ` · ${h.motor === 'reglas' ? 'leído por reglas' : 'leído con IA'}` : ''}</div>
     ${esc(h.texto)}${h.cita ? `<blockquote>${esc(h.cita)}</blockquote>` : ''}</li>`).join('');
 
   const dlg = $('#dlg-detalle');
@@ -697,7 +697,7 @@ function renderPropuesta() {
   $('#l-resultado').innerHTML = `
     <div class="propuesta">
       <p>Esto entendí: <strong>${esc(resultado.etiqueta)}</strong>
-        <span class="pill ${resultado.confianza === 'baja' ? 'rojo' : ''}">${resultado.motor === 'ia' ? 'IA' : 'reglas'} · confianza ${esc(resultado.confianza)}</span></p>
+        <span class="pill ${resultado.confianza === 'baja' ? 'rojo' : ''}">${resultado.motor === 'claude-code' ? 'IA · Claude Code' : resultado.motor === 'ia' ? 'IA' : 'reglas'} · confianza ${esc(resultado.confianza)}</span></p>
       ${resultado.cita ? `<blockquote>${esc(resultado.cita)}</blockquote>` : ''}
       ${resultado.fechaAcuerdo ? `<p class="ayuda">Fecha del acuerdo: ${esc(fechaLarga(resultado.fechaAcuerdo))}${resultado.citaFecha ? ` («${esc(resultado.citaFecha)}»)` : ''}</p>` : ''}
       ${resultado.plazoEnTexto ? `<p class="ayuda">El acuerdo menciona un plazo: «${esc(resultado.plazoEnTexto.cita)}»</p>` : ''}
