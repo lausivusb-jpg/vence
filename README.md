@@ -67,7 +67,11 @@ ant auth login   # o define ANTHROPIC_API_KEY
 node server.mjs --llaves=C:\ruta\a\tu\.env
 ```
 
-La llave nunca se guarda en el proyecto. Para probarlo hay un acuerdo **ficticio** en PDF en `public/demo/acuerdo-ficticio-tfja.pdf` (también en `http://localhost:4173/demo/acuerdo-ficticio-tfja.pdf`): arrástralo al lector.
+La llave nunca se guarda en el proyecto.
+
+**Sin llave o sin saldo:** si el API no responde, el servidor usa **Claude Code** instalado en la misma computadora (`claude -p`, sólo con permiso de lectura), con la sesión de quien lo usa. Basta con haber iniciado sesión una vez: en una terminal, `claude` y luego `/login`. Es la opción para demostraciones locales; en producción, el API.
+
+Para probarlo hay un acuerdo **ficticio** en PDF en `public/demo/acuerdo-ficticio-tfja.pdf` (también en `http://localhost:4173/demo/acuerdo-ficticio-tfja.pdf`): arrástralo al lector.
 
 ## Cómo está hecho
 
