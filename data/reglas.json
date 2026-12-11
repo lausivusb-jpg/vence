@@ -1,0 +1,1283 @@
+{
+  "verificadoEl": "2026-12-11",
+  "fuentes": {
+    "lamp": {
+      "nombre": "Ley de Amparo, Reglamentaria de los artículos 103 y 107 de la Constitución Política de los Estados Unidos Mexicanos",
+      "corto": "Ley de Amparo",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf",
+      "ultimaReforma": "última reforma DOF 16-10-2025"
+    },
+    "lfpca": {
+      "nombre": "Ley Federal de Procedimiento Contencioso Administrativo",
+      "corto": "LFPCA",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf",
+      "ultimaReforma": "última reforma DOF 09-06-2026"
+    },
+    "cpjaemg": {
+      "nombre": "Código de Procedimiento y Justicia Administrativa para el Estado y los Municipios de Guanajuato",
+      "corto": "CPJAEMG",
+      "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf",
+      "ultimaReforma": "última reforma P.O. 03-11-2025 (fe de erratas, P.O. 05-11-2025)"
+    },
+    "ltspsem": {
+      "nombre": "Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios (Guanajuato)",
+      "corto": "Ley del Trabajo de los Servidores Públicos de Guanajuato",
+      "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3724/LTSPSEYM_REF_29Junio2026.pdf",
+      "ultimaReforma": "última reforma P.O. 29-06-2026"
+    },
+    "cff": {
+      "nombre": "Código Fiscal de la Federación",
+      "corto": "CFF",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf",
+      "ultimaReforma": "última reforma DOF 09-04-2026"
+    },
+    "lhm": {
+      "nombre": "Ley Hacendaria Municipal para el Estado de Guanajuato",
+      "corto": "Ley Hacendaria Municipal (Gto.)",
+      "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3726/570933a8-6d12-441c-b35e-73ae32f354d0.pdf",
+      "ultimaReforma": "publicada en el P.O. el 08-07-2026; vigente desde el 09-07-2026"
+    }
+  },
+  "plazos": {
+    "lamp-demanda": {
+      "actuacion": "Presentar la demanda de amparo",
+      "quien": "Persona quejosa",
+      "dias": 15,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "17",
+        "pagina": 8,
+        "texto": "Artículo 17. El plazo para presentar la demanda de amparo es de quince días, salvo: I. Cuando se reclame una norma general autoaplicativa, o el procedimiento de extradición, en que será de treinta días;"
+      },
+      "formas": [
+        {
+          "id": "ley-del-acto",
+          "nombre": "Notificación del acto que surte al día hábil siguiente (según la ley del acto)",
+          "surte": "dia-habil-siguiente",
+          "explicacion": "El plazo corre desde el día siguiente a aquel en que surte efectos la notificación conforme a la ley del acto, y se cuenta en días hábiles.",
+          "citas": [
+            {
+              "fuente": "lamp",
+              "articulo": "18",
+              "pagina": 9,
+              "texto": "Artículo 18. Los plazos a que se refiere el artículo anterior se computarán a partir del día siguiente a aquél en que surta efectos, conforme a la ley del acto, la notificación a la persona quejosa del acto o resolución que reclame o a aquella en que haya tenido conocimiento o se ostente sabedora del acto reclamado o de su ejecución, salvo el caso de la fracción I del artículo anterior en el que se computará a partir del día de su entrada en vigor."
+            },
+            {
+              "fuente": "lamp",
+              "articulo": "22",
+              "pagina": 10,
+              "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
+            }
+          ]
+        },
+        {
+          "id": "conocimiento",
+          "nombre": "Conocimiento del acto, o se ostenta sabedor",
+          "surte": "mismo-dia",
+          "explicacion": "El plazo corre desde el día siguiente a aquel en que se tuvo conocimiento del acto o de su ejecución.",
+          "citas": [
+            {
+              "fuente": "lamp",
+              "articulo": "18",
+              "pagina": 9,
+              "texto": "Artículo 18. Los plazos a que se refiere el artículo anterior se computarán a partir del día siguiente a aquél en que surta efectos, conforme a la ley del acto, la notificación a la persona quejosa del acto o resolución que reclame o a aquella en que haya tenido conocimiento o se ostente sabedora del acto reclamado o de su ejecución, salvo el caso de la fracción I del artículo anterior en el que se computará a partir del día de su entrada en vigor."
+            },
+            {
+              "fuente": "lamp",
+              "articulo": "22",
+              "pagina": 10,
+              "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
+            }
+          ]
+        }
+      ]
+    },
+    "lamp-demanda-autoaplicativa": {
+      "actuacion": "Demanda de amparo contra una norma autoaplicativa",
+      "quien": "Persona quejosa",
+      "dias": 30,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "17",
+        "pagina": 8,
+        "texto": "Artículo 17. El plazo para presentar la demanda de amparo es de quince días, salvo: I. Cuando se reclame una norma general autoaplicativa, o el procedimiento de extradición, en que será de treinta días;",
+        "fraccion": "fracción I"
+      },
+      "formas": [
+        {
+          "id": "entrada-en-vigor",
+          "nombre": "Desde la entrada en vigor de la norma",
+          "surte": "mismo-dia",
+          "corre": "mismo-dia",
+          "explicacion": "En normas autoaplicativas el plazo se computa a partir del día de su entrada en vigor.",
+          "citas": [
+            {
+              "fuente": "lamp",
+              "articulo": "18",
+              "pagina": 9,
+              "texto": "Artículo 18. Los plazos a que se refiere el artículo anterior se computarán a partir del día siguiente a aquél en que surta efectos, conforme a la ley del acto, la notificación a la persona quejosa del acto o resolución que reclame o a aquella en que haya tenido conocimiento o se ostente sabedora del acto reclamado o de su ejecución, salvo el caso de la fracción I del artículo anterior en el que se computará a partir del día de su entrada en vigor."
+            }
+          ]
+        }
+      ]
+    },
+    "lamp-revision": {
+      "actuacion": "Interponer el recurso de revisión",
+      "quien": "Parte que no obtuvo",
+      "dias": 10,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "86",
+        "pagina": 33,
+        "texto": "Artículo 86. El recurso de revisión se interpondrá en el plazo de diez días por conducto del órgano jurisdiccional que haya dictado la resolución recurrida. La interposición del recurso por conducto de órgano diferente al señalado en el párrafo anterior no interrumpirá el plazo de presentación."
+      }
+    },
+    "lamp-queja": {
+      "actuacion": "Interponer el recurso de queja",
+      "quien": "Parte afectada",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "98",
+        "pagina": 36,
+        "texto": "Artículo 98. El plazo para la interposición del recurso de queja es de cinco días, con las excepciones siguientes: I. De dos días hábiles, cuando se trate de suspensión de plano o provisional; y II. En cualquier tiempo, cuando se omita tramitar la demanda de amparo."
+      }
+    },
+    "lamp-queja-suspension": {
+      "actuacion": "Queja contra la suspensión provisional o de plano",
+      "quien": "Parte afectada",
+      "dias": 2,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "98",
+        "pagina": 36,
+        "texto": "Artículo 98. El plazo para la interposición del recurso de queja es de cinco días, con las excepciones siguientes: I. De dos días hábiles, cuando se trate de suspensión de plano o provisional; y II. En cualquier tiempo, cuando se omita tramitar la demanda de amparo.",
+        "fraccion": "fracción I"
+      }
+    },
+    "lamp-reclamacion": {
+      "actuacion": "Interponer el recurso de reclamación",
+      "quien": "Parte afectada",
+      "dias": 3,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lamp",
+        "articulo": "104",
+        "pagina": 38,
+        "texto": "Artículo 104. El recurso de reclamación es procedente contra los acuerdos de trámite dictados por la persona titular de la Presidencia de la Suprema Corte de Justicia de la Nación o por las personas titulares de la presidencia de los tribunales colegiados de circuito. Dicho recurso se podrá interponer por cualquiera de las partes, por escrito, en el que se expresan agravios, dentro del término de tres días siguientes al en que surta sus efectos la notificación de la resolución impugnada. En contra del acuerdo que deseche el recurso de revisión en amparo directo no procede medio de impugnación alguno."
+      }
+    },
+    "lfpca-demanda": {
+      "actuacion": "Presentar la demanda de nulidad",
+      "quien": "Parte actora",
+      "dias": 30,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "13",
+        "pagina": 9,
+        "texto": "ARTÍCULO 13.- La persona demandante podrá presentar su demanda, mediante juicio en la vía tradicional, por escrito ante la Sala Regional competente o, en línea, a través del Sistema de Justicia en Línea, para este último caso, la persona demandante deberá manifestar su opción al momento de presentar la demanda. Una vez que la persona demandante haya elegido su opción no podrá variarla. Cuando la autoridad tenga este carácter la demanda se presentará en todos los casos en línea a través del Sistema de Justicia en Línea. Para el caso de que la persona demandante no manifieste su opción al momento de presentar su demanda se entenderá que eligió tramitar el juicio en la vía tradicional. La demanda deberá presentarse dentro de los plazos que a continuación se indican: I. De treinta días siguientes a aquél en el que se dé alguno de los supuestos siguientes: a) Que haya surtido efectos la notificación de la resolución impugnada, lo que se determinará conforme a la ley aplicable a ésta, inclusive cuando se controvierta simultáneamente como primer acto de aplicación una regla administrativa de carácter general. b) Hayan iniciado su vigencia el decreto, acuerdo, acto o resolución administrativa de carácter general impugnada cuando sea auto aplicativa. II. De treinta días siguientes a aquél en el que surta efectos la notificación de la resolución de la Sala o Sección que habiendo conocido una queja, decida que la misma es improcedente y deba tramitarse como juicio. Para ello, deberá prevenirse a la persona promovente para que, dentro de dicho plazo, presente demanda en contra de la resolución administrativa que tenga carácter definitivo. III. De cinco años cuando las autoridades demanden la modificación o nulidad de una resolución favorable a una persona particular, los que se contarán a partir del día siguiente a la fecha en que éste se haya emitido, salvo que haya producido efectos de tracto sucesivo, caso en el que se podrá demandar la modificación o nulidad en cualquier época sin exceder de los cinco años del último efecto, pero los efectos de la sentencia, en caso de ser total o parcialmente desfavorable para la persona particular, sólo se retrotraerán a los cinco años anteriores a la presentación de la demanda.",
+        "fraccion": "fracción I"
+      }
+    },
+    "lfpca-ampliacion": {
+      "actuacion": "Ampliar la demanda",
+      "quien": "Parte actora",
+      "dias": 10,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "17",
+        "pagina": 13,
+        "texto": "ARTÍCULO 17. Se podrá ampliar la demanda, dentro de los diez días siguientes a aquél en que surta efectos la notificación del acuerdo que admita su contestación, en los casos siguientes: I. Cuando se impugne una negativa ficta. II. Contra el acto principal del que derive la resolución impugnada en la demanda, así como su notificación, cuando se den a conocer en la contestación. III. En los casos previstos en el artículo anterior. IV. Cuando con motivo de la contestación, se introduzcan cuestiones que, sin violar el primer párrafo del artículo 22, no sean conocidas por el actor al presentar la demanda. V. Cuando la autoridad demandada plantee el sobreseimiento del juicio por extemporaneidad en la presentación de la demanda."
+      }
+    },
+    "lfpca-alegatos": {
+      "actuacion": "Formular alegatos",
+      "quien": "Las partes",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "47",
+        "pagina": 28,
+        "texto": "ARTÍCULO 47.- Concluida la sustanciación del juicio y/o no existiere ninguna cuestión pendiente que impida su resolución, en un plazo de cinco días se emitirá acuerdo por el cual se notificará a las partes que tienen un término de cinco días para formular alegatos de lo bien probado por escrito. Los alegatos presentados en tiempo deberán ser considerados al dictar sentencia; dichos alegatos no pueden ampliar la litis fijada en los acuerdos de admisión a la demanda o de admisión a la ampliación a la demanda, en su caso. Al vencer el plazo de cinco días a que se refiere el párrafo anterior, con alegatos o sin ellos, quedará cerrada la instrucción del juicio, sin necesidad de una declaratoria expresa, y a partir del día siguiente empezarán a computarse los plazos previstos en el artículo 49 de esta Ley."
+      }
+    },
+    "lfpca-reclamacion": {
+      "actuacion": "Interponer el recurso de reclamación",
+      "quien": "Parte afectada",
+      "dias": 10,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "59",
+        "pagina": 53,
+        "texto": "ARTÍCULO 59.- El recurso de reclamación procederá en contra de las resoluciones de la Magistrada Instructora o el Magistrado Instructor que admitan, desechen o tengan por no presentada la demanda, la contestación, la ampliación de ambas o alguna prueba; las que decreten o nieguen el sobreseimiento del juicio antes del cierre de instrucción; aquéllas que admitan o rechacen la intervención de la persona tercera. La reclamación se interpondrá ante la Sala o Sección respectiva, dentro de los diez días siguientes a aquél en que surta efectos la notificación de que se trate."
+      }
+    },
+    "lfpca-sumaria-demanda": {
+      "actuacion": "Presentar la demanda en la vía sumaria",
+      "quien": "Parte actora",
+      "dias": 30,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "58-2",
+        "pagina": 45,
+        "texto": "V. Las recaídas a un recurso administrativo, cuando la recurrida sea alguna de las consideradas en los incisos anteriores y el importe de esta última, no exceda el antes señalado. VI. Las que emitan las autoridades fiscales federales en respuesta a las solicitudes de devolución de contribuciones derivadas de saldos a favor o de pagos de lo indebido. Para determinar la cuantía en los casos en los incisos I), III), y V), sólo se considerará el crédito principal sin accesorios ni actualizaciones. Cuando en un mismo acto se contenga más de una resolución de las mencionadas anteriormente no se acumulará el monto de cada una de ellas para efectos de determinar la procedencia de esta vía. La demanda deberá presentarse dentro de los treinta días siguientes a aquél en que surta efectos la notificación de la resolución impugnada, de conformidad con las disposiciones de esta Ley ante la Sala Regional competente. La interposición del juicio en la vía incorrecta no genera el desechamiento, improcedencia o sobreseimiento. En todos los casos, y en cualquier fase del procedimiento, mientras no haya quedado cerrada la instrucción, la Magistrada Instructora o el Magistrado Instructor, debe reconducir el juicio en la vía correcta, debiendo realizar las regularizaciones que correspondan, siempre y cuando no impliquen repetir alguna promoción de las partes."
+      }
+    },
+    "lfpca-sumaria-ampliacion": {
+      "actuacion": "Ampliar la demanda en la vía sumaria",
+      "quien": "Parte actora",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "58-6",
+        "pagina": 46,
+        "texto": "ARTÍCULO 58-6.- La persona actora podrá ampliar la demanda, en los casos a que se refiere el artículo 17 de esta Ley, en un plazo de cinco días siguientes a aquél en que surta efectos la notificación del auto que tenga por presentada la contestación. La parte demandada o en su caso la persona tercera, contestarán la ampliación a la demanda, en el plazo de cinco días siguientes a que surta efectos la notificación de su traslado. En caso de omisión de los documentos a que se refieren los artículos 17, último párrafo, y 21, segundo párrafo, de la Ley, las partes deberán subsanarla en el plazo de tres días siguientes a aquél en que surta efectos la notificación del requerimiento formulado por la instructora o el instructor."
+      }
+    },
+    "lfpca-sumaria-reclamacion": {
+      "actuacion": "Reclamación en la vía sumaria",
+      "quien": "Parte afectada",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "58-8",
+        "pagina": 47,
+        "texto": "ARTÍCULO 58-8.- Los recursos de reclamación a que se refieren los artículos 59 y 62 de esta Ley, deberán interponerse dentro del plazo de cinco días siguientes a aquél en que surta efectos la notificación de la resolución correspondiente de la Magistrada Instructora o el Magistrado Instructor. Interpuesto cualquiera de los recursos se ordenará correr traslado a la contraparte y esta última deberá expresar lo que a su derecho convenga en un término de tres días y sin más trámite, se dará cuenta a la Sala Regional en que se encuentra radicado el juicio, para que resuelva el recurso en un término de tres días."
+      }
+    },
+    "cpj-demanda": {
+      "actuacion": "Presentar la demanda",
+      "quien": "Parte actora",
+      "dias": 30,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "263",
+        "pagina": 54,
+        "texto": "Artículo 263. La demanda deberá presentarse por escrito o en la modalidad de juicio en línea ante el Tribunal; y por escrito ante el Juzgado respectivo, dentro de los treinta días siguientes a aquél en que haya surtido efectos la notificación del acto o resolución impugnado o a aquél en que se haya ostentado sabedor de su contenido o de su ejecución, con las excepciones siguientes: I. Cuando el interesado fallezca durante el término para la interposición de la demanda, el mismo se ampliará hasta por seis meses; II. Cuando se demande la nulidad de un acto favorable al particular, las autoridades podrán presentar la demanda dentro del año siguiente a la fecha en que sea emitido el acto o resolución, salvo que haya producido efectos de tracto sucesivo, caso en el que podrá demandar la modificación o nulidad en cualquier época sin exceder de un año del último efecto, pero los efectos de la sentencia en caso de ser total o parcialmente desfavorable para el particular sólo se retrotraerán al año anterior a la presentación de la demanda; y III. En caso de negativa ficta, la demanda podrá presentarse en cualquier tiempo, mientras no se notifique la resolución expresa. La demanda podrá enviarse por correo certificado con acuse de recibo, si el actor tiene su domicilio fuera de la ciudad donde resida el Tribunal o Juzgado, en cuyo caso, se tendrá por presentada en la fecha que fue depositada en la oficina de correos."
+      },
+      "modificadores": [
+        {
+          "id": "sin-medio-defensa",
+          "nombre": "El acto no señaló el medio de defensa, la autoridad ante la que procede ni el plazo (art. 138, fr. V)",
+          "multiplicar": 2,
+          "estado": "verificado",
+          "cita": {
+            "fuente": "cpjaemg",
+            "articulo": "144",
+            "pagina": 29,
+            "texto": "Artículo 144. La omisión o irregularidad de los requisitos señalados en el artículo 138 de este Código, producirá la anulabilidad del acto administrativo. El acto anulable se considerará válido, gozará de presunción de legitimidad y ejecutividad y será subsanable por las autoridades administrativas mediante el pleno cumplimiento de los requisitos exigidos por el ordenamiento jurídico para la plena validez y eficacia del acto. Tanto los servidores públicos como los particulares tendrán obligación de cumplirlo. Cuando el acto anulable se subsane producirá efectos retroactivos y se considerará como si siempre hubiese sido válido. Si se incumple con el requisito contemplado en la fracción V del artículo 138 de este Código, los interesados contarán con el doble del plazo que establecen las disposiciones legales o reglamentarias para interponer el recurso o el proceso administrativo, según corresponda.",
+            "fraccion": "último párrafo"
+          }
+        }
+      ]
+    },
+    "cpj-prevencion": {
+      "actuacion": "Desahogar la prevención",
+      "quien": "Parte actora",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "267",
+        "pagina": 56,
+        "texto": "Artículo 267. Cuando la demanda no reúna los requisitos que establece el artículo 265 de este Código, o bien no se adjunten los documentos a que se refiere el artículo anterior, el juzgador requerirá al actor para que en el término de cinco días, la aclare, corrija o complete, con el apercibimiento que, de no hacerlo, se tendrá por no presentada. Respecto de las pruebas documental, pericial y confesional se tendrán por no ofrecidas."
+      }
+    },
+    "cpj-ampliacion": {
+      "actuacion": "Ampliar la demanda",
+      "quien": "Parte actora",
+      "dias": 7,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "284",
+        "pagina": 59,
+        "texto": "Artículo 284. El actor tendrá derecho a ampliar la demanda, dentro de los siete días siguientes a la fecha en que surta efectos la notificación del acuerdo recaído a la contestación de la demanda, en los casos siguientes: I. Cuando se impugne una negativa ficta; II. Cuando en la contestación se sostenga que el juicio es improcedente por consentimiento tácito y el actor considere que la notificación del acto o resolución impugnado se practicó ilegalmente. En este caso, si al dictarse sentencia, se decide que tal notificación fue legalmente practicada y como consecuencia de ello la demanda fue presentada extemporáneamente, se sobreseerá el juicio en relación con el acto administrativo combatido; y III. Cuando con motivo de la contestación, se introduzcan cuestiones que, sin violar el primer párrafo del artículo 282 de este Código, no sean conocidas por el actor al presentar la demanda."
+      }
+    },
+    "cpj-revision": {
+      "actuacion": "Interponer el recurso de revisión",
+      "quien": "Parte afectada",
+      "dias": 10,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "313",
+        "pagina": 74,
+        "texto": "Artículo 313. El recurso se interpondrá ante el Juzgado, con la expresión de agravios dentro de los diez días siguientes a aquél en que surta efectos la notificación de la resolución impugnada; señalando domicilio para oír y recibir notificaciones. El Juzgado, sin más trámite, ordenará que se asiente certificación de la fecha en que se notificó la resolución recurrida, así como de la fecha de presentación del recurso y remitirá el expediente a la Secretaría General de Acuerdos del Tribunal para que la turne a la sala que corresponda, la que acordará sobre su admisión."
+      },
+      "interrupcion": {
+        "nombre": "Se pidió aclaración de la sentencia",
+        "cita": {
+          "fuente": "cpjaemg",
+          "articulo": "304",
+          "pagina": 66,
+          "texto": "Artículo 304. Sólo una vez puede pedirse la aclaración de sentencia y se promoverá ante quien hubiese dictado la resolución, dentro de los tres días siguientes de notificada ésta, señalando con toda precisión la contradicción, ambigüedad o confusión, cuya aclaración se solicite. El juzgador resolverá dentro de los tres días siguientes, sin que pueda variar la sustancia de la resolución. La resolución sobre la aclaración de una sentencia, se considerará parte integrante de ésta, no admitirá ningún recurso e interrumpirá el término para impugnarla."
+        }
+      }
+    },
+    "cpj-aclaracion": {
+      "actuacion": "Pedir aclaración de sentencia",
+      "quien": "Las partes",
+      "dias": 3,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "304",
+        "pagina": 66,
+        "texto": "Artículo 304. Sólo una vez puede pedirse la aclaración de sentencia y se promoverá ante quien hubiese dictado la resolución, dentro de los tres días siguientes de notificada ésta, señalando con toda precisión la contradicción, ambigüedad o confusión, cuya aclaración se solicite. El juzgador resolverá dentro de los tres días siguientes, sin que pueda variar la sustancia de la resolución. La resolución sobre la aclaración de una sentencia, se considerará parte integrante de ésta, no admitirá ningún recurso e interrumpirá el término para impugnarla."
+      },
+      "formas": [
+        {
+          "id": "de-notificada",
+          "nombre": "«dentro de los tres días siguientes de notificada»",
+          "surte": {
+            "seguro": "mismo-dia",
+            "probable": "dia-habil-siguiente"
+          },
+          "explicacion": "El artículo cuenta «de notificada» la sentencia; la regla general cuenta desde que surte efectos. Vence usa la lectura más temprana.",
+          "citas": [
+            {
+              "fuente": "cpjaemg",
+              "articulo": "304",
+              "pagina": 66,
+              "texto": "Artículo 304. Sólo una vez puede pedirse la aclaración de sentencia y se promoverá ante quien hubiese dictado la resolución, dentro de los tres días siguientes de notificada ésta, señalando con toda precisión la contradicción, ambigüedad o confusión, cuya aclaración se solicite. El juzgador resolverá dentro de los tres días siguientes, sin que pueda variar la sustancia de la resolución. La resolución sobre la aclaración de una sentencia, se considerará parte integrante de ésta, no admitirá ningún recurso e interrumpirá el término para impugnarla."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "33",
+              "pagina": 10,
+              "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+            }
+          ]
+        }
+      ]
+    },
+    "cpj-sumaria-demanda": {
+      "actuacion": "Presentar la demanda en la vía sumaria",
+      "quien": "Parte actora",
+      "dias": 30,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "304 C",
+        "pagina": 66,
+        "texto": "Artículo 304 C. La demanda se presentará por escrito o en la modalidad de juicio en línea ante el Tribunal; o por escrito ante el Juzgado respectivo, dentro de los treinta días siguientes a aquél en que haya surtido efectos la notificación de la resolución impugnada o a aquel en que se haya ostentado sabedor de su contenido o de su ejecución."
+      },
+      "modificadores": [
+        {
+          "id": "sin-medio-defensa",
+          "nombre": "El acto no señaló el medio de defensa, la autoridad ante la que procede ni el plazo (art. 138, fr. V)",
+          "multiplicar": 2,
+          "estado": "por-confirmar",
+          "cita": {
+            "fuente": "cpjaemg",
+            "articulo": "144",
+            "pagina": 29,
+            "texto": "Artículo 144. La omisión o irregularidad de los requisitos señalados en el artículo 138 de este Código, producirá la anulabilidad del acto administrativo. El acto anulable se considerará válido, gozará de presunción de legitimidad y ejecutividad y será subsanable por las autoridades administrativas mediante el pleno cumplimiento de los requisitos exigidos por el ordenamiento jurídico para la plena validez y eficacia del acto. Tanto los servidores públicos como los particulares tendrán obligación de cumplirlo. Cuando el acto anulable se subsane producirá efectos retroactivos y se considerará como si siempre hubiese sido válido. Si se incumple con el requisito contemplado en la fracción V del artículo 138 de este Código, los interesados contarán con el doble del plazo que establecen las disposiciones legales o reglamentarias para interponer el recurso o el proceso administrativo, según corresponda.",
+            "fraccion": "último párrafo"
+          },
+          "nota": "No es claro si el plazo doble alcanza a la vía sumaria: Vence lo muestra como escenario."
+        }
+      ]
+    },
+    "cpj-sumaria-ampliacion": {
+      "actuacion": "Ampliar la demanda en la vía sumaria",
+      "quien": "Parte actora",
+      "dias": 3,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "304 F",
+        "pagina": 67,
+        "texto": "Artículo 304 F. El actor tendrá derecho a ampliar la demanda, dentro de los tres días siguientes a la fecha en que surta efectos la notificación del acuerdo recaído a la contestación de la demanda, en los casos que al efecto se establecen en el artículo 284 de este Código. La contestación de la ampliación de la demanda deberá realizarse dentro de los tres días siguientes al en que surta efectos la notificación del acuerdo que la admita."
+      }
+    },
+    "cpj-sumaria-revision": {
+      "actuacion": "Interponer el recurso de revisión (vía sumaria)",
+      "quien": "Parte afectada",
+      "dias": 3,
+      "diasProbable": 10,
+      "tipoDias": "habiles",
+      "estado": "por-confirmar",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "304 N",
+        "pagina": 68,
+        "texto": "Artículo 304 N. A falta de disposición expresa que establezca el plazo respectivo en la vía sumaria, se aplicará el de tres días."
+      },
+      "nota": "El código no fija el plazo de la revisión contra sentencias en la vía sumaria: el supletorio es de 3 días (304 N) y el de la vía ordinaria, de 10 (313). Vence te da la fecha de 3 días."
+    },
+    "cpj-nulidad-notificaciones": {
+      "actuacion": "Promover el incidente de nulidad de notificaciones",
+      "quien": "Parte afectada",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "294",
+        "pagina": 64,
+        "texto": "Artículo 294. El incidente de nulidad de notificaciones se interpondrá dentro de los cinco días siguientes a aquél en que se haya tenido conocimiento de la notificación. Si se declara la nulidad, se ordenará reponer el procedimiento desde la fecha de la notificación anulada. Asimismo, se podrá sancionar al actuario, en los términos que señale la Ley de Responsabilidades Administrativas de los Servidores Públicos del Estado de Guanajuato y sus Municipios."
+      },
+      "formas": [
+        {
+          "id": "conocimiento",
+          "nombre": "Desde que se tuvo conocimiento de la notificación",
+          "surte": {
+            "seguro": "mismo-dia",
+            "probable": "dia-habil-siguiente"
+          },
+          "explicacion": "Corre desde el día siguiente a aquel en que se tuvo conocimiento de la notificación; si se lee como notificación que surte al día hábil siguiente, sería un día después. Vence usa la lectura más temprana.",
+          "citas": [
+            {
+              "fuente": "cpjaemg",
+              "articulo": "294",
+              "pagina": 64,
+              "texto": "Artículo 294. El incidente de nulidad de notificaciones se interpondrá dentro de los cinco días siguientes a aquél en que se haya tenido conocimiento de la notificación. Si se declara la nulidad, se ordenará reponer el procedimiento desde la fecha de la notificación anulada. Asimismo, se podrá sancionar al actuario, en los términos que señale la Ley de Responsabilidades Administrativas de los Servidores Públicos del Estado de Guanajuato y sus Municipios."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "33",
+              "pagina": 10,
+              "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+            }
+          ]
+        }
+      ]
+    },
+    "lfpca-nulidad-notificaciones": {
+      "actuacion": "Promover el incidente de nulidad de notificaciones",
+      "quien": "Parte afectada",
+      "dias": 5,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "33",
+        "pagina": 23,
+        "texto": "ARTÍCULO 33.- Las notificaciones que no fueren hechas conforme a lo dispuesto en esta Ley serán nulas. En este caso la persona perjudicada podrá pedir que se declare la nulidad dentro de los cinco días siguientes a aquél en que conoció el hecho, ofreciendo las pruebas pertinentes en el mismo escrito en que se promueva la nulidad. Las promociones de nulidad notoriamente infundadas se desecharán de plano. Si se admite la promoción, se dará vista a las demás partes por el término de cinco días para que expongan lo que a su derecho convenga; transcurrido dicho plazo, y desahogadas las pruebas correspondientes, se dictará resolución en un plazo que no exceda de diez días. Si se declara la nulidad, la Sala ordenará reponer la notificación anulada y las actuaciones posteriores. Asimismo, se impondrá una multa al actuario o la actuaria, equivalente a diez veces la Unidad de Medida y Actualización sin que exceda del 30% de su sueldo mensual. La persona actuaria podrá ser destituida de su cargo, sin responsabilidad para el Estado en caso de reincidencia."
+      },
+      "formas": [
+        {
+          "id": "conocimiento",
+          "nombre": "Desde que se conoció el hecho",
+          "surte": {
+            "seguro": "mismo-dia",
+            "probable": "dia-habil-siguiente"
+          },
+          "explicacion": "Corre dentro de los cinco días siguientes a aquel en que se conoció el hecho; si se lee como notificación que surte al día hábil siguiente, sería un día después. Vence usa la lectura más temprana.",
+          "citas": [
+            {
+              "fuente": "lfpca",
+              "articulo": "33",
+              "pagina": 23,
+              "texto": "ARTÍCULO 33.- Las notificaciones que no fueren hechas conforme a lo dispuesto en esta Ley serán nulas. En este caso la persona perjudicada podrá pedir que se declare la nulidad dentro de los cinco días siguientes a aquél en que conoció el hecho, ofreciendo las pruebas pertinentes en el mismo escrito en que se promueva la nulidad. Las promociones de nulidad notoriamente infundadas se desecharán de plano. Si se admite la promoción, se dará vista a las demás partes por el término de cinco días para que expongan lo que a su derecho convenga; transcurrido dicho plazo, y desahogadas las pruebas correspondientes, se dictará resolución en un plazo que no exceda de diez días. Si se declara la nulidad, la Sala ordenará reponer la notificación anulada y las actuaciones posteriores. Asimismo, se impondrá una multa al actuario o la actuaria, equivalente a diez veces la Unidad de Medida y Actualización sin que exceda del 30% de su sueldo mensual. La persona actuaria podrá ser destituida de su cargo, sin responsabilidad para el Estado en caso de reincidencia."
+            }
+          ]
+        }
+      ]
+    },
+    "lfpca-recusacion-perito": {
+      "actuacion": "Recusar a la persona perita del Tribunal",
+      "quien": "Parte afectada",
+      "dias": 6,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "35",
+        "pagina": 24,
+        "texto": "La recusación de la persona perita del Tribunal se promoverá, ante la Magistrada Instructora o el Magistrado Instructor, dentro de los seis días siguientes a la fecha en que surta efectos la notificación del acuerdo por el que se le designe. La instructora o instructor pedirá a la persona perita recusada que rinda un informe dentro de los tres días siguientes. A falta de informe, se presumirá cierto el impedimento. La Sala deberá emitir la resolución a la recusación en un plazo no mayor de diez días contados a partir de la recepción del informe, y si encuentra fundada la recusación, substituirá a la persona perita.",
+        "fraccion": "párrafo relativo a la persona perita"
+      }
+    },
+    "lfpca-queja-cumplimiento": {
+      "actuacion": "Interponer la queja por incumplimiento de sentencia",
+      "quien": "Parte afectada",
+      "dias": 15,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "lfpca",
+        "articulo": "58",
+        "pagina": 37,
+        "texto": "II. A petición de parte, la persona afectada podrá ocurrir en queja ante la Sala Regional, la Sección o el Pleno que la dictó, de acuerdo con las reglas siguientes: a) Procederá en contra de los siguientes actos: 1.- La resolución que repita indebidamente la resolución anulada o la que incurra en exceso o en defecto, cuando se dicte pretendiendo acatar una sentencia. 2.- La resolución definitiva emitida y notificada después de concluido el plazo establecido por los artículos 52 y 57, fracción I, inciso b) de esta Ley, cuando se trate de una sentencia dictada con base en las fracciones II y III del artículo 51 de la propia ley, que obligó a la autoridad demandada a iniciar un procedimiento o a emitir una nueva resolución, siempre y cuando se trate de un procedimiento oficioso. 3.- Cuando la autoridad omita dar cumplimiento a la sentencia. 4.- Si la autoridad no da cumplimiento a la orden de suspensión definitiva de la ejecución del acto impugnado en el juicio contencioso administrativo federal. b) Se interpondrá por escrito acompañado, si la hay, de la resolución motivo de la queja, así como de una copia para la autoridad responsable, se presentará ante la Sala Regional, la Sección o el Pleno que dictó la sentencia, dentro de los quince días siguientes a aquél en que surtió efectos la notificación del acto, resolución o manifestación que la provoca. En el supuesto previsto en el inciso anterior, subinciso 3, la persona quejosa podrá interponer su queja en cualquier tiempo, salvo que haya prescrito su derecho. En dicho escrito se expresarán las razones por las que se considera que hubo exceso o defecto; repetición del acto impugnado o del efecto de éste; que precluyó la oportunidad de la autoridad demandada para emitir la resolución definitiva con la que concluya el procedimiento ordenado; o bien, que procede el cumplimiento sustituto. La Magistrada Instructora o el Magistrado Instructor o la Presidenta o el Presidente de la Sección o la Presidenta o el Presidente del Tribunal, en su caso, ordenarán a la autoridad a quien se impute el incumplimiento, que rinda informe dentro del plazo de cinco días en el que justificará el acto que provocó la queja. Vencido el plazo mencionado, con informe o sin él, en un plazo de cinco días se dará cuenta a la Sala Regional, la Sección o el Pleno que corresponda, la que resolverá dentro de los cinco días siguientes.",
+        "fraccion": "fracción II"
+      }
+    },
+    "cpj-queja-cumplimiento": {
+      "actuacion": "Interponer la queja por exceso o defecto en el cumplimiento",
+      "quien": "Parte afectada",
+      "dias": 3,
+      "tipoDias": "habiles",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "325",
+        "pagina": 76,
+        "texto": "Artículo 324. El recurso de queja procederá en contra de los actos o resoluciones de las autoridades demandadas, por exceso o defecto en el cumplimiento de sentencias, en las que se hubiere declarado fundada la pretensión del actor. También procederá en contra de los actos o resoluciones de la autoridad tendientes a repetir el acto anulado. Artículo 325. El recurso deberá interponerse por escrito, ante el juzgador que conozca del asunto, dentro de los tres días siguientes a aquél en el que surta efectos la notificación del cumplimiento de la sentencia, acompañando una copia del escrito del recurso para cada una de las partes."
+      }
+    }
+  },
+  "procedimientos": [
+    {
+      "id": "nulidad-federal",
+      "nombre": "Juicio contencioso administrativo federal",
+      "via": "Vía ordinaria",
+      "calendario": "tfja",
+      "organoSugerido": "Sala Regional del TFJA",
+      "computo": {
+        "formas": [
+          {
+            "id": "cualquiera",
+            "nombre": "Cualquier forma de notificación",
+            "surte": "dia-habil-siguiente",
+            "explicacion": "La notificación surte efectos el día hábil siguiente; el plazo empieza al día siguiente y, si está en días, sólo cuenta los hábiles (los días en que las Salas abren al público).",
+            "citas": [
+              {
+                "fuente": "lfpca",
+                "articulo": "70",
+                "pagina": 58,
+                "texto": "ARTÍCULO 70. Las notificaciones surtirán sus efectos, el día hábil siguiente a aquél en que fueren hechas."
+              },
+              {
+                "fuente": "lfpca",
+                "articulo": "74",
+                "pagina": 59,
+                "texto": "ARTÍCULO 74.- El cómputo de los plazos se sujetará a las reglas siguientes: I. Empezarán a correr a partir del día siguiente a aquél en que surta efectos la notificación. II. Si están fijados en días, se computarán sólo los hábiles entendiéndose por éstos aquellos en que se encuentren abiertas al público las oficinas de las Salas del Tribunal durante el horario normal de labores. La existencia de personal de guardia no habilita los días en que se suspendan las labores. III. Si están señalados en periodos o tienen una fecha determinada para su extinción, se comprenderán los días inhábiles; no obstante, si el último día del plazo o la fecha determinada es inhábil, el término se prorrogará hasta el siguiente día hábil. IV. Cuando los plazos se fijen por mes o por año, sin especificar que sean de calendario se entenderá en el primer caso que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició y en el segundo caso, el término vencerá el mismo día del siguiente año de calendario a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario."
+              }
+            ]
+          }
+        ]
+      },
+      "suspensiones": [
+        {
+          "id": "fallecimiento",
+          "nombre": "Falleció la persona interesada durante el plazo para demandar",
+          "topeMeses": 12,
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo quinto"
+          }
+        },
+        {
+          "id": "incapacidad",
+          "nombre": "Incapacidad o declaración de ausencia decretadas por autoridad judicial",
+          "topeMeses": 12,
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo sexto"
+          }
+        },
+        {
+          "id": "tratado",
+          "nombre": "Procedimiento de resolución de controversias de un tratado para evitar la doble tributación",
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo quinto"
+          }
+        }
+      ],
+      "etapas": [
+        {
+          "id": "acto",
+          "nombre": "Resolución notificada",
+          "llano": "Te notificaron la resolución que vamos a impugnar.",
+          "plazo": "lfpca-demanda"
+        },
+        {
+          "id": "demanda",
+          "nombre": "Demanda presentada",
+          "llano": "Presentamos la demanda; esperamos que la Sala la admita."
+        },
+        {
+          "id": "desechamiento",
+          "nombre": "Demanda desechada",
+          "llano": "La Sala desechó la demanda; podemos recurrir esa decisión.",
+          "plazo": "lfpca-reclamacion"
+        },
+        {
+          "id": "admision",
+          "nombre": "Demanda admitida",
+          "llano": "La Sala admitió la demanda; la autoridad tiene que contestarla."
+        },
+        {
+          "id": "ampliacion",
+          "nombre": "Contestación: corre la ampliación",
+          "llano": "La autoridad ya contestó; estamos en tiempo de ampliar la demanda.",
+          "plazo": "lfpca-ampliacion"
+        },
+        {
+          "id": "alegatos",
+          "nombre": "Alegatos",
+          "llano": "El juicio está por cerrarse; presentamos alegatos.",
+          "plazo": "lfpca-alegatos"
+        },
+        {
+          "id": "sentencia",
+          "nombre": "Sentencia",
+          "llano": "La Sala dictó sentencia."
+        }
+      ],
+      "acuerdos": {
+        "admision": "admision",
+        "desechamiento": "desechamiento",
+        "contestacion": "ampliacion",
+        "contestacion-ampliacion": "ampliacion",
+        "alegatos": "alegatos",
+        "cierre": "alegatos",
+        "sentencia": "sentencia"
+      },
+      "incidentes": [
+        {
+          "id": "lfpca-nulidad-notificaciones",
+          "nombre": "Nulidad de notificaciones",
+          "suspende": true,
+          "citaSuspende": {
+            "fuente": "lfpca",
+            "articulo": "39",
+            "pagina": 25,
+            "texto": "ARTÍCULO 39.- Cuando se promueva alguno de los incidentes previstos en el artículo 29, se suspenderá el juicio en el principal hasta que se dicte la resolución correspondiente.",
+            "fraccion": "párrafo primero"
+          }
+        },
+        {
+          "id": "lfpca-recusacion-perito",
+          "nombre": "Recusación de la persona perita",
+          "suspende": false
+        },
+        {
+          "id": "lfpca-queja-cumplimiento",
+          "nombre": "Queja por incumplimiento de sentencia",
+          "suspende": false
+        }
+      ]
+    },
+    {
+      "id": "nulidad-federal-sumaria",
+      "nombre": "Juicio contencioso administrativo federal",
+      "via": "Vía sumaria",
+      "calendario": "tfja",
+      "organoSugerido": "Sala Regional del TFJA",
+      "computo": {
+        "formas": [
+          {
+            "id": "cualquiera",
+            "nombre": "Cualquier forma de notificación",
+            "surte": "dia-habil-siguiente",
+            "explicacion": "La notificación surte efectos el día hábil siguiente; el plazo empieza al día siguiente y, si está en días, sólo cuenta los hábiles (los días en que las Salas abren al público).",
+            "citas": [
+              {
+                "fuente": "lfpca",
+                "articulo": "70",
+                "pagina": 58,
+                "texto": "ARTÍCULO 70. Las notificaciones surtirán sus efectos, el día hábil siguiente a aquél en que fueren hechas."
+              },
+              {
+                "fuente": "lfpca",
+                "articulo": "74",
+                "pagina": 59,
+                "texto": "ARTÍCULO 74.- El cómputo de los plazos se sujetará a las reglas siguientes: I. Empezarán a correr a partir del día siguiente a aquél en que surta efectos la notificación. II. Si están fijados en días, se computarán sólo los hábiles entendiéndose por éstos aquellos en que se encuentren abiertas al público las oficinas de las Salas del Tribunal durante el horario normal de labores. La existencia de personal de guardia no habilita los días en que se suspendan las labores. III. Si están señalados en periodos o tienen una fecha determinada para su extinción, se comprenderán los días inhábiles; no obstante, si el último día del plazo o la fecha determinada es inhábil, el término se prorrogará hasta el siguiente día hábil. IV. Cuando los plazos se fijen por mes o por año, sin especificar que sean de calendario se entenderá en el primer caso que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició y en el segundo caso, el término vencerá el mismo día del siguiente año de calendario a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario."
+              }
+            ]
+          }
+        ]
+      },
+      "suspensiones": [
+        {
+          "id": "fallecimiento",
+          "nombre": "Falleció la persona interesada durante el plazo para demandar",
+          "topeMeses": 12,
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo quinto"
+          }
+        },
+        {
+          "id": "incapacidad",
+          "nombre": "Incapacidad o declaración de ausencia decretadas por autoridad judicial",
+          "topeMeses": 12,
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo sexto"
+          }
+        },
+        {
+          "id": "tratado",
+          "nombre": "Procedimiento de resolución de controversias de un tratado para evitar la doble tributación",
+          "plazos": [
+            "lfpca-demanda",
+            "lfpca-sumaria-demanda"
+          ],
+          "cita": {
+            "fuente": "lfpca",
+            "articulo": "13",
+            "pagina": 10,
+            "texto": "Cuando la persona interesada fallezca durante el plazo para iniciar juicio, el plazo se suspenderá hasta un año, si antes no se ha aceptado el cargo de representante de la sucesión. También se suspenderá el plazo para interponer la demanda si la persona particular solicita a las autoridades fiscales iniciar el procedimiento de resolución de controversias contenido en un tratado para evitar la doble tributación, incluyendo en su caso, el procedimiento arbitral. En estos casos cesará la suspensión cuando se notifique la resolución que da por terminado dicho procedimiento, inclusive en el caso de que se dé por terminado a petición de la persona interesada. En los casos de incapacidad o declaración de ausencia, decretadas por autoridad judicial, el plazo para interponer el juicio contencioso administrativo federal se suspenderá hasta por un año. La suspensión cesará tan pronto como se acredite que se ha aceptado el cargo de persona tutora del incapaz o representante legal de la persona ausente, siendo en perjuicio de la persona particular si durante el plazo antes mencionado no se provee sobre su representación.",
+            "fraccion": "párrafo quinto"
+          }
+        }
+      ],
+      "etapas": [
+        {
+          "id": "acto",
+          "nombre": "Resolución notificada",
+          "llano": "Te notificaron la resolución que vamos a impugnar.",
+          "plazo": "lfpca-sumaria-demanda"
+        },
+        {
+          "id": "demanda",
+          "nombre": "Demanda presentada",
+          "llano": "Presentamos la demanda; esperamos que la admitan."
+        },
+        {
+          "id": "desechamiento",
+          "nombre": "Demanda desechada",
+          "llano": "La Sala desechó la demanda; podemos recurrir esa decisión.",
+          "plazo": "lfpca-sumaria-reclamacion"
+        },
+        {
+          "id": "admision",
+          "nombre": "Demanda admitida",
+          "llano": "Admitieron la demanda; la autoridad tiene que contestarla."
+        },
+        {
+          "id": "ampliacion",
+          "nombre": "Contestación: corre la ampliación",
+          "llano": "La autoridad ya contestó; estamos en tiempo de ampliar la demanda.",
+          "plazo": "lfpca-sumaria-ampliacion"
+        },
+        {
+          "id": "sentencia",
+          "nombre": "Sentencia",
+          "llano": "Se dictó sentencia."
+        }
+      ],
+      "acuerdos": {
+        "admision": "admision",
+        "desechamiento": "desechamiento",
+        "contestacion": "ampliacion",
+        "contestacion-ampliacion": "ampliacion",
+        "sentencia": "sentencia"
+      },
+      "incidentes": [
+        {
+          "id": "lfpca-nulidad-notificaciones",
+          "nombre": "Nulidad de notificaciones",
+          "suspende": true,
+          "citaSuspende": {
+            "fuente": "lfpca",
+            "articulo": "39",
+            "pagina": 25,
+            "texto": "ARTÍCULO 39.- Cuando se promueva alguno de los incidentes previstos en el artículo 29, se suspenderá el juicio en el principal hasta que se dicte la resolución correspondiente.",
+            "fraccion": "párrafo primero"
+          }
+        },
+        {
+          "id": "lfpca-queja-cumplimiento",
+          "nombre": "Queja por incumplimiento de sentencia",
+          "suspende": false
+        }
+      ]
+    },
+    {
+      "id": "amparo-indirecto",
+      "nombre": "Amparo indirecto",
+      "via": "Juzgado de Distrito",
+      "calendario": "pjf",
+      "organoSugerido": "Juzgado de Distrito",
+      "computo": {
+        "formas": [
+          {
+            "id": "parte",
+            "nombre": "A una parte, personal o por lista",
+            "surte": {
+              "seguro": "dia-siguiente",
+              "probable": "dia-habil-siguiente"
+            },
+            "explicacion": "Surte efectos desde el día siguiente al de la notificación personal o al de la fijación de la lista; el plazo corre desde el día siguiente y se cuenta en días hábiles. Si ese día siguiente es inhábil, hay dos lecturas: Vence usa la más temprana.",
+            "citas": [
+              {
+                "fuente": "lamp",
+                "articulo": "31",
+                "pagina": 16,
+                "texto": "I. Las que correspondan a las autoridades responsables y a las autoridades que tengan el carácter de terceras interesadas, desde el momento en que hayan quedado legalmente hechas. Cuando el oficio que contenga el auto o resolución que se debe notificar se envíe por correo y no se trate de la suspensión, en la fecha que conste en el acuse de recibo, siempre y cuando sea un día hábil. En caso contrario, a la primera hora del día hábil siguiente; II. Las demás, desde el día siguiente al de la notificación personal o al de la fijación y publicación de la lista que se realice en los términos de la presente Ley. Tratándose de aquellas personas usuarias que cuenten con Firma Electrónica, la notificación por lista surtirá sus efectos cuando llegado el término al que se refiere la fracción II del artículo 30, no hubieren generado la constancia electrónica que acredite la consulta de los archivos respectivos, debiendo asentar el actuario o actuaria la razón correspondiente, y III. Las realizadas por vía electrónica cuando se genere la constancia de la consulta realizada, la cual, por una parte, el órgano jurisdiccional digitalizará para el expediente electrónico y, por otra, hará una impresión que agregará al expediente impreso correspondiente como constancia de notificación. Se entiende generada la constancia cuando el sistema electrónico del Poder Judicial de la Federación produzca el aviso de la hora en que se recupere la determinación judicial correspondiente, contenida en el archivo electrónico.",
+                "fraccion": "fracción II"
+              },
+              {
+                "fuente": "lamp",
+                "articulo": "22",
+                "pagina": 10,
+                "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
+              }
+            ]
+          },
+          {
+            "id": "autoridad",
+            "nombre": "A una autoridad",
+            "surte": "mismo-dia",
+            "explicacion": "A las autoridades la notificación surte efectos desde que queda legalmente hecha; el plazo corre desde el día siguiente.",
+            "citas": [
+              {
+                "fuente": "lamp",
+                "articulo": "31",
+                "pagina": 16,
+                "texto": "I. Las que correspondan a las autoridades responsables y a las autoridades que tengan el carácter de terceras interesadas, desde el momento en que hayan quedado legalmente hechas. Cuando el oficio que contenga el auto o resolución que se debe notificar se envíe por correo y no se trate de la suspensión, en la fecha que conste en el acuse de recibo, siempre y cuando sea un día hábil. En caso contrario, a la primera hora del día hábil siguiente; II. Las demás, desde el día siguiente al de la notificación personal o al de la fijación y publicación de la lista que se realice en los términos de la presente Ley. Tratándose de aquellas personas usuarias que cuenten con Firma Electrónica, la notificación por lista surtirá sus efectos cuando llegado el término al que se refiere la fracción II del artículo 30, no hubieren generado la constancia electrónica que acredite la consulta de los archivos respectivos, debiendo asentar el actuario o actuaria la razón correspondiente, y III. Las realizadas por vía electrónica cuando se genere la constancia de la consulta realizada, la cual, por una parte, el órgano jurisdiccional digitalizará para el expediente electrónico y, por otra, hará una impresión que agregará al expediente impreso correspondiente como constancia de notificación. Se entiende generada la constancia cuando el sistema electrónico del Poder Judicial de la Federación produzca el aviso de la hora en que se recupere la determinación judicial correspondiente, contenida en el archivo electrónico.",
+                "fraccion": "fracción I"
+              },
+              {
+                "fuente": "lamp",
+                "articulo": "22",
+                "pagina": 10,
+                "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
+              }
+            ]
+          },
+          {
+            "id": "electronica",
+            "nombre": "Electrónica (constancia de consulta)",
+            "surte": "mismo-dia",
+            "explicacion": "La notificación electrónica surte efectos cuando se genera la constancia de consulta; usa como fecha la de esa constancia.",
+            "citas": [
+              {
+                "fuente": "lamp",
+                "articulo": "31",
+                "pagina": 16,
+                "texto": "I. Las que correspondan a las autoridades responsables y a las autoridades que tengan el carácter de terceras interesadas, desde el momento en que hayan quedado legalmente hechas. Cuando el oficio que contenga el auto o resolución que se debe notificar se envíe por correo y no se trate de la suspensión, en la fecha que conste en el acuse de recibo, siempre y cuando sea un día hábil. En caso contrario, a la primera hora del día hábil siguiente; II. Las demás, desde el día siguiente al de la notificación personal o al de la fijación y publicación de la lista que se realice en los términos de la presente Ley. Tratándose de aquellas personas usuarias que cuenten con Firma Electrónica, la notificación por lista surtirá sus efectos cuando llegado el término al que se refiere la fracción II del artículo 30, no hubieren generado la constancia electrónica que acredite la consulta de los archivos respectivos, debiendo asentar el actuario o actuaria la razón correspondiente, y III. Las realizadas por vía electrónica cuando se genere la constancia de la consulta realizada, la cual, por una parte, el órgano jurisdiccional digitalizará para el expediente electrónico y, por otra, hará una impresión que agregará al expediente impreso correspondiente como constancia de notificación. Se entiende generada la constancia cuando el sistema electrónico del Poder Judicial de la Federación produzca el aviso de la hora en que se recupere la determinación judicial correspondiente, contenida en el archivo electrónico.",
+                "fraccion": "fracción III"
+              },
+              {
+                "fuente": "lamp",
+                "articulo": "22",
+                "pagina": 10,
+                "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
+              }
+            ]
+          }
+        ]
+      },
+      "suspensiones": [
+        {
+          "id": "suspension-labores",
+          "nombre": "Suspensión de labores del órgano o fuerza mayor",
+          "cita": {
+            "fuente": "lamp",
+            "articulo": "19",
+            "pagina": 9,
+            "texto": "Artículo 19. Son días hábiles para la promoción, substanciación y resolución de los juicios de amparo todos los del año, con excepción de los sábados y domingos, uno de enero, cinco de febrero, veintiuno de marzo, uno y cinco de mayo, catorce y dieciséis de septiembre, doce de octubre, veinte de noviembre y veinticinco de diciembre, así como aquellos en que se suspendan las labores en el órgano jurisdiccional ante el cual se tramite el juicio de amparo, o cuando no pueda funcionar por causa de fuerza mayor."
+          }
+        }
+      ],
+      "etapas": [
+        {
+          "id": "acto",
+          "nombre": "Acto reclamado conocido",
+          "llano": "Conocimos el acto contra el que vamos a pedir amparo.",
+          "plazo": "lamp-demanda"
+        },
+        {
+          "id": "demanda",
+          "nombre": "Demanda presentada",
+          "llano": "Presentamos la demanda de amparo; esperamos que la admitan."
+        },
+        {
+          "id": "desechamiento",
+          "nombre": "Demanda desechada",
+          "llano": "El juzgado desechó la demanda; podemos recurrir esa decisión.",
+          "plazo": "lamp-queja"
+        },
+        {
+          "id": "suspension-provisional",
+          "nombre": "Suspensión provisional resuelta",
+          "llano": "El juzgado resolvió la suspensión provisional; si no nos favorece, la recurrimos en dos días.",
+          "plazo": "lamp-queja-suspension"
+        },
+        {
+          "id": "admision",
+          "nombre": "Demanda admitida",
+          "llano": "El juzgado admitió la demanda y pidió informes a las autoridades."
+        },
+        {
+          "id": "suspension-definitiva",
+          "nombre": "Suspensión definitiva resuelta",
+          "llano": "El juzgado resolvió la suspensión definitiva; si no nos favorece, la recurrimos.",
+          "plazo": "lamp-revision"
+        },
+        {
+          "id": "sentencia",
+          "nombre": "Sentencia notificada",
+          "llano": "El juzgado dictó sentencia; si no nos favorece, la recurrimos.",
+          "plazo": "lamp-revision"
+        }
+      ],
+      "acuerdos": {
+        "admision": "admision",
+        "desechamiento": "desechamiento",
+        "suspension-provisional": "suspension-provisional",
+        "suspension-definitiva": "suspension-definitiva",
+        "sentencia": "sentencia"
+      },
+      "incidentes": [
+        {
+          "id": null,
+          "nombre": "Nulidad de notificaciones",
+          "suspende": false,
+          "nota": "En amparo no corre un plazo en días: se pide en la siguiente actuación en que comparezcas, y no suspende el juicio.",
+          "cita": {
+            "fuente": "lamp",
+            "articulo": "68",
+            "pagina": 28,
+            "texto": "Artículo 68. Antes de la sentencia definitiva las partes podrán pedir la nulidad de notificaciones en el expediente que la hubiere motivado, en la siguiente actuación en que comparezcan. Dictada la sentencia definitiva, podrán pedir la nulidad de las notificaciones realizadas con posterioridad a ésta, en la siguiente actuación que comparezcan. Este incidente se tramitará en términos del artículo anterior y no suspenderá el procedimiento. Las promociones de nulidad notoriamente improcedentes se desecharán de plano."
+          }
+        }
+      ],
+      "organos": [
+        {
+          "nombre": "Juzgado Tercero de Distrito en el Estado de Guanajuato (León)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Cuarto de Distrito en el Estado de Guanajuato (León)",
+          "calendario": "pjf-dic"
+        },
+        {
+          "nombre": "Juzgado Séptimo de Distrito en el Estado de Guanajuato (León)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Decimoprimero de Distrito en el Estado de Guanajuato (León)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Decimosegundo de Distrito en el Estado de Guanajuato (León)",
+          "calendario": "pjf-dic"
+        },
+        {
+          "nombre": "Juzgado Primero de Distrito en el Estado de Guanajuato (Guanajuato)",
+          "calendario": "pjf-dic"
+        },
+        {
+          "nombre": "Juzgado Segundo de Distrito en el Estado de Guanajuato (Guanajuato)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Quinto de Distrito en el Estado de Guanajuato (Celaya)",
+          "calendario": "pjf-dic"
+        },
+        {
+          "nombre": "Juzgado Sexto de Distrito en el Estado de Guanajuato (Celaya)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Octavo de Distrito en el Estado de Guanajuato (Celaya)",
+          "calendario": "pjf-ene2"
+        },
+        {
+          "nombre": "Juzgado Noveno de Distrito en el Estado de Guanajuato (Irapuato)",
+          "calendario": "pjf-ene"
+        },
+        {
+          "nombre": "Juzgado Décimo de Distrito en el Estado de Guanajuato (Irapuato)",
+          "calendario": "pjf-dic"
+        }
+      ]
+    },
+    {
+      "id": "jam-ordinaria",
+      "nombre": "Proceso administrativo (Juzgados Administrativos Municipales de Guanajuato)",
+      "via": "Vía ordinaria",
+      "calendario": "jam-leon",
+      "organoSugerido": "Juzgado Administrativo Municipal de León",
+      "computo": {
+        "formas": [
+          {
+            "id": "cualquiera",
+            "nombre": "Cualquier forma de notificación",
+            "surte": "dia-habil-siguiente",
+            "explicacion": "La notificación surte efectos el día hábil siguiente; el plazo corre desde el día siguiente, sólo cuenta días hábiles e incluye el día del vencimiento.",
+            "citas": [
+              {
+                "fuente": "cpjaemg",
+                "articulo": "44",
+                "pagina": 13,
+                "texto": "Artículo 44. Las notificaciones surtirán sus efectos el día hábil siguiente a aquél en que se practiquen."
+              },
+              {
+                "fuente": "cpjaemg",
+                "articulo": "33",
+                "pagina": 10,
+                "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+              }
+            ]
+          }
+        ]
+      },
+      "suspensiones": [
+        {
+          "id": "fuerza-mayor",
+          "nombre": "Suspensión por fuerza mayor o caso fortuito decretada por la autoridad",
+          "cita": {
+            "fuente": "cpjaemg",
+            "articulo": "34",
+            "pagina": 10,
+            "texto": "Artículo 34. En los procedimientos los plazos podrán suspenderse por causa de fuerza mayor o caso fortuito, debidamente fundada y motivada por la autoridad competente."
+          }
+        }
+      ],
+      "etapas": [
+        {
+          "id": "acto",
+          "nombre": "Acto o multa notificados",
+          "llano": "Te notificaron el acto o la multa que vamos a impugnar.",
+          "plazo": "cpj-demanda"
+        },
+        {
+          "id": "demanda",
+          "nombre": "Demanda presentada",
+          "llano": "Presentamos la demanda; esperamos que el juzgado la admita."
+        },
+        {
+          "id": "prevencion",
+          "nombre": "Prevención",
+          "llano": "El juzgado pidió aclarar o completar la demanda.",
+          "plazo": "cpj-prevencion"
+        },
+        {
+          "id": "desechamiento",
+          "nombre": "Demanda desechada",
+          "llano": "El juzgado desechó la demanda; podemos recurrir esa decisión.",
+          "plazo": "cpj-revision"
+        },
+        {
+          "id": "suspension",
+          "nombre": "Acuerdo sobre la suspensión",
+          "llano": "El juzgado resolvió la suspensión; si no nos favorece, la recurrimos.",
+          "plazo": "cpj-revision"
+        },
+        {
+          "id": "admision",
+          "nombre": "Demanda admitida",
+          "llano": "El juzgado admitió la demanda; la autoridad tiene que contestarla."
+        },
+        {
+          "id": "ampliacion",
+          "nombre": "Contestación: corre la ampliación",
+          "llano": "La autoridad ya contestó; estamos en tiempo de ampliar la demanda.",
+          "plazo": "cpj-ampliacion"
+        },
+        {
+          "id": "audiencia",
+          "nombre": "Audiencia y alegatos",
+          "llano": "Se celebra la audiencia; los alegatos se presentan por escrito en ella."
+        },
+        {
+          "id": "sentencia",
+          "nombre": "Sentencia notificada",
+          "llano": "El juzgado dictó sentencia; si no nos favorece, la recurrimos.",
+          "plazo": "cpj-revision"
+        }
+      ],
+      "acuerdos": {
+        "prevencion": "prevencion",
+        "admision": "admision",
+        "desechamiento": "desechamiento",
+        "suspension-provisional": "suspension",
+        "suspension-definitiva": "suspension",
+        "contestacion": "ampliacion",
+        "contestacion-ampliacion": "ampliacion",
+        "alegatos": "audiencia",
+        "sentencia": "sentencia"
+      },
+      "incidentes": [
+        {
+          "id": "cpj-nulidad-notificaciones",
+          "nombre": "Nulidad de notificaciones",
+          "suspende": true,
+          "citaSuspende": {
+            "fuente": "cpjaemg",
+            "articulo": "290",
+            "pagina": 63,
+            "texto": "Artículo 290. Serán incidentes de previo y especial pronunciamiento que suspenden la tramitación del proceso administrativo hasta su resolución: I. La acumulación de autos; y II. La nulidad de notificaciones."
+          }
+        },
+        {
+          "id": "cpj-queja-cumplimiento",
+          "nombre": "Queja por exceso o defecto en el cumplimiento",
+          "suspende": false
+        }
+      ]
+    },
+    {
+      "id": "jam-sumaria",
+      "nombre": "Proceso administrativo (Juzgados Administrativos Municipales de Guanajuato)",
+      "via": "Vía sumaria",
+      "calendario": "jam-leon",
+      "organoSugerido": "Juzgado Administrativo Municipal de León",
+      "computo": {
+        "formas": [
+          {
+            "id": "cualquiera",
+            "nombre": "Cualquier forma de notificación",
+            "surte": "dia-habil-siguiente",
+            "explicacion": "La notificación surte efectos el día hábil siguiente; el plazo corre desde el día siguiente, sólo cuenta días hábiles e incluye el día del vencimiento.",
+            "citas": [
+              {
+                "fuente": "cpjaemg",
+                "articulo": "44",
+                "pagina": 13,
+                "texto": "Artículo 44. Las notificaciones surtirán sus efectos el día hábil siguiente a aquél en que se practiquen."
+              },
+              {
+                "fuente": "cpjaemg",
+                "articulo": "33",
+                "pagina": 10,
+                "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+              }
+            ]
+          }
+        ]
+      },
+      "suspensiones": [
+        {
+          "id": "fuerza-mayor",
+          "nombre": "Suspensión por fuerza mayor o caso fortuito decretada por la autoridad",
+          "cita": {
+            "fuente": "cpjaemg",
+            "articulo": "34",
+            "pagina": 10,
+            "texto": "Artículo 34. En los procedimientos los plazos podrán suspenderse por causa de fuerza mayor o caso fortuito, debidamente fundada y motivada por la autoridad competente."
+          }
+        }
+      ],
+      "etapas": [
+        {
+          "id": "acto",
+          "nombre": "Multa o crédito notificados",
+          "llano": "Te notificaron la multa o el crédito que vamos a impugnar.",
+          "plazo": "cpj-sumaria-demanda"
+        },
+        {
+          "id": "demanda",
+          "nombre": "Demanda presentada",
+          "llano": "Presentamos la demanda; esperamos que el juzgado la admita."
+        },
+        {
+          "id": "admision",
+          "nombre": "Demanda admitida",
+          "llano": "El juzgado admitió la demanda; la autoridad tiene que contestarla."
+        },
+        {
+          "id": "ampliacion",
+          "nombre": "Contestación: corre la ampliación",
+          "llano": "La autoridad ya contestó; la ampliación en esta vía es de sólo tres días.",
+          "plazo": "cpj-sumaria-ampliacion"
+        },
+        {
+          "id": "audiencia",
+          "nombre": "Audiencia y alegatos",
+          "llano": "Se celebra la audiencia; los alegatos se presentan por escrito en ella."
+        },
+        {
+          "id": "sentencia",
+          "nombre": "Sentencia notificada",
+          "llano": "El juzgado dictó sentencia; si no nos favorece, la recurrimos.",
+          "plazo": "cpj-sumaria-revision"
+        }
+      ],
+      "acuerdos": {
+        "admision": "admision",
+        "contestacion": "ampliacion",
+        "contestacion-ampliacion": "ampliacion",
+        "alegatos": "audiencia",
+        "sentencia": "sentencia"
+      },
+      "incidentes": [
+        {
+          "id": "cpj-nulidad-notificaciones",
+          "nombre": "Nulidad de notificaciones",
+          "suspende": true,
+          "citaSuspende": {
+            "fuente": "cpjaemg",
+            "articulo": "290",
+            "pagina": 63,
+            "texto": "Artículo 290. Serán incidentes de previo y especial pronunciamiento que suspenden la tramitación del proceso administrativo hasta su resolución: I. La acumulación de autos; y II. La nulidad de notificaciones."
+          }
+        },
+        {
+          "id": "cpj-queja-cumplimiento",
+          "nombre": "Queja por exceso o defecto en el cumplimiento",
+          "suspende": false
+        }
+      ]
+    }
+  ]
+}

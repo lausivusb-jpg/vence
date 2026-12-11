@@ -82,7 +82,10 @@ export function calcularPlazo({
     throw new Error('El plazo necesita un número entero mayor que cero.');
   }
   const aplicados = modificadores.filter((m) => m.estado === 'verificado' || escenario === 'probable');
-  const dias = aplicados.reduce((n, m) => (m.multiplicar ? n * m.multiplicar : n), plazo.dias);
+  // Cuando la ley admite dos lecturas del número o del tipo de días, el escenario probable usa la otra.
+  const diasBase = escenario === 'probable' && plazo.diasProbable ? plazo.diasProbable : plazo.dias;
+  plazo = { ...plazo, tipoDias: escenario === 'probable' && plazo.tipoProbable ? plazo.tipoProbable : plazo.tipoDias };
+  const dias = aplicados.reduce((n, m) => (m.multiplicar ? n * m.multiplicar : n), diasBase);
 
   const cal = conSuspensiones(calendario, suspensiones);
   const inhabil = (f) => esInhabil(f, cal, escenario);
@@ -205,6 +208,12 @@ export function calcularConEscenarios(args) {
     }
     if (typeof args.computo.surte === 'object' && args.computo.surte.seguro !== args.computo.surte.probable) {
       dudas.push({ motivo: 'Hay dos lecturas sobre cuándo surte efectos la notificación', estado: 'por-confirmar' });
+    }
+    if (args.plazo.diasProbable) {
+      dudas.push({ motivo: `La ley admite dos lecturas: ${args.plazo.dias} o ${args.plazo.diasProbable} días`, estado: 'por-confirmar' });
+    }
+    if (args.plazo.tipoProbable) {
+      dudas.push({ motivo: 'La ley admite contar estos días como naturales o como hábiles', estado: 'por-confirmar' });
     }
   }
   let presentarA = null;

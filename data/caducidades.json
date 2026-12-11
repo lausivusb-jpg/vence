@@ -1,0 +1,246 @@
+{
+  "presets": [
+    {
+      "id": "cpj-inactividad",
+      "nombre": "Sobreseimiento por inactividad del actor (Juzgados Administrativos de Guanajuato)",
+      "plazo": {
+        "dias": 300,
+        "tipoDias": "naturales"
+      },
+      "tipoProbable": "habiles",
+      "calendario": "jam-leon",
+      "inicio": "Día siguiente a aquel en que surtió efectos la notificación de la última resolución tendente a llevar adelante el procedimiento.",
+      "interrumpe": "Cualquier acto procesal del actor necesario para la continuación del proceso.",
+      "nota": "No procede una vez celebrada la audiencia. «Días consecutivos»: Vence los cuenta naturales (la fecha más temprana) y avisa la lectura en días hábiles.",
+      "estado": "verificado",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "262",
+        "pagina": 54,
+        "texto": "Artículo 262. En el proceso administrativo procede el sobreseimiento cuando: I. El actor se desista de la demanda; II. Durante el proceso apareciere o sobreviniere alguna de las causas de improcedencia a que se refiere el artículo anterior; III. El demandante fallezca durante el proceso, si su derecho es intransmisible o si su muerte lo deja sin materia; y IV. El actor no haya efectuado ningún acto procesal durante el término de trescientos días consecutivos, siempre que la promoción o acto sea necesaria para la continuación del proceso, término que se computará a partir del día siguiente a aquel en que surtió efectos la notificación de la última resolución tendente a llevar adelante el procedimiento. Celebrada la audiencia no procederá el sobreseimiento por esta causa; V. La autoridad demandada haya satisfecho la pretensión del actor. VI. Convenio celebrado entre las partes, siempre y cuando no sea contrario a las disposiciones jurídicas normativas ni afecte los derechos de tercero. Los convenios respectivos podrán ser aprobados por el Magistrado de la Sala de conocimiento o por los juzgados administrativos municipales, y producirán todos sus efectos jurídicos inherentes a una sentencia ejecutoria, con autoridad de cosa juzgada. Cuando el convenio sea obscuro, irregular o incompleto, la autoridad podrá requerir a las partes para que lo aclare, corrija o complete en un término de tres días, apercibiéndolo que, de no hacerlo se tendrá por no presentado. Para dictar resolución en los casos de sobreseimiento, no será necesario que se hubiere celebrado la audiencia.",
+        "fraccion": "fracción IV"
+      },
+      "tipo": "dias"
+    },
+    {
+      "id": "cff-146",
+      "tipo": "anios",
+      "nombre": "Prescripción de un crédito fiscal federal",
+      "anios": 5,
+      "topeAnios": 10,
+      "calendario": "sat",
+      "inicioEtiqueta": "Fecha en que el pago pudo ser legalmente exigido",
+      "interrupciones": {
+        "permitidas": true,
+        "etiqueta": "Gestión de cobro notificada o reconocimiento del deudor"
+      },
+      "suspensiones": {
+        "permitidas": true,
+        "etiqueta": "Procedimiento administrativo de ejecución suspendido, o domicilio abandonado o mal señalado"
+      },
+      "estado": "verificado",
+      "citas": [
+        {
+          "fuente": "cff",
+          "articulo": "146",
+          "pagina": 214,
+          "texto": "Artículo 146. El crédito fiscal se extingue por prescripción en el término de cinco años.",
+          "fraccion": "párrafo primero"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "146",
+          "pagina": 214,
+          "texto": "El término de la prescripción se inicia a partir de la fecha en que el pago pudo ser legalmente exigido y se podrá oponer como excepción en los recursos administrativos o a través del juicio contencioso administrativo. El término para que se consuma la prescripción se interrumpe con cada gestión de cobro que el acreedor notifique o haga saber al deudor o por el reconocimiento expreso o tácito de éste respecto de la existencia del crédito. Se considera gestión de cobro cualquier actuación de la autoridad dentro del procedimiento administrativo de ejecución, siempre que se haga del conocimiento del deudor.",
+          "fraccion": "párrafo segundo"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "146",
+          "pagina": 214,
+          "texto": "Cuando se suspenda el procedimiento administrativo de ejecución en los términos del artículo 144 de este Código, también se suspenderá el plazo de la prescripción.",
+          "fraccion": "párrafo tercero"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "146",
+          "pagina": 214,
+          "texto": "Asimismo, se suspenderá el plazo a que se refiere este artículo cuando el contribuyente hubiera desocupado su domicilio fiscal sin haber presentado el aviso de cambio correspondiente o cuando hubiere señalado de manera incorrecta su domicilio fiscal.",
+          "fraccion": "párrafo cuarto"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "146",
+          "pagina": 214,
+          "texto": "El plazo para que se configure la prescripción, en ningún caso, incluyendo cuando este se haya interrumpido, podrá exceder de diez años contados a partir de que el crédito fiscal pudo ser legalmente exigido. En dicho plazo no se computarán los periodos en los que se encontraba suspendido por las causas previstas en este artículo.",
+          "fraccion": "párrafo quinto"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "12",
+          "pagina": 7,
+          "texto": "Cuando los plazos se fijen por mes o por año, sin especificar que sean de calendario, se entenderá que en el primer caso el plazo concluye el mismo día del mes de calendario posterior a aquél en que se inició y en el segundo, el término vencerá el mismo día del siguiente año de calendario a aquél en que se inició. En los plazos que se fijen por mes o por año cuando no exista el mismo día en el mes de calendario correspondiente, el término será el primer día hábil del siguiente mes de calendario.",
+          "fraccion": "párrafo cuarto"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "12",
+          "pagina": 7,
+          "texto": "No obstante lo dispuesto en los párrafos anteriores, si el último día del plazo o en la fecha determinada, las oficinas ante las que se vaya a hacer el trámite permanecen cerradas durante el horario normal de labores o se trate de un día inhábil, se prorrogará el plazo hasta el siguiente día hábil. Lo dispuesto en este artículo es aplicable, inclusive cuando se autorice a las instituciones de crédito para recibir el pago de contribuciones. También se prorrogará el plazo hasta el siguiente día hábil, cuando sea viernes el último día del plazo en que se deba realizar el pago de contribuciones, ante las instituciones de crédito autorizadas.",
+          "fraccion": "párrafo quinto"
+        }
+      ]
+    },
+    {
+      "id": "cff-67",
+      "tipo": "anios",
+      "nombre": "Caducidad de las facultades de la autoridad fiscal federal",
+      "anios": 5,
+      "calendario": "sat",
+      "inicioEtiqueta": "Fecha del hecho que inicia el plazo (declaración, causación o infracción)",
+      "inicioDiaSiguiente": true,
+      "interrupciones": {
+        "permitidas": false,
+        "etiqueta": "El plazo no está sujeto a interrupción"
+      },
+      "suspensiones": {
+        "permitidas": true,
+        "etiqueta": "Facultades de comprobación, recurso o juicio, huelga, fallecimiento u otras causas del artículo 67"
+      },
+      "nota": "Vence calcula el plazo general de cinco años. Los supuestos de diez años (párrafo segundo) y los topes del párrafo sexto no se calculan solos: revísalos en el texto.",
+      "estado": "verificado",
+      "citas": [
+        {
+          "fuente": "cff",
+          "articulo": "67",
+          "pagina": 131,
+          "texto": "Artículo 67.- Las facultades de las autoridades fiscales para determinar las contribuciones o aprovechamientos omitidos y sus accesorios, así como para imponer sanciones por infracciones a las disposiciones fiscales, se extinguen en el plazo de cinco años contados a partir del día siguiente a aquél en que:",
+          "fraccion": "párrafo primero"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "67",
+          "pagina": 132,
+          "texto": "El plazo señalado en este artículo no está sujeto a interrupción y sólo se suspenderá cuando se ejerzan las facultades de comprobación de las autoridades fiscales a que se refieren las fracciones II, III, IV y IX del artículo 42 de este Código; cuando se interponga algún recurso administrativo o juicio; cuando se solicite una resolución en términos del artículo 34-A de este Código, desde el momento en el que se presentó la solicitud y hasta que surta efectos la notificación de la conclusión del trámite; o cuando las autoridades fiscales no puedan iniciar el ejercicio de sus facultades de comprobación en virtud de que el contribuyente hubiera desocupado su domicilio fiscal sin haber presentado el aviso de cambio correspondiente o cuando hubiere señalado de manera incorrecta su domicilio fiscal. En estos dos últimos casos, se reiniciará el cómputo del plazo de caducidad a partir de la fecha en la que se localice al contribuyente. Asimismo, el plazo a que hace referencia este artículo se suspenderá en los casos de huelga, a partir de que se suspenda temporalmente el trabajo y hasta que termine la huelga y en el de fallecimiento del contribuyente, hasta en tanto se designe al representante legal de la sucesión. Igualmente se suspenderá el plazo a que se refiere este artículo, respecto de la sociedad que teniendo el carácter de integradora, calcule el resultado fiscal integrado en los términos de lo dispuesto por la Ley del Impuesto sobre la Renta, cuando las autoridades fiscales ejerzan sus facultades de comprobación respecto de alguna de las sociedades que tengan el carácter de integrada de dicha sociedad integradora.",
+          "fraccion": "párrafo cuarto"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "67",
+          "pagina": 131,
+          "texto": "El plazo a que se refiere este artículo será de diez años, cuando el contribuyente no haya presentado su solicitud en el Registro Federal de Contribuyentes, no lleve contabilidad o no la conserve durante el plazo que establece este Código, así como por los ejercicios en que no presente alguna declaración del ejercicio, estando obligado a presentarlas, o no se presente en la declaración del impuesto sobre la renta la información que respecto del impuesto al valor agregado o del impuesto especial sobre producción y servicios se solicite en dicha declaración; en este último caso, el plazo de diez años se computará a partir del día siguiente a aquél en el que se debió haber presentado la declaración señalada. En los casos en los que posteriormente el contribuyente en forma espontánea presente la declaración omitida y cuando ésta no sea requerida, el plazo será de cinco años, sin que en ningún caso este plazo de cinco años, sumado al tiempo transcurrido entre la fecha en la que debió presentarse la declaración omitida y la fecha en la que se presentó espontáneamente, exceda de diez años. Para los efectos de este artículo las declaraciones del ejercicio no comprenden las de pagos provisionales.",
+          "fraccion": "párrafo segundo"
+        },
+        {
+          "fuente": "cff",
+          "articulo": "67",
+          "pagina": 132,
+          "texto": "En todo caso, el plazo de caducidad que se suspende con motivo del ejercicio de las facultades de comprobación, adicionado con el plazo por el que no se suspende dicha caducidad, no podrá exceder de diez años. Tratándose de visitas domiciliarias, de revisión de la contabilidad en las oficinas de las propias autoridades o de la revisión de dictámenes, el plazo de caducidad que se suspende con motivo del ejercicio de las facultades de comprobación, adicionado con el plazo por el que no se suspende dicha caducidad, no podrá exceder de seis años con seis meses o de siete años, según corresponda y, cuando el plazo de caducidad se suspenda por dos años o más, no se podrá exceder el plazo de siete años, siete años con seis meses u ocho años, según sea el caso.",
+          "fraccion": "párrafo sexto"
+        }
+      ]
+    },
+    {
+      "id": "lhm-262",
+      "tipo": "anios",
+      "nombre": "Prescripción de un crédito fiscal municipal en Guanajuato (multas, derechos, impuestos)",
+      "anios": 5,
+      "calendario": "municipal-gto",
+      "inicioEtiqueta": "Fecha en que el crédito pudo ser legalmente exigido",
+      "interrupciones": {
+        "permitidas": true,
+        "etiqueta": "Gestión de cobro notificada o reconocimiento del deudor (con constancia por escrito)"
+      },
+      "suspensiones": {
+        "permitidas": false,
+        "etiqueta": "La Ley Hacendaria Municipal no prevé la suspensión de la prescripción"
+      },
+      "nota": "La ley no prevé suspensión ni tope. Si un Código Fiscal del Estado los suple es discutible (la ley remite a la «normatividad fiscal del estado» sin nombrarlo). Los asuntos en trámite antes del 9 de julio de 2026 se concluyen con la ley abrogada de 1989, que Vence no tiene cargada.",
+      "estado": "verificado",
+      "citas": [
+        {
+          "fuente": "lhm",
+          "articulo": "262",
+          "pagina": 62,
+          "texto": "Artículo 262. Los créditos fiscales se extinguen por prescripción en el término de 5 años. En el mismo término se extingue también por prescripción, la obligación de la Tesorería Municipal de devolver las cantidades pagadas indebidamente.",
+          "fraccion": "párrafo primero"
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "262",
+          "pagina": 62,
+          "texto": "La prescripción se inicia a partir de la fecha en que el crédito fiscal pueda ser legalmente exigido y será declarado por la persona titular de la Tesorería Municipal o la autoridad a quien delegue esta facultad, ya sea de oficio o a petición del interesado.",
+          "fraccion": "párrafo tercero"
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "264",
+          "pagina": 63,
+          "texto": "Artículo 264. La prescripción se interrumpe con cada gestión de cobro del acreedor, notificada o hecha saber al deudor o por el reconocimiento de este, expreso o tácito, respecto de la existencia de la obligación de que se trate. De los requisitos señalados en este artículo deberá existir constancia por escrito."
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "7",
+          "pagina": 3,
+          "texto": "Cuando los plazos se fijen por mes o por año, sin especificar que sean de calendario, se entenderá que en el primer caso el plazo constituye el mismo día del mes de calendario posterior a aquel en que se inició el segundo, el término vencerá el mismo día del siguiente año de calendario a aquel en que se inició. En los plazos que se fijen por mes o por año cuando no exista el mismo día en el mes de calendario correspondiente, el término será el primer día hábil del siguiente mes del calendario.",
+          "fraccion": "párrafo cuarto"
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "7",
+          "pagina": 3,
+          "texto": "No obstante lo dispuesto en los párrafos anteriores, si el último día del plazo o en la fecha determinada, las oficinas ante las que se vaya a hacer el trámite permanecen cerradas durante el horario normal de labores o se trate de un día inhábil, se prorrogará el plazo hasta el siguiente día hábil. Lo dispuesto en este artículo es aplicable, inclusive cuando se autorice a las instituciones de crédito para recibir declaraciones.",
+          "fraccion": "párrafo quinto"
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "3",
+          "pagina": 1,
+          "texto": "Artículo 3. A falta de disposición expresa en esta Ley, se aplicará de manera supletoria la normatividad fiscal del estado de Guanajuato y en su caso, las normas del derecho común vigentes en el Estado cuando su aplicación no sea contraria a la naturaleza propia del derecho fiscal."
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "Transitorio Tercero",
+          "pagina": 89,
+          "texto": "Tercero. Todos los asuntos que actualmente se encuentren en trámite o en proceso de conformidad con lo establecido en la Ley de Hacienda para los Municipios del Estado de Guanajuato serán concluidos conforme a la misma."
+        }
+      ]
+    },
+    {
+      "id": "lhm-241",
+      "tipo": "anios",
+      "nombre": "Caducidad de las facultades fiscales municipales en Guanajuato",
+      "anios": 5,
+      "calendario": "municipal-gto",
+      "inicioEtiqueta": "Fecha del hecho que inicia el plazo (vencimiento para declarar, hecho generador o infracción)",
+      "inicioDiaSiguiente": true,
+      "interrupciones": {
+        "permitidas": false,
+        "etiqueta": "El plazo no está sujeto a interrupción"
+      },
+      "suspensiones": {
+        "permitidas": true,
+        "dudosa": true,
+        "etiqueta": "Recurso administrativo o juicio"
+      },
+      "nota": "El artículo se contradice: el primer párrafo dice que el plazo no está sujeto a «interrupción ni suspensión» y el tercero, que se suspende con un recurso o juicio. Si registras una suspensión, Vence te enseña las dos fechas.",
+      "estado": "verificado",
+      "citas": [
+        {
+          "fuente": "lhm",
+          "articulo": "241",
+          "pagina": 56,
+          "texto": "Artículo 241. Las facultades de las autoridades fiscales para determinar la existencia de obligaciones fiscales, señalar las bases de su liquidación o fijarlas en cantidad líquida, para imponer sanciones por infracciones a las disposiciones fiscales, así como las facultades de verificar el cumplimiento de dichas disposiciones, se extinguen en el término de cinco años, no sujeto a interrupción ni suspensión. Dicho término empezará a correr a partir:",
+          "fraccion": "párrafo primero"
+        },
+        {
+          "fuente": "lhm",
+          "articulo": "241",
+          "pagina": 57,
+          "texto": "El plazo señalado en este artículo no está sujeto a interrupción y solo se suspenderá cuando se interponga algún recurso administrativo o juicio.",
+          "fraccion": "párrafo tercero"
+        }
+      ]
+    }
+  ]
+}
