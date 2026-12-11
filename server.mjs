@@ -8,7 +8,7 @@ import { extname, join, normalize, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { leerAcuerdo } from './src/lector.js';
-import { leerConIA, iaDisponible, ErrorDeLector } from './src/lector-ia.mjs';
+import { leerConIA, iaDisponible, sesionDisponible, resultadoDeSesion, ErrorDeLector } from './src/lector-ia.mjs';
 
 // `node server.mjs --llaves=C:\ruta\.env` toma SÓLO ANTHROPIC_API_KEY de un archivo .env que ya exista
 // fuera del repositorio. La llave nunca se escribe en el proyecto.
@@ -81,7 +81,9 @@ async function leerAcuerdoApi(req, res) {
       });
     }
     try {
-      return enviarJson(res, 200, await leerConIA(archivo));
+      const lectura = await leerConIA(archivo);
+      // La sesión de Claude del despacho lee aparte: el navegador consulta /api/lectura/<id> hasta tener el resultado.
+      return enviarJson(res, lectura.pendiente ? 202 : 200, lectura);
     } catch (error) {
       console.error('[lector-ia]', error.message);
       return enviarJson(res, error.estado ?? 500, { error: error.message });
@@ -97,7 +99,15 @@ const servidor = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
     if (req.method === 'POST' && url.pathname === '/api/leer-acuerdo') return await leerAcuerdoApi(req, res);
-    if (req.method === 'GET' && url.pathname === '/api/estado') return enviarJson(res, 200, { ia: iaDisponible() });
+    if (req.method === 'GET' && url.pathname === '/api/estado') return enviarJson(res, 200, { ia: iaDisponible(), sesion: sesionDisponible() });
+    if (req.method === 'GET' && url.pathname.startsWith('/api/lectura/')) {
+      try {
+        const lectura = await resultadoDeSesion(decodeURIComponent(url.pathname.slice('/api/lectura/'.length)));
+        return enviarJson(res, lectura ? 200 : 202, lectura ?? { pendiente: true });
+      } catch (error) {
+        return enviarJson(res, error.estado ?? 500, { error: error.message });
+      }
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') return enviarJson(res, 405, { error: 'Método no permitido.' });
 
     const ruta = rutaPublica(url.pathname);

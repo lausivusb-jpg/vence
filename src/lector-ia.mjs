@@ -7,10 +7,12 @@
 //      Sirve cuando no hay llave del API o la cuenta no tiene saldo.
 // Si ninguno está disponible, la interfaz ofrece el lector de reglas sobre el texto pegado.
 
-import { existsSync } from 'node:fs';
-import { mkdtemp, writeFile, rm } from 'node:fs/promises';
+import { existsSync, statSync } from 'node:fs';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { randomBytes } from 'node:crypto';
 import { homedir, tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { spawn, spawnSync } from 'node:child_process';
 import Anthropic from '@anthropic-ai/sdk';
 
@@ -85,7 +87,7 @@ export function claudeCodeDisponible() {
 }
 
 export function iaDisponible() {
-  return apiDisponible() || claudeCodeDisponible();
+  return apiDisponible() || sesionDisponible() || claudeCodeDisponible();
 }
 
 // ---------------------------------------------------------------- normalización común
@@ -243,6 +245,52 @@ ${claves}`;
   }
 }
 
+// ---------------------------------------------------------------- motor 3: una sesión de Claude del despacho
+// Como las tareas de la app de Claude: una sesión abierta del despacho vigila la bandeja, lee cada documento que cae
+// con su propia herramienta de lectura (con la suscripción de quien la abrió, sin llave ni inicio de sesión aparte)
+// y deja el resultado en la bandeja de salida. El navegador espera el resultado consultando /api/lectura/<id>.
+
+export const BANDEJA = join(dirname(fileURLToPath(import.meta.url)), '..', 'bandeja');
+const ENTRADA = join(BANDEJA, 'entrada');
+const SALIDA = join(BANDEJA, 'salida');
+const SENAL = join(BANDEJA, 'lectora-activa.txt');
+
+/** Hay sesión lectora si dejó su señal en las últimas 12 horas. */
+export function sesionDisponible() {
+  try {
+    return Date.now() - statSync(SENAL).mtimeMs < 12 * 60 * 60 * 1000;
+  } catch {
+    return false;
+  }
+}
+
+export async function encolarParaSesion({ base64, tipo, nombre }) {
+  const ext = EXTENSION[tipo];
+  if (!ext) throw new ErrorDeLector(`Tipo de archivo no soportado: ${tipo}. Usa PDF, PNG, JPG o WEBP.`, 400);
+  await mkdir(ENTRADA, { recursive: true });
+  await mkdir(SALIDA, { recursive: true });
+  const id = `${Date.now().toString(36)}-${randomBytes(3).toString('hex')}`;
+  await writeFile(join(ENTRADA, `${id}.${ext}`), Buffer.from(base64, 'base64'));
+  // La señal «.listo» va al final: la sesión sólo toma archivos completos.
+  await writeFile(join(ENTRADA, `${id}.listo`), JSON.stringify({ id, archivo: `${id}.${ext}`, tipo, nombre: nombre ?? null, recibido: new Date().toISOString() }));
+  return id;
+}
+
+/** El resultado de la sesión, normalizado; null si todavía no está. */
+export async function resultadoDeSesion(id) {
+  if (!/^[a-z0-9]+-[a-f0-9]{6}$/.test(id ?? '')) throw new ErrorDeLector('Lectura desconocida.', 404);
+  let texto;
+  try {
+    texto = await readFile(join(SALIDA, `${id}.json`), 'utf8');
+  } catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+  const datos = extraerJson(texto);
+  if (datos.error) throw new ErrorDeLector(`La sesión de Claude no pudo leer el documento: ${datos.error}`, 422);
+  return normalizar(datos, 'sesion', datos.modelo || 'Claude (sesión del despacho)');
+}
+
 // ---------------------------------------------------------------- orden de los motores
 
 export async function leerConIA(archivo) {
@@ -254,6 +302,10 @@ export async function leerConIA(archivo) {
       if (!(error instanceof ErrorDeLector) || error.estado === 422) throw error;
       errorApi = error;
     }
+  }
+  // Sin API utilizable: si hay una sesión de Claude del despacho escuchando, el documento va a su bandeja.
+  if (sesionDisponible()) {
+    return { pendiente: await encolarParaSesion(archivo), motor: 'sesion' };
   }
   if (claudeCodeDisponible()) {
     try {

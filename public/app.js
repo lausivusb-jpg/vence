@@ -764,8 +764,13 @@ async function ejecutarLectura(boton) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ archivo: estado.archivo }),
       });
-      const datos = await r.json();
+      let datos = await r.json();
       if (!r.ok) throw new Error(datos.error ?? 'No se pudo leer el documento.');
+      if (r.status === 202 && datos.pendiente) {
+        // Lo lee la sesión de Claude del despacho: esperamos su resultado.
+        salida.innerHTML = '<p class="cargando">Claude está leyendo el documento en la sesión del despacho…</p>';
+        datos = await esperarLectura(datos.pendiente);
+      }
       resultado = datos;
     } else {
       resultado = leerAcuerdo(texto);
@@ -780,6 +785,19 @@ async function ejecutarLectura(boton) {
   const notif = $('#l-notif').value || estado.hoy;
   estado.lectura = { resultado, asuntoId: $('#l-asunto').value, notificacion: notif, etapa: null };
   renderPropuesta();
+}
+
+/** Consulta el resultado de la sesión lectora cada segundo y medio, hasta dos minutos y medio. */
+async function esperarLectura(id) {
+  const limite = Date.now() + 150000;
+  while (Date.now() < limite) {
+    await new Promise((listo) => { setTimeout(listo, 1500); });
+    const r = await fetch(`/api/lectura/${encodeURIComponent(id)}`);
+    const datos = await r.json();
+    if (r.status === 200) return datos;
+    if (!r.ok) throw new Error(datos.error ?? 'La sesión de Claude no pudo leer el documento.');
+  }
+  throw new Error('La sesión de Claude no respondió a tiempo. Pega el texto del acuerdo y Vence lo lee con reglas.');
 }
 
 /** Qué cambiaría en el asunto si se confirma la lectura. */
@@ -833,7 +851,7 @@ function renderPropuesta() {
   $('#l-resultado').innerHTML = `
     <div class="propuesta">
       <p>Esto entendí: <strong>${esc(resultado.etiqueta)}</strong>
-        <span class="pill ${resultado.confianza === 'baja' ? 'rojo' : ''}">${resultado.motor === 'claude-code' ? 'IA · Claude Code' : resultado.motor === 'ia' ? 'IA' : 'reglas'} · confianza ${esc(resultado.confianza)}</span></p>
+        <span class="pill ${resultado.confianza === 'baja' ? 'rojo' : ''}">${resultado.motor === 'claude-code' ? 'IA · Claude Code' : resultado.motor === 'sesion' ? 'IA · Claude, sesión del despacho' : resultado.motor === 'ia' ? 'IA' : 'reglas'} · confianza ${esc(resultado.confianza)}</span></p>
       ${resultado.cita ? `<blockquote>${esc(resultado.cita)}</blockquote>` : ''}
       ${resultado.fechaAcuerdo ? `<p class="ayuda">Fecha del acuerdo: ${esc(fechaLarga(resultado.fechaAcuerdo))}${resultado.citaFecha ? ` («${esc(resultado.citaFecha)}»)` : ''}</p>` : ''}
       ${resultado.plazoEnTexto ? `<p class="ayuda">El acuerdo menciona un plazo: «${esc(resultado.plazoEnTexto.cita)}»</p>` : ''}
