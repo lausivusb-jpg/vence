@@ -1,5 +1,748 @@
 {
-  "nota": "A favor y en contra de cada lectura dudosa y opciones de actuación. Sólo entra lo verificado en fuente oficial (Semanario Judicial por registro digital; ley en su PDF oficial).",
-  "puntos": [],
-  "jugadas": []
+  "nota": "A favor y en contra de cada lectura dudosa y opciones de actuación. Cada fuente se leyó en el Semanario Judicial (por registro digital) o en el PDF oficial, y un verificador adversarial la reabrió el 11-dic-2026. Sólo entra lo confirmado.",
+  "puntos": [
+    {
+      "id": "amparo-parte-surte",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ],
+        "formas": [
+          "parte"
+        ]
+      },
+      "titulo": "¿La notificación a una parte surte al día siguiente o al día hábil siguiente?",
+      "posturas": [
+        {
+          "sentido": "preventiva",
+          "resumen": "La ley dice «día siguiente», no «día hábil siguiente». Vence cuenta el surtimiento aunque ese día sea inhábil y da la fecha más temprana.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "Ley de Amparo, art. 31, fracción II, primera oración",
+              "registro": null,
+              "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=16",
+              "texto": "Las demás, desde el día siguiente al de la notificación personal o al de la fijación y publicación de la lista que se realice en los términos de la presente Ley.",
+              "postura": "Surte «desde el día siguiente» a la notificación personal o a la fijación y publicación de la lista. La ley dice «día siguiente», no «día hábil siguiente»; con esa letra, si el día siguiente es inhábil, la notificación surte ese día y el plazo arranca el siguiente día hábil. Es la fecha temprana que Vence presenta como segura.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "alternativa",
+          "resumen": "El amparo se rige por días hábiles; con esa lógica, el surtimiento se iría al siguiente día hábil y el vencimiento sería posterior.",
+          "fuentes": [
+            {
+              "clase": "jurisprudencia",
+              "cita": "Jurisprudencia P./J. 220/2026 (12a.), Pleno de la SCJN (justificación) · registro 2032881",
+              "registro": "2032881",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2032881",
+              "texto": "Por su parte, los diversos 19 y 22 de la propia ley establecen, como regla general, que el juicio de amparo se rige por días hábiles, con base en los cuales se computan los plazos procesales. Por tanto, la regla prevista en el artículo 31, fracción III, debe interpretarse en armonía con esas disposiciones, de manera que opera en los supuestos en que la constancia electrónica se genera en día hábil.",
+              "postura": "La justificación del Pleno dice que el amparo se rige por días hábiles (arts. 19 y 22) y que la regla del 31-III opera cuando la constancia se genera en día hábil. Aplicado al 31-II: si el día siguiente a la notificación es inhábil, la notificación surtiría hasta el día hábil siguiente y el plazo arrancaría un día después.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "jurisprudencia",
+              "cita": "Jurisprudencia I.11o.C. J/9 C (11a.), Décimo Primer Tribunal Colegiado en Materia Civil del Primer Circuito · registro 2025230",
+              "registro": "2025230",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2025230",
+              "texto": "Lo cual evidencia que si la actividad judicial y los plazos procesales sólo pueden tener lugar en días hábiles, las notificaciones también deberán surtir efectos en días hábiles, pues lo contrario implicaría ir en contra de esa regla general prevista en la legislación adjetiva, la cual se encuentra dirigida a salvaguardar las formalidades esenciales del procedimiento y el derecho de acceso a la justicia de los particulares.",
+              "postura": "En materia civil y mercantil de la Ciudad de México, un Colegiado sostuvo por jurisprudencia que, si la actividad judicial y los plazos sólo corren en días hábiles, las notificaciones también deben surtir en días hábiles. Apoya la lectura tardía por analogía. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "amparo-electronica-inhabil",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ],
+        "formas": [
+          "electronica"
+        ]
+      },
+      "titulo": "¿Cuándo surte la notificación electrónica si la constancia se genera en día inhábil?",
+      "posturas": [
+        {
+          "sentido": "preventiva",
+          "resumen": "Jurisprudencia obligatoria desde el 9 de noviembre de 2026: en día inhábil surte el día hábil siguiente; en día hábil, el mismo día de la constancia. Es la regla que aplica Vence.",
+          "fuentes": [
+            {
+              "clase": "jurisprudencia",
+              "cita": "Jurisprudencia P./J. 220/2026 (12a.), Pleno de la SCJN · registro 2032881",
+              "registro": "2032881",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2032881",
+              "texto": "En el caso de notificaciones electrónicas practicadas a las personas quejosas o terceras interesadas, si la constancia electrónica se genera en un día inhábil, surtirán efectos a partir del día hábil siguiente, ya sea que dicha constancia derive de la consulta realizada por las partes o, en su caso, de su generación automática por transcurrir el plazo legal. […] Consecuentemente, cuando dicha constancia se emite en día inhábil, la notificación electrónica respectiva surte efectos a partir del primer instante del día hábil siguiente.",
+              "postura": "Si la constancia electrónica se genera en día inhábil, la notificación surte a partir del primer instante del día hábil siguiente, tanto si la constancia viene de la consulta como si se generó en automático al vencer el plazo; el plazo corre desde el día hábil posterior a ése (art. 22). Es la regla que Vence ya aplica en la forma «electrónica».",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "jurisprudencia",
+              "cita": "Jurisprudencia 1a./J. 1/2025 (11a.), Primera Sala de la SCJN · registro 2029829",
+              "registro": "2029829",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2029829",
+              "texto": "Respecto a las notificaciones realizadas vía electrónica, la fracción III del citado artículo 31 de la Ley de Amparo indica que surten efectos el día en que se genera la constancia del momento en que se consulta; esto es, cuando el sistema electrónico del Poder Judicial de la Federación produce el aviso de la hora en que la parte interesada recupera la determinación judicial correspondiente contenida en el archivo electrónico.",
+              "postura": "Surte el mismo día en que se genera la constancia de consulta (art. 31-III); la personal, en cambio, surte al día siguiente. Sostiene la fecha temprana que Vence usa para la forma «electrónica» en día hábil.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "Ley de Amparo, art. 31, fracción III",
+              "registro": null,
+              "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=16",
+              "texto": "Las realizadas por vía electrónica cuando se genere la constancia de la consulta realizada, la cual, por una parte, el órgano jurisdiccional digitalizará para el expediente electrónico y, por otra, hará una impresión que agregará al expediente impreso correspondiente como constancia de notificación. Se entiende generada la constancia cuando el sistema electrónico del Poder Judicial de la Federación produzca el aviso de la hora en que se recupere la determinación judicial correspondiente, contenida en el archivo electrónico.",
+              "postura": "La ley fija el surtimiento de la electrónica en el momento en que se genera la constancia, es decir, cuando el sistema produce el aviso de la hora en que se recupera la determinación. No menciona días inhábiles; ese hueco lo llenó la P./J. 220/2026.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "superado",
+          "resumen": "Un Colegiado sostenía que surtía el mismo día aunque fuera inhábil. El Pleno resolvió lo contrario en la contradicción 15/2026.",
+          "fuentes": [
+            {
+              "clase": "tesis-aislada",
+              "cita": "Tesis aislada VIII.3o.C.T.1 K (11a.), Tercer Tribunal Colegiado en Materias Civil y de Trabajo del Octavo Circuito · registro 2030849",
+              "registro": "2030849",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2030849",
+              "texto": "Este Tribunal Colegiado de Circuito determina que las notificaciones electrónicas realizadas en términos del artículo 31, fracción III, de la Ley de Amparo, surten efectos el mismo día en el que se genera la constancia de consulta del sistema electrónico del Poder Judicial de la Federación, con independencia de que la consulta y la generación de la constancia se realicen en día inhábil. […] Esta tesis fue objeto de la denuncia relativa a la contradicción de criterios 15/2026, resuelta por el Pleno de la Suprema Corte de Justicia de la Nación el 12 de mayo de 2026, de la que derivó la tesis jurisprudencial P./J. 220/2026 (12a.)",
+              "postura": "Sostenía que la notificación electrónica surte el mismo día en que se genera la constancia, aunque sea inhábil, lo que da una fecha más temprana que la de Vence. Es tesis aislada de un Colegiado del Octavo Circuito, no jurisprudencia. Fue uno de los dos criterios de la contradicción 15/2026, y el Pleno resolvió en sentido contrario con la P./J. 220/2026. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tfja-boletin-dia",
+      "aplica": {
+        "procedimientos": [
+          "nulidad-federal",
+          "nulidad-federal-sumaria"
+        ],
+        "formas": [
+          "boletin"
+        ]
+      },
+      "titulo": "¿La notificación por Boletín surte al segundo o al tercer día hábil?",
+      "posturas": [
+        {
+          "sentido": "preventiva",
+          "resumen": "El art. 65 reformado dice «segundo día hábil». El transitorio Tercero difiere los «plazos máximos», que en el art. 65 son actuaciones del Tribunal, no el surtimiento.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "LFPCA, art. 65, último párrafo",
+              "registro": null,
+              "url": "https://dof.gob.mx/abrirPDF.php?archivo=09062026-VES.pdf&anio=2026&repo=#page=31",
+              "texto": "La notificación surtirá sus efectos al segundo día hábil siguiente a aquél en que se haya realizado la publicación en el Boletín Jurisdiccional o al día hábil siguiente a aquél en que las partes sean notificadas personalmente en las instalaciones designadas por el Tribunal, cuando así proceda, en términos de lo establecido por el artículo 67 de esta Ley.",
+              "postura": "El art. 65 reformado fija el surtimiento de la notificación por Boletín al segundo día hábil siguiente a la publicación; es la base de la fecha temprana que Vence da como segura.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "LFPCA, art. 65, párrafos tercero, cuarto y quinto",
+              "registro": null,
+              "url": "https://dof.gob.mx/abrirPDF.php?archivo=09062026-VES.pdf&anio=2026&repo=#page=31",
+              "texto": "A más tardar al segundo día siguiente a la recepción en actuaría de los autos o resolución a notificar, se enviará a las personas particulares y a las autoridades en el juicio, un aviso electrónico a la dirección de correo electrónico o dirección de correo electrónico institucional, según sea el caso, de que se realizará la notificación. Dicho aviso deberá incluir el archivo electrónico que contenga el acuerdo y en el caso del emplazamiento, el escrito de demanda correspondiente. La notificación a través del Boletín Jurisdiccional se realizará a más tardar al tercer día siguiente del envío del aviso.",
+              "postura": "Los «plazos máximos» que el art. 65 reformado fija con la fórmula «a más tardar» son actuaciones del Tribunal (aviso y publicación); el surtimiento no está redactado como plazo máximo, lo que apoya que sólo aquéllos quedaron diferidos.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "Decreto LFPCA (DOF 09-06-2026), transitorio Segundo, párrafo primero",
+              "registro": null,
+              "url": "https://dof.gob.mx/abrirPDF.php?archivo=09062026-VES.pdf&anio=2026&repo=#page=33",
+              "texto": "Segundo. El segundo párrafo del artículo 19 de la Ley Federal de Procedimiento Contencioso Administrativo que se adiciona en términos del presente Decreto, entrará en vigor a partir de los ciento ochenta días siguientes, al de la publicación del presente instrumento jurídico.",
+              "postura": "Cuando el legislador quiso diferir un párrafo concreto lo nombró («el segundo párrafo del artículo 19»); en el Tercero no difirió artículos completos sino «las disposiciones relativas a los plazos máximos» dentro de ellos, lo que apoya que el diferimiento es selectivo por contenido.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "alternativa",
+          "resumen": "El transitorio Tercero incluye al art. 65 en su lista; si el cambio quedó diferido, seguiría el tercer día del texto de 2016. Un Colegiado, ante dos reglas, eligió la que da más días.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "Decreto LFPCA (DOF 09-06-2026), transitorio Tercero, párrafos primero y segundo",
+              "registro": null,
+              "url": "https://dof.gob.mx/abrirPDF.php?archivo=09062026-VES.pdf&anio=2026&repo=#page=33",
+              "texto": "Tercero. Las disposiciones relativas a los plazos máximos que se establecen para las actuaciones del Tribunal Federal de Justicia Administrativa y para las partes, que se reforman y adicionan en los artículos 6o. Bis, 15, 17, 17 Bis, 18, 21 Bis, 30, 32, 33, 35, 36, 37, 39, 43, 47, 48, 49, 56, 57, 58, 58-3, 58-12, 58-15, 65 y 73 del presente Decreto, entrarán en vigor a partir de los doscientos cuarenta días naturales siguientes, a la fecha de publicación de este ordenamiento. Asimismo, el Tribunal deberá realizar las acciones que correspondan, a efecto de que se observen y apliquen por el Pleno, las Secciones y las Salas Regionales, las disposiciones relativas a los plazos máximos que se reforman y adicionan conforme al presente Decreto, a partir de los doscientos cuarenta días naturales siguientes, a la fecha de publicación de este ordenamiento.",
+              "postura": "El transitorio Tercero difiere 240 días naturales «las disposiciones relativas a los plazos máximos… para las partes» reformadas en una lista que incluye el art. 65; de ahí sale la lectura tardía (tercer día) hasta que se cumplan los 240 días.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "LFPCA, art. 65, penúltimo párrafo, texto del Decreto DOF 13-06-2016",
+              "registro": null,
+              "url": "https://www.diputados.gob.mx/LeyesBiblio/ref/lfpca/LFPCA_ref09_13jun16.pdf#page=7",
+              "texto": "La notificación surtirá sus efectos al tercer día hábil siguiente a aquél en que se haya realizado la publicación en el Boletín Jurisdiccional o al día hábil siguiente a aquél en que las partes sean notificadas personalmente en las instalaciones designadas por el Tribunal, cuando así proceda, en términos de lo establecido por el artículo 67 de esta Ley.",
+              "postura": "El texto anterior del art. 65 (vigente desde el 14-jun-2016) decía «al tercer día hábil»; es el texto que seguiría rigiendo si el cambio al segundo día quedó diferido.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "tesis-aislada",
+              "cita": "NOTIFICACIONES POR BOLETÍN JURISDICCIONAL EN EL JUICIO CONTENCIOSO… · registro 2021895",
+              "registro": "2021895",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2021895",
+              "texto": "Ahora, para resolver esa antinomia, al estar involucrado el derecho humano de acceso a la justicia, debe atenderse al mayor beneficio para el actor en el juicio contencioso administrativo federal y, por ende, establecer que la norma especial (artículo 65, penúltimo párrafo), prevalece sobre la general (artículo 70). Lo anterior, en términos del artículo 1o. de la Constitución Política de los Estados Unidos Mexicanos, reformado mediante decreto publicado en el Diario Oficial de la Federación el 10 de junio de 2011, conforme al cual todas las autoridades deben aplicar el principio pro persona, esto es, realizar la interpretación que más favorezca a los derechos de la persona, de modo que cuente con dos días más para impugnar la resolución que le perjudique.",
+              "postura": "Ante dos reglas en conflicto sobre cuándo surte la notificación por Boletín, este Colegiado eligió la que da más días (pro persona); el mismo método favorece la lectura tardía del transitorio. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "contexto",
+          "resumen": "Para el TFJA, la notificación por Boletín se tiene por hecha con la publicación, sin importar el envío o la recepción del aviso.",
+          "fuentes": [
+            {
+              "clase": "jurisprudencia-tfja",
+              "cita": "IX-J-1aS-38",
+              "registro": "TFJA:48103",
+              "url": "https://www.tfja.gob.mx/sctj/tesis-pdf-detalle/48103/",
+              "texto": "será intrascendente para la legalidad de la notificación respectiva, el hecho que el aviso previo haya sido o no, recibido por alguna de las partes; pues el envío o recepción de tales avisos, no constituye condicionante legal de la notificación a través del Boletín Jurisdiccional",
+              "postura": "La Primera Sección del TFJA reitera en 2026 que el envío o la recepción del aviso no condiciona la notificación por Boletín y que las partes deben consultar el Boletín.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tfja-demanda-ley-acto",
+      "aplica": {
+        "plazos": [
+          "lfpca-demanda",
+          "lfpca-sumaria-demanda"
+        ]
+      },
+      "titulo": "¿Con qué ley se cuenta el surtimiento de la resolución que se impugna?",
+      "posturas": [
+        {
+          "sentido": "preventiva",
+          "resumen": "Con la ley de la resolución impugnada, no con la LFPCA. Vence toma la lectura más temprana, la que sólo descarta sábados y domingos, y lo avisa.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "LFPCA, art. 13, fracción I, inciso a)",
+              "registro": null,
+              "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=9",
+              "texto": "a) Que haya surtido efectos la notificación de la resolución impugnada, lo que se determinará conforme a la ley aplicable a ésta, inclusive cuando se controvierta simultáneamente como primer acto de aplicación una regla administrativa de carácter general.",
+              "postura": "El plazo de 30 días para demandar corre desde que surte efectos la notificación de la resolución impugnada según la ley que rige esa resolución, no según las reglas de notificación del juicio.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "jurisprudencia",
+              "cita": "JUICIO CONTENCIOSO ADMINISTRATIVO FEDERAL TRAMITADO EN LA VÍA SUMARIA. PARA… · registro 2021058",
+              "registro": "2021058",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2021058",
+              "texto": "debe aplicarse no sólo a la vía ordinaria, sino también a la sumaria y no la que prevé el artículo 70, que en realidad se refiere a las reglas que rigen las notificaciones que se practican en el trámite del juicio de nulidad. [...] En ese sentido, las notificaciones de las resoluciones que se impugnen a través del juicio contencioso administrativo federal en la vía sumaria surtirán sus efectos conforme a la ley aplicable a la resolución impugnada.",
+              "postura": "La Segunda Sala fijó que la notificación de la resolución impugnada surte efectos conforme a la ley aplicable a esa resolución (art. 13-I-a), en ambas vías, y no conforme al art. 70 de la LFPCA.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "Ley Federal de Procedimiento Administrativo, art. 38",
+              "registro": null,
+              "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPA.pdf#page=11",
+              "texto": "Artículo 38.- Las notificaciones personales surtirán sus efectos el día en que hubieren sido realizadas. Los plazos empezarán a correr a partir del día siguiente a aquel en que haya surtido efectos la notificación. Se tendrá como fecha de notificación por correo certificado la que conste en el acuse de recibo. En las notificaciones por edictos se tendrá como fecha de notificación la de la última publicación en el Diario Oficial de la Federación y en uno de los periódicos diarios de mayor circulación en el territorio nacional.",
+              "postura": "Si la resolución impugnada se rige por la LFPA, la notificación personal surte el mismo día (art. 38 de la LFPA); los 30 días arrancan al día siguiente, un día antes que con el art. 135 del CFF.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "superado",
+          "resumen": "Un criterio anterior aplicaba siempre el art. 70 de la LFPCA (día hábil siguiente). La Segunda Sala lo superó.",
+          "fuentes": [
+            {
+              "clase": "jurisprudencia",
+              "cita": "JUICIO CONTENCIOSO ADMINISTRATIVO EN LA VÍA SUMARIA. LA NORMA PARA DETERMINAR… · registro 2010293",
+              "registro": "2010293",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2010293",
+              "texto": "la norma que debe considerarse para definir cuándo surte efectos dicha notificación es el artículo 70 de la Ley Federal de Procedimiento Contencioso Administrativo, conforme al cual, las notificaciones surten sus efectos el día hábil siguiente al en que se practiquen, en aras de respetar los derechos de seguridad jurídica y de acceso efectivo a la justicia, previstos en los artículos 14, 16 y 17 constitucionales, ya que de atender a la ley que rige al acto impugnado, como sería el artículo 38 de la Ley Federal de Procedimiento Administrativo, que establece que las notificaciones surten efectos el mismo día en que se practican, se causaría un perjuicio mayor a quienes promuevan bajo la previsión expresa de las normas citadas en primer término, ya que tendrían un día menos para preparar el adecuado ejercicio de su acción de nulidad.",
+              "postura": "Criterio contrario ya superado: aplicar siempre el art. 70 LFPCA (día hábil siguiente) para no restar un día a quien recibe una notificación regida por la LFPA, que surte el mismo día. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "contexto",
+          "resumen": "El día en que surte se calcula con los días inhábiles de la autoridad, no con los del Tribunal.",
+          "fuentes": [
+            {
+              "clase": "tesis-aislada",
+              "cita": "NOTIFICACIÓN DE ACTOS ADMINISTRATIVOS. MOMENTO EN QUE SURTEN SUS EFECTOS PARA… · registro 187754",
+              "registro": "187754",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/187754",
+              "texto": "Por consiguiente, es intrascendente que exista un acuerdo administrativo que establezca como inhábiles determinados días, pues tales días sólo serán inhábiles para las actuaciones del Tribunal Fiscal, pero no así para los términos que estén corriendo a las partes a las que les surte efectos una notificación por encontrarse laborando las autoridades administrativas.",
+              "postura": "El día en que surte la notificación administrativa se calcula con los días inhábiles de la autoridad (CFF 12 y 135), no con los del TFJA; éstos sólo cuentan para los 30 días. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jam-sumaria-revision",
+      "aplica": {
+        "plazos": [
+          "cpj-sumaria-revision"
+        ]
+      },
+      "titulo": "Revisión contra la sentencia de la vía sumaria: ¿tres días o diez?",
+      "posturas": [
+        {
+          "sentido": "preventiva",
+          "resumen": "Si nada fija el plazo en la vía sumaria, rige el residual de tres días (art. 304 N). Vence da esa fecha como preventiva.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "CPJAEMG, art. 304 N (capítulo noveno, «Del juicio en la vía sumaria»)",
+              "registro": null,
+              "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=68",
+              "texto": "Artículo 304 N. A falta de disposición expresa que establezca el plazo respectivo en la vía sumaria, se aplicará el de tres días.",
+              "postura": "Si nada fija expresamente el plazo «en la vía sumaria», rige el de tres días; es la base de la fecha segura de Vence para la revisión.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "jurisprudencia",
+              "cita": "RECURSO DE RECLAMACIÓN. PLAZO PARA INTERPONERLO CONTRA EL ACUERDO QUE DESECHA… · registro 2010019",
+              "registro": "2010019",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2010019",
+              "texto": "como las normas procesales son imperativas y no potestativas, el promovente debe sujetar la interposición del recurso de reclamación al plazo regulado por la vía sumaria, siempre y cuando éste se le hubiere informado expresamente.",
+              "postura": "En la vía sumaria federal, el recurso contra el desechamiento se sujeta al plazo corto propio de esa vía y no al general, siempre que se haya informado expresamente.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "alternativa",
+          "resumen": "El art. 313 da diez días sin distinguir la vía, y el 304 A remite al resto del Código. El plazo residual sólo rige actos del propio procedimiento sumario.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "CPJAEMG, art. 313, primera oración",
+              "registro": null,
+              "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=74",
+              "texto": "Artículo 313. El recurso se interpondrá ante el Juzgado, con la expresión de agravios dentro de los diez días siguientes a aquél en que surta efectos la notificación de la resolución impugnada; señalando domicilio para oír y recibir notificaciones.",
+              "postura": "El recurso de revisión contra resoluciones de los Juzgados se interpone dentro de diez días desde que surte efectos la notificación, sin distinguir entre vía ordinaria y sumaria.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "ley",
+              "cita": "CPJAEMG, art. 304 A",
+              "registro": null,
+              "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=66",
+              "texto": "Artículo 304 A. El proceso administrativo se tramitará y resolverá en la vía sumaria, de conformidad con las disposiciones del presente capítulo y, en lo no previsto, se aplicarán las demás disposiciones del presente Código.",
+              "postura": "La vía sumaria se rige por su capítulo y, en lo no previsto, por el resto del Código, que es la puerta para aplicar los arts. 312 y 313 a la revisión.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            },
+            {
+              "clase": "tesis-aislada",
+              "cita": "RECURSO DE QUEJA POR REPETICIÓN DEL ACTO DECLARADO NULO EN EL JUICIO… · registro 2016882",
+              "registro": "2016882",
+              "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2016882",
+              "texto": "En consecuencia, el artículo 58-15 de la Ley Federal de Procedimiento Contencioso Administrativo , al disponer que en lo no previsto en el capítulo específico que regula la sustanciación y resolución del juicio de anulación en vía sumaria, se aplicarán las demás disposiciones de ese ordenamiento, debe interpretarse en el sentido de que el plazo general de tres días es aplicable únicamente a los actos emitidos en ese procedimiento. Por tanto, el plazo para la interposición del recurso de queja por repetición del acto declarado nulo en el juicio contencioso administrativo sustanciado en la vía sumaria es de quince días, contado a partir de que surta efectos la notificación de la actuación considerada repetida, conforme al artículo 58, fracción II, inciso a), número 1, inciso b) , del ordenamiento mencionado, por ser la norma especial que regula ese medio de defensa",
+              "postura": "En la vía sumaria federal, el plazo residual de tres días solo rige para actos del propio procedimiento sumario; el medio de defensa regulado fuera del capítulo conserva su propio plazo, que es la norma especial. No obliga en Guanajuato.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        },
+        {
+          "sentido": "contexto",
+          "resumen": "El legislador excluyó la reclamación contra sentencias sumarias y no puso una exclusión igual para la revisión.",
+          "fuentes": [
+            {
+              "clase": "ley",
+              "cita": "CPJAEMG, art. 309, párrafo primero, última oración",
+              "registro": null,
+              "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=73",
+              "texto": "Respecto de las sentencias emitidas en la vía sumaria no procederá dicho recurso.",
+              "postura": "El legislador excluyó expresamente la reclamación contra sentencias sumarias de las Salas, y no puso una exclusión igual para la revisión contra sentencias de los Juzgados.",
+              "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "jugadas": [
+    {
+      "id": "amparo-ultimo-dia",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ]
+      },
+      "situacion": "Es el último día y ya cerró el juzgado",
+      "jugada": "La promoción de término se puede presentar fuera del horario ante la oficialía que recibe hasta las 24 horas, o por vía electrónica. En la región Centro-Norte, la electrónica es oportuna si el Portal la registra antes de las 24:00.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "Ley de Amparo, art. 21, párrafos primero, segundo y tercero",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=9",
+          "texto": "Artículo 21. La presentación de las demandas o promociones de término en forma impresa podrá hacerse el día en que éste concluya, fuera del horario de labores de los tribunales ante la oficialía de partes correspondiente que habrá de funcionar hasta las veinticuatro horas del día de su vencimiento. La presentación de las demandas o las promociones de término en forma electrónica a través de la Firma Electrónica, podrán enviarse hasta las veinticuatro horas del día de su vencimiento. Con independencia de lo anterior, los órganos jurisdiccionales de amparo podrán habilitar días y horas cuando lo estimen pertinente para el adecuado despacho de los asuntos.",
+          "postura": "El último día del plazo la demanda o promoción de término puede presentarse impresa fuera del horario ante la oficialía de partes que funciona hasta las 24:00, o enviarse con FIREL hasta las 24:00; además el órgano puede habilitar días y horas.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "jurisprudencia",
+          "cita": "PR.P.T.CN. J/4 K (12a.) · registro 2032671",
+          "registro": "2032671",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2032671",
+          "texto": "Criterio jurídico: Las promociones electrónicas de término sólo deben estimarse oportunas cuando, conforme a los registros objetivos generados por el Portal de Servicios en Línea del Poder Judicial de la Federación, queden documentadas dentro del límite temporal previsto en el artículo 21, párrafo segundo, de la Ley de Amparo. [...] Si el envío queda documentado después de ese límite, la promoción es extemporánea, aun cuando el desfase sea de segundos o minutos.",
+          "postura": "La promoción electrónica es oportuna sólo si el registro del Portal la documenta antes de las 24:00 del último día; un desfase de segundos o minutos la hace extemporánea.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "amparo-falla-sistema",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ]
+      },
+      "situacion": "El sistema electrónico falló y no pudiste enviar",
+      "jugada": "Avisa de inmediato al órgano y acredita la falla: el plazo se suspende por el tiempo de la interrupción.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "Ley de Amparo, art. 30, fracción III",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=15",
+          "texto": "III. Cuando por caso fortuito, fuerza mayor o por fallas técnicas se interrumpa el sistema, haciendo imposible el envío y la recepción de promociones dentro de los plazos establecidos en la ley, las partes deberán dar aviso de inmediato, por cualquier otra vía, al órgano jurisdiccional que corresponda, el que comunicará tal situación a la unidad administrativa encargada de operar el sistema. En tanto dure ese acontecimiento, se suspenderán, únicamente por ese lapso, los plazos correspondientes. Una vez que se haya restablecido el sistema, la unidad administrativa encargada de operar el sistema enviará un reporte al o los órganos jurisdiccionales correspondientes en el que deberá señalar la causa y el tiempo de la interrupción del sistema, para efectos del cómputo correspondiente. [...]",
+          "postura": "Si el sistema falla e impide enviar la promoción dentro del plazo, hay que avisar de inmediato al órgano por cualquier otra vía; el plazo se suspende sólo mientras dure la interrupción.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "amparo-notificacion-mal-hecha",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ]
+      },
+      "situacion": "Te notificaron mal",
+      "jugada": "Pide la nulidad en la siguiente actuación en que comparezcas. Mientras no se anule, la notificación vale y el plazo corre.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "Ley de Amparo, art. 68",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=28",
+          "texto": "Artículo 68. Antes de la sentencia definitiva las partes podrán pedir la nulidad de notificaciones en el expediente que la hubiere motivado, en la siguiente actuación en que comparezcan. Dictada la sentencia definitiva, podrán pedir la nulidad de las notificaciones realizadas con posterioridad a ésta, en la siguiente actuación que comparezcan. Este incidente se tramitará en términos del artículo anterior y no suspenderá el procedimiento. Las promociones de nulidad notoriamente improcedentes se desecharán de plano.",
+          "postura": "Antes de la sentencia, la nulidad de una notificación se pide en la siguiente actuación en que se comparezca; después de la sentencia, sólo contra notificaciones posteriores a ella. Se tramita como incidente (art. 67) y no suspende el procedimiento.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "jurisprudencia",
+          "cita": "Jurisprudencia P./J. 23/2016 (10a.), Pleno de la SCJN · registro 2012797",
+          "registro": "2012797",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2012797",
+          "texto": "Para efectos del artículo 68, primer párrafo, de la Ley de Amparo, la expresión \"en la siguiente actuación en que comparezcan\", debe entenderse como la primera intervención en alguna diligencia, audiencia, ratificación o, incluso, la presentación de una promoción y, en general, cualquier acto procesal en que tenga intervención la parte afectada en el procedimiento judicial, en la que se evidencie o desprenda el conocimiento de la resolución presuntamente mal notificada. […] debe atenderse a su artículo 297, fracción II, que prevé que cuando la ley no señale término para la práctica de algún acto judicial o para el ejercicio de un derecho hay que estar al de 3 días el cual, en atención al artículo 18 de la Ley de Amparo, debe computarse a partir del día siguiente al en que el promovente del incidente de nulidad tuvo conocimiento o se hizo sabedor de la notificación que tilda de ilegal.",
+          "postura": "«La siguiente actuación en que comparezcan» es la primera intervención de la parte en la que se evidencie que conocía la notificación, y el incidente debe presentarse dentro de 3 días contados desde el día siguiente a ese conocimiento (art. 297-II del CFPC, supletorio).",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "jurisprudencia",
+          "cita": "Jurisprudencia P./J. 27/2018 (10a.), Pleno de la SCJN · registro 2018327",
+          "registro": "2018327",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2018327",
+          "texto": "por tanto, mientras no se haya declarado nula la notificación, se presume válida y surte todos sus efectos legales de manera plena.",
+          "postura": "Mientras no se declare nula, la notificación se presume válida y surte todos sus efectos; el medio idóneo es el incidente, no la queja. El plazo sigue corriendo entre tanto.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "amparo-omision-tramitar",
+      "aplica": {
+        "procedimientos": [
+          "amparo-indirecto"
+        ]
+      },
+      "situacion": "El juzgado no tramita la demanda",
+      "jugada": "La queja contra la omisión de tramitar la demanda se interpone en cualquier tiempo.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "Ley de Amparo, art. 98, fracción II",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LAmp.pdf#page=36",
+          "texto": "Artículo 98. El plazo para la interposición del recurso de queja es de cinco días, con las excepciones siguientes: I. De dos días hábiles, cuando se trate de suspensión de plano o provisional; y II. En cualquier tiempo, cuando se omita tramitar la demanda de amparo.",
+          "postura": "La queja se interpone en cualquier tiempo cuando se omite tramitar la demanda de amparo; la regla general es de 5 días y de 2 en suspensión de plano o provisional.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "tfja-boletin-sin-aviso",
+      "aplica": {
+        "procedimientos": [
+          "nulidad-federal",
+          "nulidad-federal-sumaria"
+        ]
+      },
+      "situacion": "La notificación por Boletín llegó sin aviso al correo señalado",
+      "jugada": "Hay base para pedir la nulidad de esa notificación: cinco días desde que conociste el hecho, por incidente.",
+      "fuentes": [
+        {
+          "clase": "tesis-aislada",
+          "cita": "NOTIFICACIÓN EN EL JUICIO CONTENCIOSO ADMINISTRATIVO FEDERAL REALIZADA POR… · registro 2021892",
+          "registro": "2021892",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2021892",
+          "texto": "De lo que se concluye, que el envío de dicho aviso constituye un requisito esencial de la notificación practicada mediante boletín jurisdiccional, ya que esa comunicación previa es una condición para que pueda considerarse legalmente hecha la notificación en esos términos, pues con ello se garantiza la efectividad de los mencionados derechos humanos.",
+          "postura": "Si no se envió el aviso al correo señalado, la notificación por Boletín es ilegal según este Colegiado: base para pedir su nulidad y ganar tiempo. No obliga en Guanajuato.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "precedente-tfja",
+          "cita": "VIII-P-SS-425",
+          "registro": "TFJA:45201",
+          "url": "https://www.tfja.gob.mx/sctj/tesis-pdf-detalle/45201/",
+          "texto": "si al llevarse a cabo una notificación por boletín jurisdiccional, el aviso electrónico se envía a una dirección de correo electrónico incorrecta, esto es, distinta a la señalada por la parte actora, dicha notificación debe considerarse ilegal",
+          "postura": "Precedente del Pleno del TFJA (2019, votación 8-3), sobre el texto de 2016: la notificación por Boletín es ilegal si el aviso se mandó a un correo distinto del que señaló la parte.",
+          "verificado": "corregido por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "ley",
+          "cita": "LFPCA, art. 33 (reformado DOF 09-06-2026)",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=23",
+          "texto": "ARTÍCULO 33.- Las notificaciones que no fueren hechas conforme a lo dispuesto en esta Ley serán nulas. En este caso la persona perjudicada podrá pedir que se declare la nulidad dentro de los cinco días siguientes a aquél en que conoció el hecho, ofreciendo las pruebas pertinentes en el mismo escrito en que se promueva la nulidad. [...] Si se declara la nulidad, la Sala ordenará reponer la notificación anulada y las actuaciones posteriores.",
+          "postura": "La vía para atacar una notificación irregular dentro del juicio es el incidente de nulidad de notificaciones: cinco días desde que se conoció el hecho; si prospera, se repone la notificación y lo actuado después.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "tfja-linea-24h",
+      "aplica": {
+        "procedimientos": [
+          "nulidad-federal",
+          "nulidad-federal-sumaria"
+        ]
+      },
+      "situacion": "Juicio en línea y es el último día",
+      "jugada": "En el juicio en línea son hábiles las 24 horas de los días en que las Salas abren. Si el sistema falla, se avisa a la Sala en la misma promoción.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "LFPCA, art. 58-O, párrafos primero y segundo",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=43",
+          "texto": "ARTÍCULO 58-O.- Para los efectos del Juicio en Línea son hábiles las 24 horas de los días en que se encuentren abiertas al público las Oficinas de las Salas del Tribunal. Las promociones se considerarán, salvo prueba en contrario, presentadas el día y hora que conste en el Acuse de Recibo Electrónico que emita el Sistema de Justicia en Línea del Tribunal, en el lugar en donde la persona promovente tenga su domicilio fiscal y, por recibidas, en el lugar de la sede de la Sala Regional a la que corresponda conocer del juicio por razón de territorio. Tratándose de un día inhábil se tendrán por presentadas el día hábil siguiente.",
+          "postura": "En el juicio en línea son hábiles las 24 horas de los días en que las Salas abren; la promoción se tiene por presentada en el día y hora del acuse de recibo electrónico, y si es inhábil, el día hábil siguiente.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "ley",
+          "cita": "LFPCA, art. 58-S",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=44",
+          "texto": "ARTÍCULO 58-S.- Cuando por caso fortuito, fuerza mayor o por fallas técnicas se interrumpa el funcionamiento del Sistema de Justicia en Línea, haciendo imposible el cumplimiento de los plazos establecidos en la ley, las partes deberán dar aviso a la Sala correspondiente en la misma promoción sujeta a término, quien pedirá un reporte a la persona titular de la unidad administrativa del Tribunal responsable de la administración del Sistema sobre la existencia de la interrupción del servicio. El reporte que determine que existió interrupción en el Sistema deberá señalar la causa y el tiempo de dicha interrupción, indicando la fecha y hora de inicio y término de la misma. Los plazos se suspenderán, únicamente, el tiempo que dure la interrupción del Sistema. [...]",
+          "postura": "Si el SJL se interrumpe y eso impide cumplir el plazo, hay que avisarlo a la Sala en la misma promoción sujeta a término; la Sala pide el reporte y el plazo se suspende sólo lo que duró la interrupción.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "tfja-plazo-doble-lfdc",
+      "aplica": {
+        "procedimientos": [
+          "nulidad-federal",
+          "nulidad-federal-sumaria"
+        ]
+      },
+      "situacion": "La resolución fiscal no dijo el medio de defensa, el plazo ni el órgano",
+      "jugada": "El contribuyente tiene el doble del plazo para demandar. Vale aunque el notificador lo haya dicho en la diligencia, porque debe constar en la resolución.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "Ley Federal de los Derechos del Contribuyente, art. 23",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFDC.pdf#page=6",
+          "texto": "Artículo 23.- Los contribuyentes tendrán a su alcance los recursos y medios de defensa que procedan, en los términos de las disposiciones legales respectivas, contra los actos dictados por las autoridades fiscales, así como a que en la notificación de dichos actos se indique el recurso o medio de defensa procedente, el plazo para su interposición y el órgano ante el que debe formularse. Cuando en la resolución administrativa se omita el señalamiento de referencia, los contribuyentes contarán con el doble del plazo que establecen las disposiciones legales para interponer el recurso administrativo o el juicio contencioso administrativo.",
+          "postura": "Si la resolución de la autoridad fiscal no indica el medio de defensa, el plazo y el órgano, el contribuyente tiene el doble del plazo para demandar (60 días en lugar de 30).",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "jurisprudencia",
+          "cita": "DERECHOS DEL CONTRIBUYENTE. LA DUPLICACIÓN DEL PLAZO PARA INTERPONER LOS MEDIOS… · registro 170782",
+          "registro": "170782",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/170782",
+          "texto": "se concluye que la duplicación de los plazos para impugnar una resolución se actualiza cuando en el acto de autoridad se omite señalar al contribuyente lo relativo a los medios de defensa procedentes, resultando irrelevante que tal información se haga del conocimiento del particular en la diligencia de notificación",
+          "postura": "La duplicación del art. 23 LFDC opera si la resolución omite la vía, el plazo y el órgano, aunque el notificador lo informe en la diligencia.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "tesis-aislada",
+          "cita": "DERECHOS DEL CONTRIBUYENTE. PROCEDE LA DUPLICIDAD DEL PLAZO PARA PROMOVER EL… · registro 2007162",
+          "registro": "2007162",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2007162",
+          "texto": "Por tanto, el hecho de que la autoridad informe al particular que contra su resolución procede el juicio de nulidad en la vía ordinaria o en la sumaria ante el Tribunal Federal de Justicia Fiscal y Administrativa, y que cuenta con un plazo de cuarenta y cinco o quince días, respectivamente, para promoverlo, no dota a ese pronunciamiento de la certeza necesaria en cuanto a la precisión de la vía pertinente, el plazo y la autoridad ante quien deba formularse su impugnación y, por ende, procede la duplicidad del plazo correspondiente.",
+          "postura": "Para el 1.er TCC Administrativo del XVI Circuito (Guanajuato), si la resolución no precisa la vía, el plazo y el órgano, procede duplicar el plazo para demandar. No obliga en Guanajuato.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "tfja-correo-certificado",
+      "aplica": {
+        "procedimientos": [
+          "nulidad-federal",
+          "nulidad-federal-sumaria"
+        ]
+      },
+      "situacion": "Vives fuera de la población donde está la Sala",
+      "jugada": "Puedes enviar la demanda y las promociones por correo certificado con acuse de recibo.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "LFPCA, art. 13, párrafo cuarto",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=9",
+          "texto": "Cuando alguna de las partes tenga su domicilio fuera de la población donde esté la sede de la Sala, las promociones y escritos podrán enviarse a través de Correos de México, mediante correo certificado con acuse de recibo, siempre que el envío se efectúe en el lugar en que resida o tenga su sede la persona promovente, pudiendo en este caso señalar como domicilio para recibir notificaciones, el ubicado en cualquier parte del territorio nacional, salvo cuando tenga su domicilio dentro de la jurisdicción de la Sala competente, en cuyo caso, el señalado para tal efecto, deberá estar ubicado dentro de la circunscripción territorial de la Sala.",
+          "postura": "Quien tiene su domicilio fuera de la población sede de la Sala puede enviar promociones y escritos por correo certificado con acuse de recibo, desde el lugar donde reside o tiene su sede.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "jam-oficina-cerrada",
+      "aplica": {
+        "procedimientos": [
+          "jam-ordinaria",
+          "jam-sumaria"
+        ]
+      },
+      "situacion": "El último día la oficina estuvo cerrada en su horario",
+      "jugada": "Si la oficina permanece cerrada durante su horario normal, el plazo se prorroga hasta el día hábil siguiente.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 35, párrafo primero",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=10",
+          "texto": "Artículo 35. Si el último día del plazo o la fecha determinada son inhábiles o las oficinas ante las que se vaya a hacer el trámite permanecen cerradas durante el horario normal de labores, se prorrogará el plazo hasta el siguiente día hábil.",
+          "postura": "Si el último día es inhábil o la oficina permanece cerrada durante su horario normal de labores, el plazo se prorroga hasta el siguiente día hábil.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "jam-plazo-doble",
+      "aplica": {
+        "procedimientos": [
+          "jam-ordinaria",
+          "jam-sumaria"
+        ]
+      },
+      "situacion": "El acto no dijo el medio de defensa, la autoridad ni el plazo",
+      "jugada": "Tienes el doble del plazo legal para demandar (marca la casilla «plazo doble» en las variables).",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 144, párrafo cuarto",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=29",
+          "texto": "Si se incumple con el requisito contemplado en la fracción V del artículo 138 de este Código, los interesados contarán con el doble del plazo que establecen las disposiciones legales o reglamentarias para interponer el recurso o el proceso administrativo, según corresponda.",
+          "postura": "Si el acto no cumple el art. 138-V, el interesado tiene el doble del plazo legal para interponer el recurso o el proceso administrativo, sin distinguir vías.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 138, fracción V",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=28",
+          "texto": "V. Tratándose de actos administrativos recurribles deberá hacerse mención de los medios de defensa que procedan conforme a este ordenamiento o la Ley aplicable al caso concreto, la autoridad ante la cual deba interponerse y el plazo para ello.",
+          "postura": "Requisito cuyo incumplimiento dispara el doble plazo: mencionar el medio de defensa, la autoridad ante la que se interpone y el plazo.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "jam-negativa-ficta",
+      "aplica": {
+        "procedimientos": [
+          "jam-ordinaria",
+          "jam-sumaria"
+        ]
+      },
+      "situacion": "La autoridad nunca contestó tu petición",
+      "jugada": "Contra la negativa ficta, la demanda se presenta en cualquier tiempo mientras no se notifique la resolución expresa.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 263, fr. III",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=55",
+          "texto": "III. En caso de negativa ficta, la demanda podrá presentarse en cualquier tiempo, mientras no se notifique la resolución expresa.",
+          "postura": "Contra la negativa ficta la demanda puede presentarse en cualquier tiempo mientras no se notifique la resolución expresa.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "jam-notificacion-mal-hecha",
+      "aplica": {
+        "procedimientos": [
+          "jam-ordinaria",
+          "jam-sumaria"
+        ]
+      },
+      "situacion": "Te notificaron mal",
+      "jugada": "La notificación irregular se tiene por hecha desde que te ostentas sabedor. El incidente de nulidad suspende el proceso hasta que se resuelve.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 45, párrafos segundo y tercero",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=13",
+          "texto": "Toda notificación irregular u omitida, se entenderá legalmente hecha a partir del día en que el interesado se ostente sabedor de su contenido o haya ocurrido el acto en el que obre constancia de que el particular haya tenido conocimiento. La nulidad de las notificaciones practicadas irregularmente, se sustanciará en la vía incidental.",
+          "postura": "Toda notificación irregular u omitida se tiene por hecha desde el día en que el interesado se ostenta sabedor de su contenido o desde el acto en que conste que lo conoció, y su nulidad se tramita por incidente.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 290, fr. II",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=63",
+          "texto": "Artículo 290. Serán incidentes de previo y especial pronunciamiento que suspenden la tramitación del proceso administrativo hasta su resolución: I. La acumulación de autos; y II. La nulidad de notificaciones.",
+          "postura": "La nulidad de notificaciones es incidente de previo y especial pronunciamiento: suspende la tramitación del proceso hasta que se resuelve.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    },
+    {
+      "id": "jam-correo-certificado",
+      "aplica": {
+        "procedimientos": [
+          "jam-ordinaria",
+          "jam-sumaria"
+        ]
+      },
+      "situacion": "Vives fuera de la ciudad donde está el Juzgado",
+      "jugada": "La demanda puede mandarse por correo certificado con acuse de recibo.",
+      "fuentes": [
+        {
+          "clase": "ley",
+          "cita": "CPJAEMG, art. 263, último párrafo",
+          "registro": null,
+          "url": "https://congreso-gto.s3.amazonaws.com/uploads/reforma/pdf/3660/CPJAEG_FDE_05Nov2025.pdf#page=55",
+          "texto": "La demanda podrá enviarse por correo certificado con acuse de recibo, si el actor tiene su domicilio fuera de la ciudad donde resida el Tribunal o Juzgado, en cuyo caso, se tendrá por presentada en la fecha que fue depositada en la oficina de correos.",
+          "postura": "Si el actor vive fuera de la ciudad donde reside el Juzgado, la demanda puede mandarse por correo certificado con acuse y se tiene por presentada el día en que se depositó en la oficina de correos.",
+          "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        }
+      ]
+    }
+  ]
 }

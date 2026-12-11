@@ -459,6 +459,7 @@ function aplicaA(regla, c, a) {
 
 const CLASE_FUENTE = {
   jurisprudencia: 'Jurisprudencia', 'precedente-obligatorio': 'Precedente obligatorio', 'tesis-aislada': 'Tesis aislada', ley: 'Ley', acuerdo: 'Acuerdo',
+  'jurisprudencia-tfja': 'Jurisprudencia del TFJA', 'precedente-tfja': 'Precedente del TFJA', reglamento: 'Reglamento',
 };
 const SENTIDO_POSTURA = {
   preventiva: 'Sostiene la fecha preventiva', alternativa: 'Sostiene la otra lectura', superado: 'Criterio superado', contexto: 'Para tener en cuenta',

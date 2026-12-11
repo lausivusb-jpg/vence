@@ -377,7 +377,8 @@ details.texto-ley blockquote { white-space: pre-wrap; }
 .fuentes-lectura { list-style: none; margin: var(--s-3) 0 0; padding: 0; }
 .fuentes-lectura li { padding: var(--s-3) 0; border-top: 1px solid var(--regla); }
 .fuentes-lectura .pill { margin-right: var(--s-2); }
-.pill.clase-jurisprudencia, .pill.clase-precedente-obligatorio { color: var(--oro-texto); }
+.pill.clase-jurisprudencia, .pill.clase-precedente-obligatorio, .pill.clase-jurisprudencia-tfja { color: var(--oro-texto); }
+.pill.clase-precedente-tfja, .pill.clase-reglamento { color: var(--texto-secundario); }
 .pill.clase-tesis-aislada { color: var(--texto-secundario); }
 .pill.clase-ley, .pill.clase-acuerdo { color: var(--plazo-texto); }
 .jugadas { list-style: none; margin: 0; padding: 0; counter-reset: jugada; }
