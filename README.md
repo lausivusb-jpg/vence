@@ -27,6 +27,8 @@ Hoy eso se hace a mano, en Excel o con calculadoras que dan una fecha sin enseñ
 | **Prescripción y caducidad** | Crédito fiscal federal (CFF 146: interrupciones, suspensiones y tope de diez años), caducidad de facultades (CFF 67), crédito fiscal municipal de Guanajuato (Ley Hacendaria Municipal 262-264), caducidad municipal (241) e inactividad procesal (CPJAEMG 262-IV). |
 | **Nunca adivina** | Cuando la ley admite dos lecturas o un dato no se pudo verificar, Vence te da la **fecha preventiva**: la más temprana para presentar, la más tardía para alegar una prescripción. Te dice también la otra fecha y por qué. |
 | **Tablero y calendario** | La agenda de términos del despacho, ordenada por vencimiento: qué urge, qué cruza vacaciones, qué está suspendido. El vencimiento en tu calendario (.ics). |
+| **A favor y en contra** | Cuando la ley admite dos lecturas, el expediente enseña qué sostiene la fecha preventiva, qué sostiene la otra y qué criterio ya fue superado. Cada fuente lleva su clase (jurisprudencia, tesis aislada, ley), su registro o página y su texto literal, y se indica si obliga en Guanajuato. |
+| **Opciones de actuación** | Las puertas que deja la ley cuando el plazo aprieta, cada una con su texto: la promoción de término hasta las 24 h, la falla del sistema, la nulidad de notificaciones, el plazo doble cuando no se dijo el medio de defensa, la negativa ficta, el correo certificado y la oficina cerrada. |
 | **Mi asunto: la vista del cliente** | Una carta del despacho, en palabras llanas: «Tenemos hasta el 11 de enero de 2027», en qué etapa va, qué días no trabaja el juzgado, qué necesitamos de ti y qué estamos haciendo. Sin artículos ni jurisprudencia. |
 | **Ficha imprimible** | La ficha del vencimiento en A4: datos usados, la cuenta día por día, el fundamento con sus enlaces y un espacio para la validación del abogado responsable. |
 
@@ -45,9 +47,14 @@ Cada texto se copió por script del PDF oficial y se cotejó; nada se tecleó a 
 - Código Fiscal de la Federación (DOF 09-04-2026) y Ley Hacendaria Municipal para el Estado de Guanajuato (P.O. 08-07-2026).
 - Acuerdo SS/2/2026 del Pleno General del TFJA (DOF 12-01-2026); calendario de vacaciones de los Juzgados de Distrito 2026 (Órgano de Administración Judicial) y artículo 16 Decies del Acuerdo General del CJF (DOF 07-09-2023); Circular 004/JAM LEÓN/2026 (P.O. 27-02-2026).
 
-Además, todas las reglas pasaron por un **careo con GPT-6.2**: seis errores reales detectados, verificados contra la fuente oficial y corregidos (acta en `docs/careo-gpt-2026-12-11.md`).
+Además, Vence pasó por tres revisiones adversariales:
+- **Careo con GPT-6.2.** Todas las reglas: seis errores reales detectados, verificados contra la fuente oficial y corregidos. Acta en `docs/careo-gpt-2026-12-11.md`.
+- **Auditoría del motor.** Agentes que recalcularon a mano cada asunto y buscaron casos límite encontraron 17 fallas. La más seria: en las demandas, el surtimiento de la notificación del acto se contaba con el calendario del tribunal y no con la ley del acto, lo que podía dar un día de más. Todas quedaron corregidas con su prueba de regresión, y un verificador independiente las reprodujo; en prescripción, además, contra 60,000 casos aleatorios.
+- **«A favor y en contra».** Seis investigadores buscaron por artículo, concepto, rubro y en sentido adversarial, y seis verificadores reabrieron cada fuente: de 289 hallazgos, 0 refutados y 28 corregidos. En la aplicación sólo entra lo confirmado.
 
-`npm test` corre una **compuerta de datos**: falla si cualquier plazo, forma de cómputo, suspensión, incidente, día inhábil o regla de prescripción no trae artículo, texto literal, página y enlace a una fuente oficial.
+`npm test` corre dos **compuertas**:
+- La de datos falla si cualquier plazo, forma de cómputo, suspensión, incidente, día inhábil o regla de prescripción no trae artículo, texto literal, página y enlace a una fuente oficial.
+- La de lecturas falla si un criterio de «a favor y en contra» no trae texto literal, enlace oficial y, si es tesis, su registro digital.
 
 ## Diseño: dos modelos y dos careos
 
@@ -68,7 +75,7 @@ Requiere Node.js 20 o superior.
 ```bash
 npm install
 npm start        # http://localhost:4173
-npm test         # 39 pruebas: motor, variables, prescripción, lector, calendario y compuerta de datos
+npm test         # 80 pruebas: motor, regresiones de la auditoría, variables, prescripción, lector y compuertas de datos y de lecturas
 ```
 
 Para fijar la fecha de la demostración: `http://localhost:4173/?hoy=2026-12-11`. La vista del cliente de un asunto: `http://localhost:4173/?cliente=d-amparo-revision`.
