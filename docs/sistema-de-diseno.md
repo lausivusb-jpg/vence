@@ -14,23 +14,23 @@ Vence es la herramienta del despacho y, desde hoy, también su versión pública
 
 1. **La identidad es la del despacho.** Negro `#07070A`, oro `#D8BC5E` y `#C9A227`, marfil `#F6F4EE`. Cormorant Garamond en lo editorial; Inter en los datos.
 2. **Libro de gobierno, no tarjetas.** Renglones con reglas finas, número de asiento, sellos de oficialía y secciones en número romano. Sin sombras flotantes ni esquinas redondeadas.
-3. **La fecha y la acción mandan.** La fecha va grande en Cormorant; todo lo demás, en versalitas pequeñas.
+3. **La fecha y la acción mandan.** La fecha va grande en Cormorant; las etiquetas, en versalitas pequeñas.
 4. **Nunca sólo color.** Cada estado es un sello con ícono y palabra: urgente, próximo, en plazo, suspendido, revisar datos.
 5. **La incertidumbre se dibuja.** Las dos lecturas van en recuadro punteado. Los días que no corren aparecen rayados en la cuenta y en la carta al cliente.
 
 ## Temas
 
-- **Noche** (por omisión): negro, oro y marfil, con una retícula dorada al 5 % que evoca la portada del despacho y el War Table.
+- **Noche** (por omisión): negro, oro y marfil. La retícula dorada al 5 % que traía la v2 se quitó tras el careo con Astra; `tokens.css` todavía define `--reticula`, pero ningún componente la usa.
 - **Papel** (`<html data-tema="papel">`): marfil, tinta y oro legible. La banda superior sigue negra con oro en los dos temas.
 - **Impresión**: la ficha del vencimiento siempre sale en blanco y negro, en A4.
 
 ## Contraste verificado (WCAG 2.x, AA)
 
-Mínimos: 4.5:1 para texto y 3:1 para bordes de control y foco. Todo se calculó con `contraste.mjs` (fórmula WCAG). Resultado: 26 pares de la v2 y 52 de la v1, ninguno por debajo del mínimo salvo el oro decorativo sobre marfil, que nunca se usa como texto.
+Mínimos: 4.5:1 para texto y 3:1 para bordes de control y foco. Todo se calculó con la fórmula WCAG en `contraste.mjs`, un script de trabajo que quedó fuera del repositorio. Resultado: 26 pares de la v2 y 52 de la v1 (los 41 que citó Astra, más 11 que agregué), ninguno por debajo del mínimo salvo el oro decorativo sobre marfil, que nunca se usa como texto.
 
 | Par | Noche | Papel |
 |---|---|---|
-| Texto principal sobre panel | 17.39 | 17.43 (#17171C / #FFFCF5) |
+| Texto principal sobre panel | 17.39 | 16.97 (#17171C / #FBF9F4) |
 | Texto secundario sobre panel | 10.74 | 7.33 |
 | Secundario sobre la raya de un día inhábil (peor caso) | 8.00 | 5.16 |
 | Oro de fechas y etiquetas | 10.80 (#D8BC5E / #07070A) | 6.23 (#76590A / #FBF9F4) |
@@ -45,11 +45,14 @@ Mínimos: 4.5:1 para texto y 3:1 para bordes de control y foco. Todo se calculó
 
 | Uso | Familia | Tamaño |
 |---|---|---|
-| Fecha del renglón y cifras | Cormorant Garamond 600 | 3.6–3.75 rem |
-| Nombre del cliente, títulos y término | Cormorant Garamond 600 | 1.6–2.75 rem |
-| Texto literal de la ley | Cormorant Garamond 500 | 1.15 rem, interlineado 1.55 |
-| Datos, formularios y cuerpo | Inter 400–600 | 0.875–1 rem |
-| Etiquetas | Inter 600 en versalitas, interletrado 0.16 em | 0.6875 rem |
+| Día del sello de término | Cormorant Garamond 500 | 5 rem |
+| Fecha del renglón | Cormorant Garamond 500 | 3.4 rem (2.8 rem en pantallas de hasta 640 px) |
+| Cifras del resumen | Cormorant Garamond 500 | 3 rem; la de atención inmediata, 3.75 rem |
+| «Tenemos hasta el…» en la carta al cliente | Cormorant Garamond 500 | 2.5–4.5 rem, según el ancho de la pantalla |
+| Nombre del cliente, títulos y fecha del término | Cormorant Garamond 600 | 1.35–2.75 rem |
+| Texto literal de la ley | Cormorant Garamond 500 | 1.3 rem, interlineado 1.55 |
+| Datos, formularios y cuerpo | Inter 400–700 | 0.75–1 rem; en la carta al cliente, hasta 1.25 rem |
+| Etiquetas | Inter 600–700 en versalitas | 0.65–0.75 rem; interletrado de 0.055 a 0.24 em: 0.07 em en la clase general (`.versalitas`) y 0.16 em (`--versalitas`) en el mes del renglón y la acción del plazo |
 
 Si no hay red, `tokens.css` cae en Georgia y Segoe UI sin romper la composición. En producción, las fuentes deben alojarse en el propio servidor para no exponer la IP del cliente a terceros.
 
@@ -89,7 +92,7 @@ Astra calificó la v1 con **5/10** («funcional, pero genérica») y la v2 con *
 | Los romanos deben numerar el documento, no las etapas | Aceptada | Secciones en romano al margen; etapas en 01, 02, 03 |
 | La carta al cliente sigue siendo procesal | Aceptada | Frases llanas por actuación («pedir que un tribunal superior revise la decisión del juzgado»); «días de trabajo del juzgado» |
 | Los monogramas circulares son comunes | Aceptada | Firma tipográfica con doble regla asimétrica (100 % y 40 %) en la banda y la carta |
-| Demasiadas versalitas espaciadas | Aceptada en parte | Interletrado de 0.16 a 0.07 em; versalitas sólo en etiquetas cortas y sellos |
+| Demasiadas versalitas espaciadas | Aceptada en parte | La clase general de versalitas bajó de 0.16 a 0.07 em; el 0.16 em (`--versalitas`) queda en el mes del renglón y la acción del plazo, y los sellos conservan su interletrado |
 | El rayado de inhábiles estorba la lectura | Aceptada | El rayado queda en una franja lateral de 10 px |
-| Botón dorado en lugar del verde azulado | Aceptada | Era ya la decisión de la v2; Astra retiró su propuesta de la v1 |
+| Botón dorado en lugar del verde azulado | Retirada | Era ya la decisión de la v2; Astra retiró su propuesta de la v1 |
 | Firma visual: el **sello de término** | Aceptada | Doble filete, «Vence el» (o «Fecha preventiva» si hay dos lecturas), el día en Cormorant de 5 rem, mes, año y día de la semana. No aparece si el plazo está suspendido o faltan datos |
