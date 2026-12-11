@@ -2,6 +2,7 @@ import { hoyIso, fechaLarga, fechaMini, sumarDias, esIsoValida, diaSemana } from
 import { calcularConEscenarios, resumirPasos } from '/src/motor.js';
 import { diasHabilesEntre } from '/src/calendario.js';
 import { leerAcuerdo } from '/src/lector.js';
+import { eventoIcs } from '/src/ics.js';
 
 const CLAVE = 'vence.asuntos.v1';
 const estado = {
@@ -292,6 +293,7 @@ function abrirDetalle(id) {
     <footer class="pie-panel">
       <button class="btn primario" data-accion="leer" data-id="${esc(a.id)}">Leer un acuerdo de este asunto</button>
       <button class="btn" data-accion="cliente" data-id="${esc(a.id)}">Mensaje para el cliente</button>
+      ${c.vence ? `<button class="btn" data-accion="ics" data-id="${esc(a.id)}">Agregar al calendario</button>` : ''}
       <button class="btn peligro derecha" data-accion="borrar" data-id="${esc(a.id)}">Eliminar</button>
     </footer>`;
   if (!dlg.open) dlg.showModal();
@@ -627,6 +629,36 @@ function abrirCliente(id) {
   if (!dlg.open) dlg.showModal();
 }
 
+// ------------------------------------------------------------------ calendario (.ics)
+
+function descargarIcs(id) {
+  const a = estado.asuntos.find((x) => x.id === id);
+  const c = calcularAsunto(a);
+  if (!c.vence) return;
+  const cita = c.def.cita?.fuente ? `${estado.reglas.fuentes[c.def.cita.fuente]?.corto ?? ''}, artículo ${c.def.cita.articulo}` : 'plazo fijado en el acuerdo';
+  const lineas = [
+    `${c.def.actuacion} (${c.def.dias} días ${c.def.tipoDias === 'naturales' ? 'naturales' : 'hábiles'}; ${cita}).`,
+    `Asunto: ${a.cliente} · Exp. ${a.expediente} · ${a.organo}.`,
+    `Notificación: ${fechaLarga(c.r.seguro.notificacion)}. Surte efectos: ${fechaLarga(c.r.seguro.surte)}.`,
+    `Presentar a más tardar: ${fechaLarga(c.vence)}.`,
+  ];
+  if (c.r.difieren) lineas.push(`Ojo: hay días por confirmar (${c.r.dudas.map((d) => d.motivo).join('; ')}); si se confirman, vencería el ${fechaLarga(c.r.probable.vence)}.`);
+  lineas.push('Calculado con Vence.');
+  const ics = eventoIcs({
+    uid: `${a.id}-${c.vence}@vence`,
+    fecha: c.vence,
+    titulo: `Vence: ${c.def.actuacion} · ${a.cliente}`,
+    descripcion: lineas.join('\n'),
+  });
+  const enlace = document.createElement('a');
+  enlace.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  enlace.download = `vence-${a.expediente.replace(/[^\w-]+/g, '_')}-${c.vence}.ics`;
+  document.body.append(enlace);
+  enlace.click();
+  enlace.remove();
+  setTimeout(() => URL.revokeObjectURL(enlace.href), 1000);
+}
+
 // ------------------------------------------------------------------ eventos
 
 document.addEventListener('click', async (e) => {
@@ -664,6 +696,7 @@ document.addEventListener('click', async (e) => {
   else if (accion === 'ejecutar-lectura') await ejecutarLectura(boton);
   else if (accion === 'confirmar-lectura') confirmarLectura();
   else if (accion === 'cliente') abrirCliente(id);
+  else if (accion === 'ics') descargarIcs(id);
   else if (accion === 'copiar') {
     await navigator.clipboard.writeText($('#c-mensaje').textContent);
     $('#c-ok').textContent = 'Copiado.';
