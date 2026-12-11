@@ -63,7 +63,7 @@ export function eventoIcs({ uid, fecha, titulo, descripcion, recordatorios = [2,
       'BEGIN:VALARM',
       `TRIGGER:-P${dias}D`,
       'ACTION:DISPLAY',
-      `DESCRIPTION:${escapar(`Faltan ${dias} ${dias === 1 ? 'día' : 'días'}: ${titulo}`)}`,
+      `DESCRIPTION:${escapar(`${dias === 1 ? 'Falta 1 día' : `Faltan ${dias} días`}: ${titulo}`)}`,
       'END:VALARM',
     );
   }

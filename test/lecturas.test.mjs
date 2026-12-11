@@ -29,7 +29,7 @@ function revisarFuente(f, donde) {
     assert.match(f.registro ?? '', /^\d{6,8}$/, `${donde}: tesis sin registro digital`);
     assert.equal(url.hostname, 'sjf2.scjn.gob.mx', `${donde}: la tesis debe enlazar al Semanario`);
   }
-  assert.ok(f.verificado?.includes('verificador adversarial'), `${donde}: sin constancia de verificación`);
+  assert.ok(/verificador adversarial|cotejado en el PDF oficial \(pág\. \d+/.test(f.verificado ?? ''), `${donde}: sin constancia de verificación`);
 }
 
 function revisarAplica(aplica, donde) {

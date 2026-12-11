@@ -7,8 +7,8 @@
 //      Sirve cuando no hay llave del API o la cuenta no tiene saldo.
 // Si ninguno está disponible, la interfaz ofrece el lector de reglas sobre el texto pegado.
 
-import { existsSync, statSync } from 'node:fs';
-import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { mkdtemp, mkdir, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import { randomBytes } from 'node:crypto';
 import { homedir, tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
@@ -94,6 +94,12 @@ export function iaDisponible() {
 
 const fechaValida = (s) => (/^\d{4}-\d{2}-\d{2}$/.test(s ?? '') ? s : null);
 
+/** «hábiles» o «naturales», con o sin acento; cualquier otra cosa no se adivina. */
+function tipoDeDias(valor) {
+  const t = String(valor ?? '').normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+  return ['habiles', 'naturales'].includes(t) ? t : null;
+}
+
 function normalizar(datos, motor, modelo) {
   const actuacion = ACTUACIONES.includes(datos.actuacion) ? datos.actuacion : 'otra';
   const dias = Number.isInteger(datos.plazoDias) ? datos.plazoDias : Number.parseInt(datos.plazoDias, 10) || 0;
@@ -104,7 +110,7 @@ function normalizar(datos, motor, modelo) {
     fechaAcuerdo: fechaValida(datos.fechaAcuerdo),
     citaFecha: datos.citaFecha || null,
     fechaNotificacion: fechaValida(datos.fechaNotificacion),
-    plazoEnTexto: dias > 0 ? { dias, tipoDias: datos.plazoTipoDias || null, cita: datos.citaPlazo || null } : null,
+    plazoEnTexto: dias > 0 ? { dias, tipoDias: tipoDeDias(datos.plazoTipoDias), cita: datos.citaPlazo || null } : null,
     organo: datos.organo || null,
     expediente: datos.expediente || null,
     confianza: datos.cita ? 'alta' : 'media',
@@ -255,10 +261,25 @@ const ENTRADA = join(BANDEJA, 'entrada');
 const SALIDA = join(BANDEJA, 'salida');
 const SENAL = join(BANDEJA, 'lectora-activa.txt');
 
-/** Hay sesión lectora si dejó su señal en las últimas 12 horas. */
+/** La sesión lectora toca su señal cada minuto (latido). Si pasan 15 sin tocarla, ya no escucha. */
+const LATIDO_MS = 15 * 60 * 1000;
+/** Un documento de la última media hora sin respuesta después de tres minutos indica que la sesión dejó de leer. */
+const SIN_RESPUESTA_MS = 3 * 60 * 1000;
+const EVIDENCIA_MS = 30 * 60 * 1000;
+
+/** Hay sesión lectora si su latido es reciente y no dejó documentos recientes sin contestar. */
 export function sesionDisponible() {
   try {
-    return Date.now() - statSync(SENAL).mtimeMs < 12 * 60 * 60 * 1000;
+    const ahora = Date.now();
+    if (ahora - statSync(SENAL).mtimeMs > LATIDO_MS) return false;
+    if (!existsSync(ENTRADA)) return true;
+    for (const nombre of readdirSync(ENTRADA)) {
+      if (!nombre.endsWith('.listo')) continue;
+      const espera = ahora - statSync(join(ENTRADA, nombre)).mtimeMs;
+      const id = nombre.slice(0, -'.listo'.length);
+      if (espera > SIN_RESPUESTA_MS && espera < EVIDENCIA_MS && !existsSync(join(SALIDA, `${id}.json`))) return false;
+    }
+    return true;
   } catch {
     return false;
   }
@@ -286,7 +307,15 @@ export async function resultadoDeSesion(id) {
     if (error.code === 'ENOENT') return null;
     throw error;
   }
-  const datos = extraerJson(texto);
+  let datos;
+  try {
+    datos = extraerJson(texto);
+  } catch (error) {
+    // La sesión puede estar escribiendo todavía: un archivo a medias de hace menos de 15 s cuenta como «aún no está».
+    const { mtimeMs } = await stat(join(SALIDA, `${id}.json`));
+    if (Date.now() - mtimeMs < 15000) return null;
+    throw error;
+  }
   if (datos.error) throw new ErrorDeLector(`La sesión de Claude no pudo leer el documento: ${datos.error}`, 422);
   return normalizar(datos, 'sesion', datos.modelo || 'Claude (sesión del despacho)');
 }

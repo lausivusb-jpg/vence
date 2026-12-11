@@ -431,7 +431,7 @@
         ]
       },
       "situacion": "Te notificaron mal",
-      "jugada": "Pide la nulidad en la siguiente actuación en que comparezcas. Mientras no se anule, la notificación vale y el plazo corre.",
+      "jugada": "Pide la nulidad en la siguiente actuación en que comparezcas y, según la P./J. 23/2016, dentro de 3 días desde el día siguiente a que la conociste. Mientras no se anule, la notificación vale y el plazo corre.",
       "fuentes": [
         {
           "clase": "ley",
@@ -492,7 +492,7 @@
         ]
       },
       "situacion": "La notificación por Boletín llegó sin aviso al correo señalado",
-      "jugada": "Hay base para pedir la nulidad de esa notificación: cinco días desde que conociste el hecho, por incidente.",
+      "jugada": "Hay base para pedir la nulidad de esa notificación por incidente, desde que conociste el hecho: cinco días en la vía ordinaria (art. 33) y tres en la sumaria (art. 58-7).",
       "fuentes": [
         {
           "clase": "tesis-aislada",
@@ -520,6 +520,15 @@
           "texto": "ARTÍCULO 33.- Las notificaciones que no fueren hechas conforme a lo dispuesto en esta Ley serán nulas. En este caso la persona perjudicada podrá pedir que se declare la nulidad dentro de los cinco días siguientes a aquél en que conoció el hecho, ofreciendo las pruebas pertinentes en el mismo escrito en que se promueva la nulidad. [...] Si se declara la nulidad, la Sala ordenará reponer la notificación anulada y las actuaciones posteriores.",
           "postura": "La vía para atacar una notificación irregular dentro del juicio es el incidente de nulidad de notificaciones: cinco días desde que se conoció el hecho; si prospera, se repone la notificación y lo actuado después.",
           "verificado": "confirmado por verificador adversarial, 11-dic-2026"
+        },
+        {
+          "clase": "ley",
+          "cita": "LFPCA, art. 58-7",
+          "registro": null,
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPCA.pdf#page=47",
+          "texto": "Los incidentes de nulidad de notificaciones y de recusación de la persona perita, se deberán interponer dentro del plazo de tres días siguientes a aquél en que se conoció del hecho o se tuvo por designado a la persona perita, respectivamente, y la contraparte deberá contestar la vista en igual término.",
+          "postura": "En la vía sumaria, el incidente de nulidad de notificaciones se promueve dentro de tres días siguientes a aquel en que se conoció el hecho.",
+          "verificado": "cotejado en el PDF oficial (pág. 47 de 80, última reforma DOF 09-06-2026) el 11-dic-2026"
         }
       ]
     },
@@ -644,10 +653,14 @@
         "procedimientos": [
           "jam-ordinaria",
           "jam-sumaria"
+        ],
+        "plazos": [
+          "cpj-demanda",
+          "cpj-sumaria-demanda"
         ]
       },
       "situacion": "El acto no dijo el medio de defensa, la autoridad ni el plazo",
-      "jugada": "Tienes el doble del plazo legal para demandar (marca la casilla «plazo doble» en las variables).",
+      "jugada": "Tienes el doble del plazo legal para demandar (marca la casilla «plazo doble» en las variables). En la vía sumaria Vence lo marca por confirmar.",
       "fuentes": [
         {
           "clase": "ley",

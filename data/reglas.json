@@ -1349,7 +1349,7 @@
           "id": null,
           "nombre": "Nulidad de notificaciones",
           "suspende": false,
-          "nota": "En amparo no corre un plazo en días: se pide en la siguiente actuación en que comparezcas, y no suspende el juicio.",
+          "nota": "Se pide en la siguiente actuación en que comparezcas y, según la jurisprudencia P./J. 23/2016 (registro 2012797), dentro de 3 días desde el día siguiente a que conociste la notificación (CFPC, art. 297, fr. II, supletorio). No suspende el juicio.",
           "cita": {
             "fuente": "lamp",
             "articulo": "68",
@@ -1380,32 +1380,8 @@
           "calendario": "pjf-dic"
         },
         {
-          "nombre": "Juzgado Primero de Distrito en el Estado de Guanajuato (Guanajuato)",
-          "calendario": "pjf-dic"
-        },
-        {
-          "nombre": "Juzgado Segundo de Distrito en el Estado de Guanajuato (Guanajuato)",
-          "calendario": "pjf-ene"
-        },
-        {
-          "nombre": "Juzgado Quinto de Distrito en el Estado de Guanajuato (Celaya)",
-          "calendario": "pjf-dic"
-        },
-        {
-          "nombre": "Juzgado Sexto de Distrito en el Estado de Guanajuato (Celaya)",
-          "calendario": "pjf-ene"
-        },
-        {
           "nombre": "Juzgado Octavo de Distrito en el Estado de Guanajuato (Celaya)",
           "calendario": "pjf-ene2"
-        },
-        {
-          "nombre": "Juzgado Noveno de Distrito en el Estado de Guanajuato (Irapuato)",
-          "calendario": "pjf-ene"
-        },
-        {
-          "nombre": "Juzgado Décimo de Distrito en el Estado de Guanajuato (Irapuato)",
-          "calendario": "pjf-dic"
         }
       ]
     },

@@ -12,6 +12,7 @@ const estado = {
   reglas: null,
   calendarios: {},
   caducidades: [],
+  turnoLectura: 0,
   demo: [],
   ejemplos: [],
   asuntos: [],
@@ -249,9 +250,9 @@ function render() {
   calculados.sort((x, y) => (x.c.vence ?? '9999').localeCompare(y.c.vence ?? '9999'));
 
   const urgentes = calculados.filter(({ c }) => ['vencido', 'hoy', 'urgente'].includes(c.nivel)).length;
-  const semana = calculados.filter(({ c }) => c.vence && c.restantes >= 0 && c.restantes <= 5).length;
+  const semana = calculados.filter(({ c }) => c.vence && c.vence >= estado.hoy && c.restantes <= 5).length;
   const vacaciones = calculados.filter(({ c }) => c.cruzaVacaciones).length;
-  const especiales = calculados.filter(({ c }) => c.principal?.r.difieren || c.nivel === 'suspendido' || c.principal?.suspendidoHoy || c.incidentes.length).length;
+  const especiales = calculados.filter(({ c }) => c.principal?.r.difieren || c.principal?.r.otraLecturaSuspendida || c.nivel === 'suspendido' || c.principal?.suspendidoHoy || c.incidentes.length).length;
   $('#resumen').innerHTML = `
     <div class="cifra nivel-urgente"><span class="cifra-n">${dosCifras(urgentes)}</span><span class="cifra-t">Atención inmediata: vencidos o con tres días hábiles o menos</span></div>
     <div class="cifra nivel-pronto"><span class="cifra-n">${dosCifras(semana)}</span><span class="cifra-t">Vencen en los próximos cinco días hábiles</span></div>
@@ -266,13 +267,38 @@ function render() {
     ${calculados.map(({ a, c }, i) => tarjeta(a, c, i)).join('')}`;
 }
 
+/** De los modificadores marcados, los que entran en la fecha preventiva y los que quedan por confirmar. */
+function modsDe(p) {
+  const entran = p?.r.seguro.modificadores ?? [];
+  const entra = (m) => entran.some((x) => x.id === m.id);
+  return { aplicados: (p?.mods ?? []).filter(entra), porConfirmar: (p?.mods ?? []).filter((m) => !entra(m)) };
+}
+const nombreMod = (m) => (m.multiplicar === 2 ? 'doble' : 'modificado');
+/** «Falta 1 día», «Faltan 3 días». */
+const faltan = (n, uno, varios) => `${n === 1 ? 'Falta' : 'Faltan'} ${plural(n, uno, varios)}`;
+/** Una fecha tecleada completa: año de cuatro cifras en un rango razonable. */
+const fechaSensata = (f) => esIsoValida(f) && f >= '1990-01-01' && f <= '2100-12-31';
+
+/** Un aviso junto al botón que lo provocó, sin cuadros de diálogo. */
+function avisar(boton, texto) {
+  let p = boton.parentElement.querySelector('.aviso-campo');
+  if (!p) {
+    p = document.createElement('p');
+    p.className = 'error aviso-campo';
+    boton.after(p);
+  }
+  p.textContent = texto;
+}
+
 /** Un renglón del libro de gobierno: fecha, asunto y sello de estado. */
 function tarjeta(a, c, i = 0) {
   const p = c.principal;
+  const mods = modsDe(p);
   const notas = [
     c.etapa?.nombre ?? '',
     c.cruzaVacaciones ? 'cruza vacaciones' : '',
-    p?.mods.length ? `plazo ${p.mods.map((m) => (m.multiplicar === 2 ? 'doble' : 'modificado')).join(', ')}` : '',
+    mods.aplicados.length ? `plazo ${mods.aplicados.map(nombreMod).join(', ')}` : '',
+    mods.porConfirmar.length ? `plazo ${mods.porConfirmar.map(nombreMod).join(', ')} por confirmar` : '',
     p?.nivel === 'suspendido' || p?.suspendidoHoy ? 'plazo suspendido hoy' : '',
     c.incidentes.length ? `${plural(c.incidentes.length, 'incidente', 'incidentes')} por promover` : '',
     a.ficticio ? 'ficticio' : '',
@@ -293,7 +319,7 @@ function tarjeta(a, c, i = 0) {
   } else if (c.nivel === 'suspendido') {
     fecha = '<div class="r-fecha"><span class="r-dia">∥</span><span class="r-mes">detenido</span></div>';
     accion = p.def.actuacion;
-    restan = `Faltan ${plural(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude${p.r.suspendido.reanudaAMasTardar ? `; a más tardar el ${fechaCorta(p.r.suspendido.reanudaAMasTardar)}` : ''}`;
+    restan = `${faltan(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude${p.r.suspendido.reanudaAMasTardar ? `; a más tardar el ${fechaCorta(p.r.suspendido.reanudaAMasTardar)}` : ''}`;
   }
   return `
     <article class="renglon nivel-${c.nivel}" data-abrir="${esc(a.id)}" tabindex="0">
@@ -330,6 +356,16 @@ function enlaceCita(cita) {
   return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(etiqueta)}</a>`;
 }
 
+/** La regla de «fecha a fecha» de la ley que rige el preset (CFF, art. 12, o Ley Hacendaria Municipal, art. 7,
+ *  párrafo cuarto), tomada de los textos verificados de data/caducidades.json. */
+function citaFechaAFecha(preset) {
+  const fuente = preset.citas?.[0]?.fuente;
+  const articulo = { cff: '12', lhm: '7' }[fuente];
+  if (!articulo) return null;
+  return estado.caducidades.flatMap((x) => x.citas ?? [])
+    .find((c) => c.fuente === fuente && String(c.articulo) === articulo && c.fraccion === 'párrafo cuarto') ?? null;
+}
+
 function citaConTexto(cita) {
   if (!cita) return '';
   return `<div class="fuente">${enlaceCita(cita)}</div>
@@ -343,8 +379,9 @@ function enlaceFuenteCalendario(cal, idFuente) {
   return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(f.nombre)}</a>` : esc(f.nombre);
 }
 
-function rango(desde, hasta) {
-  return desde === hasta ? fechaMini(desde) : `${fechaMini(desde)} al ${fechaMini(hasta)}`;
+function rango(desde, hasta, conAnio = false) {
+  const f = conAnio ? fechaCorta : fechaMini;
+  return desde === hasta ? f(desde) : `${f(desde)} al ${f(hasta)}`;
 }
 
 function motivoHtml(calc, m) {
@@ -389,7 +426,7 @@ function cuentaHtml(calc) {
   if (r.vence) filas.push(`<li class="vence"><div class="tipo">Vence</div><div class="cuando">${esc(fechaLarga(r.vence))}</div></li>`);
   if (r.suspendido) {
     filas.push(`<li class="vence"><div class="tipo">Detenido desde el ${esc(fechaLarga(r.suspendido.desde))}</div>
-      <div class="cuando">Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')} cuando se reanude</div>
+      <div class="cuando">Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; ${faltan(r.suspendido.faltan, 'día', 'días').toLowerCase()} cuando se reanude</div>
       ${r.suspendido.reanudaAMasTardar ? `<div class="por">Por el tope legal, vuelve a correr a más tardar el ${esc(fechaLarga(r.suspendido.reanudaAMasTardar))}</div>` : ''}</li>`);
   }
   return `<ol class="cuenta">${filas.join('')}</ol>`;
@@ -424,7 +461,7 @@ function plazoCaja(calc) {
     return `<div class="plazo-caja nivel-suspendido">
       <p class="accion">${esc(def.actuacion)} <span>· ${esc(nombreDias(def, r.seguro.dias))}</span></p>
       <p class="vence">Plazo <strong>suspendido</strong> desde el ${esc(fechaLarga(r.suspendido.desde))}</p>
-      <p class="restan">${icono('suspendido')}Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')}</p>
+      <p class="restan">${icono('suspendido')}Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; ${faltan(r.suspendido.faltan, 'día', 'días').toLowerCase()}</p>
       <p class="ayuda">Al registrar el fin de la suspensión, Vence recalcula.${r.suspendido.reanudaAMasTardar ? ` Si nadie la levanta antes, por el tope legal el plazo vuelve a correr a más tardar el <strong>${esc(fechaLarga(r.suspendido.reanudaAMasTardar))}</strong>.` : ''}</p>
     </div>`;
   }
@@ -432,7 +469,9 @@ function plazoCaja(calc) {
     ? `<div class="duda">${icono('controvertido')} <strong>Dos lecturas.</strong> ${esc(inicial(r.dudas.map((d) => d.motivo).join('; ')))}. Con la otra lectura vencería el
        <strong>${esc(fechaLarga(r.probable.vence))}</strong>. Vence te da la fecha preventiva: la más temprana.</div>`
     : '';
-  const doble = calc.mods.length ? ` (${nombreDias(def)} × ${calc.mods.map((m) => m.multiplicar).join(' × ')})` : '';
+  const { aplicados, porConfirmar } = modsDe(calc);
+  const doble = (aplicados.length ? ` (${nombreDias(def)} × ${aplicados.map((m) => m.multiplicar).join(' × ')})` : '')
+    + (porConfirmar.length ? ` · plazo ${porConfirmar.map(nombreMod).join(', ')} ⚠ por confirmar: no entra en la fecha preventiva` : '');
   const [anio, mes, dia] = calc.vence.split('-').map(Number);
   const sello = `<div class="sello-termino" aria-hidden="true">
       <span class="sello-termino__titulo">${r.difieren ? 'Fecha preventiva' : 'Vence el'}</span>
@@ -592,7 +631,7 @@ function abrirDetalle(id) {
   const a = buscarAsunto(id);
   if (!a) return;
   estado.abierto = id;
-  const c = calcularAsunto(a);
+  const c = calcularSeguro(a);
   const { linea, indiceActual } = lineaDeEtapas(c, a);
   const etapas = linea.map((e, i) => {
     const clase = i < indiceActual ? 'hecha' : i === indiceActual ? 'actual' : '';
@@ -607,6 +646,12 @@ function abrirDetalle(id) {
       <h3>Fundamento</h3>${fundamentoHtml(c.principal)}
       ${lecturasHtml(a, c)}
       ${jugadasHtml(a, c)}`;
+  }
+  if (c.nivel === 'error') {
+    const susp = (a.suspensiones ?? []).map((s, i) => `<li>${esc(inicial(s.motivo))}: del ${esc(fechaCorta(s.desde))} ${s.hasta ? `al ${esc(fechaCorta(s.hasta))}` : 'sin fecha de fin'}
+      <button class="enlace" data-accion="quitar-suspension" data-i="${i}">quitar</button></li>`).join('');
+    plazo = `<div class="duda">⚠ <strong>No pude calcular este asunto.</strong> ${esc(c.error)} Revisa las fechas de las suspensiones y de los incidentes: puedes quitarlas aquí y Vence recalcula.</div>
+      ${susp ? `<h3>Suspensiones del plazo</h3><ul class="lista-simple">${susp}</ul>` : ''}`;
   }
 
   const historial = (a.historial ?? []).slice().reverse().map((h) => `
@@ -659,7 +704,7 @@ function cambiarVariable(el) {
   if (!a?.plazo) return;
   const v = el.dataset.var;
   actualizar(a, (x) => {
-    if (v === 'notificacion' && esIsoValida(el.value)) x.plazo.notificacion = el.value;
+    if (v === 'notificacion' && fechaSensata(el.value)) x.plazo.notificacion = el.value;
     if (v === 'forma') x.plazo.forma = el.value;
     if (v === 'variante' && estado.reglas.plazos[el.value]) {
       x.plazo.id = el.value;
@@ -679,8 +724,10 @@ function cambiarVariable(el) {
       x.plazo.modificadores = [...set];
     }
     if (v === 'interrupcion') {
+      if (el.value && !fechaSensata(el.value)) return;
+      if ((x.plazo.interrupcion?.fecha ?? '') === el.value) return;
       const def = definicionDePlazo(x.plazo);
-      x.plazo.interrupcion = esIsoValida(el.value) ? { fecha: el.value } : null;
+      x.plazo.interrupcion = el.value ? { fecha: el.value } : null;
       if (x.plazo.interrupcion) {
         x.historial ??= [];
         x.historial.push({ fecha: estado.hoy, texto: `${def.interrupcion.nombre}: el plazo corre de nuevo desde la notificación del ${fechaLarga(el.value)}.` });
@@ -692,6 +739,7 @@ function cambiarVariable(el) {
 // ------------------------------------------------------------------ leer acuerdo
 
 function abrirLector(idAsunto) {
+  estado.turnoLectura += 1; // una lectura que siga esperando de un lector anterior se descarta
   estado.archivo = null;
   estado.lectura = null;
   const opciones = estado.asuntos.map((a) => `<option value="${esc(a.id)}"${a.id === idAsunto ? ' selected' : ''}>${esc(a.cliente)} · Exp. ${esc(a.expediente)}</option>`).join('');
@@ -759,6 +807,12 @@ async function ejecutarLectura(boton) {
   }
   boton.disabled = true;
   salida.innerHTML = `<p class="cargando">${estado.archivo ? 'Leyendo el documento con IA…' : 'Leyendo…'}</p>`;
+  // La lectura queda atada al asunto elegido al pedirla y a este lector: si se cierra, se reabre o se pide
+  // otra lectura mientras la sesión lee, el resultado viejo se descarta.
+  const turno = ++estado.turnoLectura;
+  const asuntoId = $('#l-asunto').value;
+  const dlg = $('#dlg-leer');
+  const vigente = () => turno === estado.turnoLectura && dlg.open;
   let resultado;
   try {
     if (estado.archivo) {
@@ -772,29 +826,34 @@ async function ejecutarLectura(boton) {
       if (r.status === 202 && datos.pendiente) {
         // Lo lee la sesión de Claude del despacho: esperamos su resultado.
         salida.innerHTML = '<p class="cargando">Claude está leyendo el documento en la sesión del despacho…</p>';
-        datos = await esperarLectura(datos.pendiente);
+        datos = await esperarLectura(datos.pendiente, vigente);
+        if (!datos) return;
       }
       resultado = datos;
     } else {
       resultado = leerAcuerdo(texto);
     }
   } catch (error) {
+    if (!vigente()) return;
     salida.innerHTML = `<p class="error">${esc(error.message)}</p>`;
     boton.disabled = false;
     return;
   }
+  if (!vigente()) return;
   boton.disabled = false;
   if (resultado.fechaNotificacion) $('#l-notif').value = resultado.fechaNotificacion;
   const notif = $('#l-notif').value || estado.hoy;
-  estado.lectura = { resultado, asuntoId: $('#l-asunto').value, notificacion: notif, etapa: null };
+  estado.lectura = { resultado, asuntoId, notificacion: notif, etapa: null };
   renderPropuesta();
 }
 
-/** Consulta el resultado de la sesión lectora cada segundo y medio, hasta dos minutos y medio. */
-async function esperarLectura(id) {
+/** Consulta el resultado de la sesión lectora cada segundo y medio, hasta dos minutos y medio.
+ *  Devuelve null si el lector que la pidió ya no está (se cerró o se pidió otra lectura). */
+async function esperarLectura(id, vigente = () => true) {
   const limite = Date.now() + 150000;
   while (Date.now() < limite) {
     await new Promise((listo) => { setTimeout(listo, 1500); });
+    if (!vigente()) return null;
     const r = await fetch(`/api/lectura/${encodeURIComponent(id)}`);
     const datos = await r.json();
     if (r.status === 200) return datos;
@@ -935,7 +994,7 @@ function abrirNuevo() {
     const formas = formasDe(p, def);
     $('#n-variables').innerHTML = `
       ${formas.length > 1 ? `<label class="campo">Forma de notificación o cómputo<select name="forma">${formas.map((f) => `<option value="${esc(f.id)}">${esc(f.nombre)}</option>`).join('')}</select></label>` : ''}
-      ${(def.modificadores ?? []).map((m) => `<label class="check"><input type="checkbox" name="mod" value="${esc(m.id)}"> ${esc(m.nombre)} → plazo doble</label>`).join('')}`;
+      ${(def.modificadores ?? []).map((m) => `<label class="check"><input type="checkbox" name="mod" value="${esc(m.id)}"> ${esc(m.nombre)} → plazo ${nombreMod(m)}${m.estado === 'verificado' ? '' : ' (⚠ por confirmar)'}</label>`).join('')}`;
   };
   $('#n-proc').addEventListener('change', llenar);
   $('#n-etapa').addEventListener('change', llenarVariables);
@@ -1051,7 +1110,7 @@ function calcularPresc() {
     html = `<div class="plazo-caja nivel-${consumada ? 'vencido' : 'pronto'}">
         <p class="accion">${esc(p.nombre)}</p>
         <p class="vence">Si nadie impulsa el proceso, el plazo se cumple el <strong>${esc(fechaLarga(r.seguro.vence))}</strong></p>
-        <p class="restan">${consumada ? 'Ya se cumplió.' : `Faltan ${plural(diasEntre(estado.hoy, r.seguro.vence), 'día natural', 'días naturales')}. Promueve antes.`}</p>
+        <p class="restan">${consumada ? 'Ya se cumplió.' : `${faltan(diasEntre(estado.hoy, r.seguro.vence), 'día natural', 'días naturales')}. Promueve antes.`}</p>
         <div class="duda">⚠ Contados como días hábiles, se cumpliría el ${esc(fechaLarga(r.probable.vence))}. Vence te da la fecha preventiva, la más temprana, para que no te sobresean.</div>
       </div>`;
   } else {
@@ -1071,11 +1130,14 @@ function calcularPresc() {
       const pasos = segura.pasos.map((x) => {
         if (x.tipo === 'inicio') return `<li><div class="tipo">Empieza a correr · ${plural(p.anios, 'año', 'años')}, fecha a fecha</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         if (x.tipo === 'interrupcion') return `<li class="surte"><div class="tipo">Interrupción: el plazo vuelve a empezar</div><div class="cuando">${esc(fechaLarga(x.fecha))} · ${esc(x.motivo)}</div></li>`;
-        if (x.tipo === 'suspension') return `<li class="inhabil"><div class="tipo">Suspendido · ${plural(x.dias, 'día', 'días')}</div><div class="cuando">${esc(rango(x.fecha, x.hasta))} · ${esc(x.motivo)}</div></li>`;
+        if (x.tipo === 'suspension') return `<li class="inhabil"><div class="tipo">Suspendido · ${plural(x.dias, 'día', 'días')}</div><div class="cuando">${esc(rango(x.fecha, x.hasta, true))} · ${esc(x.motivo)}</div></li>`;
         if (x.tipo === 'tope') return `<li class="inhabil"><div class="tipo">Tope de ${x.anios} años desde que el crédito pudo exigirse (sin contar suspensiones)</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         if (x.tipo === 'recorre') return `<li class="inhabil"><div class="tipo">El último día es inhábil: se recorre</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         if (x.tipo === 'fin') return `<li class="vence"><div class="tipo">Se consuma</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
-        if (x.tipo === 'prorroga-mes') return `<li class="inhabil"><div class="tipo">No existe ese día en el mes: vence el primer día hábil del mes siguiente (CFF, art. 12)</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
+        if (x.tipo === 'prorroga-mes') {
+          const regla = citaFechaAFecha(p);
+          return `<li class="inhabil"><div class="tipo">No existe ese día en el mes: vence el primer día hábil del mes siguiente</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div>${regla ? `<div class="por">${enlaceCita(regla)}</div>` : ''}</li>`;
+        }
         return '';
       }).join('');
       const ignoradas = [
@@ -1091,7 +1153,7 @@ function calcularPresc() {
       html = `<div class="plazo-caja nivel-${consumada ? 'tranquilo' : 'pronto'}">
           <p class="accion">${esc(p.nombre)}</p>
           <p class="vence">${consumada ? 'Se consumó el' : 'Se consuma el'} <strong>${esc(fechaLarga(segura.fin))}</strong></p>
-          <p class="restan">${consumada ? 'Ya puedes hacerla valer.' : `Faltan ${plural(diasEntre(estado.hoy, segura.fin), 'día natural', 'días naturales')}.`}</p>
+          <p class="restan">${consumada ? 'Ya puedes hacerla valer.' : `${faltan(diasEntre(estado.hoy, segura.fin), 'día natural', 'días naturales')}.`}</p>
           ${lecturas}${contradiccion}
         </div>
         <h3>La cuenta</h3><ol class="cuenta">${pasos}</ol>
@@ -1168,13 +1230,16 @@ function describirRegla(r) {
 
 function abrirCliente(id) {
   const a = buscarAsunto(id);
-  const c = calcularAsunto(a);
+  const c = calcularSeguro(a);
+  const q = c.proximo;
   const lineas = [
     `Hola. Te comparto cómo va tu asunto (expediente ${a.expediente}):`,
     '',
     `• En qué va: ${c.etapa?.llano ?? c.etapa?.nombre ?? a.etapa}`,
   ];
-  if (c.principal?.vence) lineas.push(`• Lo siguiente: ${c.principal.def.actuacion.toLowerCase()}. Lo presentamos a más tardar el ${fechaLarga(c.principal.vence)}.`);
+  if (c.nivel === 'error') lineas.push('• Estamos confirmando la fecha del siguiente paso; te la compartimos en cuanto la tengamos.');
+  else if (q?.nivel === 'vencido') lineas.push(`• La fecha límite para ${accionLlana(q.def.actuacion)} fue el ${fechaLarga(q.vence)}; te confirmamos cómo quedó.`);
+  else if (q?.vence) lineas.push(`• Lo siguiente: ${accionLlana(q.def.actuacion)}. Lo presentamos a más tardar el ${fechaLarga(q.vence)}.`);
   else if (c.principal?.r.suspendido) lineas.push('• Por ahora el plazo está suspendido; te avisamos en cuanto vuelva a correr.');
   else lineas.push('• Por ahora no corre ningún plazo de nuestro lado; te avisamos en cuanto el juzgado acuerde.');
   lineas.push('', 'Cualquier duda, aquí estamos.');
@@ -1194,11 +1259,15 @@ function abrirCliente(id) {
 
 // ------------------------------------------------------------------ vista pública del cliente
 
-/** Tramos que no cuentan, en palabras llanas: los inhábiles de tres o más días seguidos (vacaciones, suspensiones). */
+/** Tramos que no cuentan, en palabras llanas: los inhábiles de tres o más días seguidos. Las suspensiones del
+ *  plazo se dicen aparte de las vacaciones, porque en ellas el juzgado sí trabaja. */
 function pausasLlanas(calc) {
   return resumirPasos(calc.r.seguro.pasos)
     .filter((g) => g.tipo === 'inhabil' && g.cuantos >= 3)
-    .map((g) => ({ rango: rango(g.desde, g.hasta), motivo: g.principal?.motivo ?? 'días inhábiles' }));
+    .map((g) => ({
+      rango: rango(g.desde, g.hasta),
+      motivo: g.principal?.clase === 'suspension' ? `plazo detenido: ${g.principal.motivo}` : g.principal?.motivo ?? 'días inhábiles',
+    }));
 }
 
 /** La actuación, dicha como se la diríamos al cliente. Si no hay frase llana, se usa la del plazo. */
@@ -1247,20 +1316,31 @@ function renderCliente(id) {
   let sellos = '';
   let pausas = '';
   let haciendo;
-  if (p?.vence) {
-    const accion = accionLlana(p.def.actuacion);
-    const [anio, mes, dia] = p.vence.split('-').map(Number);
+  // El plazo que se le cuenta al cliente es el más próximo: el principal o un incidente por promover.
+  const q = c.proximo;
+  if (c.nivel === 'error') {
+    titulo = 'Estamos confirmando<em>la próxima fecha.</em>';
+    lead = 'Tu abogado está revisando los datos de tu asunto. Te avisamos en cuanto tengamos la fecha.';
+    haciendo = 'Revisamos tu expediente para confirmar la próxima fecha.';
+  } else if (q?.vence) {
+    const accion = accionLlana(q.def.actuacion);
+    const [anio, mes, dia] = q.vence.split('-').map(Number);
     const conAnio = anio !== Number(estado.hoy.slice(0, 4)) ? ` de ${anio}` : '';
-    titulo = `Tenemos hasta el<em>${dia} de ${MESES[mes - 1]}${conAnio}.</em>`;
-    lead = `Ese ${esc(nombreDia(p.vence))} vence el plazo para ${esc(accion)}. Nosotros nos encargamos.`;
-    let restan = `Faltan ${plural(p.restantes, 'día de trabajo', 'días de trabajo')} del juzgado`;
-    if (p.nivel === 'hoy') restan = 'La fecha límite es hoy';
-    if (p.nivel === 'vencido') restan = 'Tu abogado te confirmará cómo quedó';
-    sellos = `<span class="sello-estado nivel-${p.nivel}">${iconoNivel(p.nivel)}${esc(restan)}</span>`;
-    if (p.r.difieren) sellos += `<span class="sello-estado" data-estado="controvertido">${icono('controvertido')}Trabajamos con la fecha más prudente</span>`;
-    const lista = pausasLlanas(p).map((x) => `<li><strong>${esc(x.rango)}</strong> · ${esc(x.motivo)}</li>`).join('');
-    if (lista) pausas = `<div class="c-pausas"><p>El juzgado no trabaja estos días; no cuentan para el plazo</p><ul>${lista}</ul></div>`;
-    haciendo = `Preparamos el escrito para ${esc(accion)}. Lo presentaremos antes de la fecha límite.`;
+    if (q.nivel === 'vencido') {
+      titulo = `La fecha límite<em>fue el ${dia} de ${MESES[mes - 1]}${conAnio}.</em>`;
+      lead = `Ese ${esc(nombreDia(q.vence))} vencía el plazo para ${esc(accion)}. Tu abogado te confirmará cómo quedó.`;
+      sellos = `<span class="sello-estado nivel-vencido">${iconoNivel('vencido')}Tu abogado te confirmará cómo quedó</span>`;
+      haciendo = 'Revisamos cómo quedó este paso y te lo confirmamos.';
+    } else {
+      titulo = `Tenemos hasta el<em>${dia} de ${MESES[mes - 1]}${conAnio}.</em>`;
+      lead = `Ese ${esc(nombreDia(q.vence))} vence el plazo para ${esc(accion)}. Nosotros nos encargamos.`;
+      const restan = q.nivel === 'hoy' ? 'La fecha límite es hoy' : `${faltan(q.restantes, 'día de trabajo', 'días de trabajo')} del juzgado, contando hoy`;
+      sellos = `<span class="sello-estado nivel-${q.nivel}">${iconoNivel(q.nivel)}${esc(restan)}</span>`;
+      if (q.r.difieren) sellos += `<span class="sello-estado" data-estado="controvertido">${icono('controvertido')}Trabajamos con la fecha más prudente</span>`;
+      const lista = pausasLlanas(q).map((x) => `<li><strong>${esc(x.rango)}</strong> · ${esc(x.motivo)}</li>`).join('');
+      if (lista) pausas = `<div class="c-pausas"><p>Estos días no cuentan para el plazo</p><ul>${lista}</ul></div>`;
+      haciendo = `Preparamos el escrito para ${esc(accion)}. Lo presentaremos antes de la fecha límite.`;
+    }
   } else if (p?.r.suspendido) {
     titulo = 'Por ahora, el plazo<em>está detenido.</em>';
     lead = 'El juzgado o la ley detuvieron el plazo. Te avisamos en cuanto vuelva a correr.';
@@ -1301,7 +1381,7 @@ function renderCliente(id) {
 /** Ficha del vencimiento para imprimir o guardar en PDF: datos usados, la cuenta, fundamentos y advertencias, sin controles. */
 function imprimirFicha(id) {
   const a = buscarAsunto(id);
-  const c = calcularAsunto(a);
+  const c = calcularSeguro(a);
   const p = c.principal;
   if (!p) return;
   let ficha = $('#ficha-impresion');
@@ -1316,9 +1396,14 @@ function imprimirFicha(id) {
     ['Procedimiento', `${c.proc?.nombre ?? ''}${c.proc?.via ? ` · ${c.proc.via}` : ''}`],
     ['Etapa', c.etapa?.nombre ?? a.etapa],
     ['Actuación', p.def.actuacion],
-    ['Notificación', fechaLarga(p.notificacion)],
+    ...(p.plazo.interrupcion
+      ? [['Notificación original', fechaLarga(p.plazo.notificacion)],
+        [`${p.def.interrupcion?.nombre ?? 'Interrupción'}: notificación (desde aquí corre)`, fechaLarga(p.plazo.interrupcion.fecha)]]
+      : [['Notificación', fechaLarga(p.notificacion)]]),
     ['Forma de notificación o cómputo', p.forma?.nombre ?? '—'],
     ['Calendario', p.cal?.nombre ?? '—'],
+    ...(p.mods.length ? [['Modificadores marcados', p.mods.map((m) => `${m.nombre}${modsDe(p).porConfirmar.includes(m) ? ' (⚠ por confirmar: no entra en la fecha preventiva)' : ''}`).join('; ')]] : []),
+    ...suspensionesDe(a, c.proc).map((x) => ['Suspensión', `${inicial(x.motivo)}: del ${fechaCorta(x.desde)} ${x.hasta ? `al ${fechaCorta(x.hasta)}` : 'sin fecha de fin'}`]),
   ];
   ficha.innerHTML = `<div class="cuerpo">
     <p class="c-firma">Cruz Díaz Legal · Vence · Ficha de control procesal</p>
@@ -1339,7 +1424,7 @@ function imprimirFicha(id) {
 
 function descargarIcs(id) {
   const a = buscarAsunto(id);
-  const c = calcularAsunto(a);
+  const c = calcularSeguro(a);
   const p = c.proximo;
   if (!p?.vence) return;
   const cita = p.def.cita?.fuente ? `${estado.reglas.fuentes[p.def.cita.fuente]?.corto ?? ''}, artículo ${p.def.cita.articulo}` : 'plazo fijado en el acuerdo';
@@ -1368,6 +1453,14 @@ function descargarIcs(id) {
 
 // ------------------------------------------------------------------ eventos
 
+/** Qué está mal en un rango de fechas tecleado (desde obligatorio; hasta opcional), o '' si está bien. */
+function problemaDeRango(desde, hasta) {
+  if (!fechaSensata(desde)) return 'Escribe completa la fecha de inicio.';
+  if (hasta && !fechaSensata(hasta)) return 'Revisa la fecha de fin: el año no parece correcto.';
+  if (hasta && hasta < desde) return 'La fecha de fin no puede ser anterior a la de inicio.';
+  return '';
+}
+
 function accionesDelAsunto(accion, boton) {
   const a = buscarAsunto(estado.abierto);
   if (!a) return false;
@@ -1375,14 +1468,18 @@ function accionesDelAsunto(accion, boton) {
   const i = Number(boton.dataset.i);
   if (accion === 'agregar-suspension') {
     const desde = $('#s-desde').value;
-    if (!esIsoValida(desde)) return true;
+    const hasta = $('#s-hasta').value;
+    const problema = problemaDeRango(desde, hasta);
+    if (problema) {
+      avisar(boton, problema);
+      return true;
+    }
     const causa = $('#s-causa').value;
     const preset = (proc.suspensiones ?? []).find((s) => s.id === causa);
-    const hasta = $('#s-hasta').value;
     actualizar(a, (x) => {
       x.suspensiones ??= [];
       x.suspensiones.push({
-        desde, hasta: esIsoValida(hasta) ? hasta : null,
+        desde, hasta: hasta || null,
         motivo: preset ? preset.nombre.toLowerCase() : 'suspensión decretada (fuerza mayor o acuerdo del órgano)',
         cita: preset?.cita ?? null, topeMeses: preset?.topeMeses,
       });
@@ -1404,7 +1501,10 @@ function accionesDelAsunto(accion, boton) {
   }
   if (accion === 'promover-incidente') {
     const fecha = $(`[data-inc-promovido="${i}"]`).value;
-    if (!esIsoValida(fecha)) return true;
+    if (!fechaSensata(fecha)) {
+      avisar(boton, 'Escribe completa la fecha en que lo promoviste.');
+      return true;
+    }
     actualizar(a, (x) => {
       x.incidentes[i].promovido = fecha;
       const tipo = proc.incidentes.find((t) => t.id === x.incidentes[i].tipo);
@@ -1415,7 +1515,11 @@ function accionesDelAsunto(accion, boton) {
   }
   if (accion === 'resolver-incidente') {
     const fecha = $(`[data-inc-resuelto="${i}"]`).value;
-    if (!esIsoValida(fecha)) return true;
+    const problema = problemaDeRango(a.incidentes[i].promovido, fecha) || (fecha ? '' : 'Escribe la fecha en que se resolvió.');
+    if (problema) {
+      avisar(boton, problema);
+      return true;
+    }
     actualizar(a, (x) => { x.incidentes[i].resuelto = fecha; });
     return true;
   }
@@ -1445,10 +1549,14 @@ function accionesPrescripcion(accion, boton) {
   }
   if (accion === 'pr-agregar-s') {
     const desde = $('#pr-s-desde').value;
-    if (!esIsoValida(desde)) return true;
-    guardarInicio();
     const hasta = $('#pr-s-hasta').value;
-    s.suspensiones.push({ desde, hasta: esIsoValida(hasta) ? hasta : null, motivo: 'Suspensión registrada' });
+    const problema = problemaDeRango(desde, hasta);
+    if (problema) {
+      avisar(boton, problema);
+      return true;
+    }
+    guardarInicio();
+    s.suspensiones.push({ desde, hasta: hasta || null, motivo: 'Suspensión registrada' });
     renderFormPresc();
     return true;
   }
@@ -1540,6 +1648,17 @@ ponerTema(localStorage.getItem('vence.tema'));
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && e.target.matches('[data-abrir]')) abrirDetalle(e.target.dataset.abrir);
+  if (e.key === 'Enter' && e.target.matches('input[type="date"][data-var]')) e.target.blur();
+});
+
+// Las fechas del expediente se aplican al salir del campo (o con Enter). Chrome dispara 'change' en cuanto el
+// segmento forma una fecha válida: si se aplicara ahí, el primer dígito redibujaría el panel y se perdería el resto.
+document.addEventListener('focusout', (e) => {
+  const el = e.target;
+  if (el.matches?.('input[type="date"][data-var]') && el.dataset.pendiente) {
+    delete el.dataset.pendiente;
+    cambiarVariable(el);
+  }
 });
 
 document.addEventListener('change', (e) => {
@@ -1548,6 +1667,19 @@ document.addEventListener('change', (e) => {
     if (!a) return;
     a.paraElCliente = e.target.value.split('\n').map((x) => x.trim()).filter(Boolean);
     guardar();
+    return;
+  }
+  if (e.target.matches('input[type="date"][data-var]')) {
+    const el = e.target;
+    el.dataset.pendiente = 'si';
+    // Al completar un segmento (el mes, el día), Chrome suelta el foco un instante para pasar al siguiente.
+    // Se decide en la siguiente vuelta: si el foco volvió al campo, se espera a que salga; si no, se aplica.
+    setTimeout(() => {
+      if (el.isConnected && el.dataset.pendiente && document.activeElement !== el) {
+        delete el.dataset.pendiente;
+        cambiarVariable(el);
+      }
+    }, 0);
     return;
   }
   if (e.target.matches('[data-var]')) {

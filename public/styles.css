@@ -432,6 +432,8 @@ details.texto-ley blockquote { white-space: pre-wrap; }
 .tabla { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); margin-top: var(--s-2); }
 .tabla th, .tabla td { text-align: left; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--regla); vertical-align: top; }
 .tabla th { color: var(--oro-texto); }
+@media (max-width: 480px) { dialog .tabla { display: block; overflow-x: auto; } }
+.aviso-campo { margin: var(--s-2) 0 0; font-size: var(--fs-sm); }
 .estado-ok { color: var(--plazo-texto); font-weight: 600; }
 .estado-duda { color: var(--controvertido-texto); font-weight: 600; }
 
