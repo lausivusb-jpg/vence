@@ -62,7 +62,7 @@
           "id": "ley-del-acto",
           "nombre": "Notificación del acto que surte al día hábil siguiente (según la ley del acto)",
           "surte": "dia-habil-siguiente",
-          "explicacion": "El plazo corre desde el día siguiente a aquel en que surte efectos la notificación conforme a la ley del acto, y se cuenta en días hábiles.",
+          "explicacion": "El plazo corre desde el día siguiente a aquel en que surte efectos la notificación conforme a la ley del acto, y se cuenta en días hábiles de la Ley de Amparo. Vence no sabe qué días descansa la autoridad que notificó: hace surtir la notificación el día hábil siguiente contando como inhábiles sólo sábados y domingos, que es la fecha más temprana posible. Si la ley del acto declara inhábil algún día, surtiría después.",
           "citas": [
             {
               "fuente": "lamp",
@@ -76,7 +76,8 @@
               "pagina": 10,
               "texto": "Artículo 22. Los plazos se contarán por días hábiles, comenzarán a correr a partir del día siguiente al en que surta sus efectos la notificación y se incluirá en ellos el del vencimiento, inclusive para las realizadas en forma electrónica a través del uso de la Firma Electrónica, salvo en materia penal, en donde se computarán de momento a momento. Correrán para cada parte desde el día siguiente a aquél en que para ella hubiese surtido sus efectos la notificación respectiva."
             }
-          ]
+          ],
+          "surteCon": "fin-de-semana"
         },
         {
           "id": "conocimiento",
@@ -268,7 +269,7 @@
           "id": "ley-resolucion-habil",
           "nombre": "La notificación de la resolución surte al día hábil siguiente (según su ley)",
           "surte": "dia-habil-siguiente",
-          "explicacion": "El plazo se cuenta desde que surte efectos la notificación de la resolución impugnada, según la ley aplicable a ésta (no las reglas de notificación del Tribunal). Elige cuándo surte según esa ley.",
+          "explicacion": "El plazo se cuenta desde que surte efectos la notificación de la resolución impugnada, según la ley aplicable a ésta (no las reglas de notificación del Tribunal), y corre en los días en que abren las Salas. Vence hace surtir la notificación el día hábil siguiente contando como inhábiles sólo sábados y domingos, que es la fecha más temprana posible. Si la ley de la resolución declara inhábil algún día, surtiría después. Elige cuándo surte según esa ley.",
           "citas": [
             {
               "fuente": "lfpca",
@@ -277,7 +278,8 @@
               "texto": "ARTÍCULO 13.- La persona demandante podrá presentar su demanda, mediante juicio en la vía tradicional, por escrito ante la Sala Regional competente o, en línea, a través del Sistema de Justicia en Línea, para este último caso, la persona demandante deberá manifestar su opción al momento de presentar la demanda. Una vez que la persona demandante haya elegido su opción no podrá variarla. Cuando la autoridad tenga este carácter la demanda se presentará en todos los casos en línea a través del Sistema de Justicia en Línea. Para el caso de que la persona demandante no manifieste su opción al momento de presentar su demanda se entenderá que eligió tramitar el juicio en la vía tradicional. La demanda deberá presentarse dentro de los plazos que a continuación se indican: I. De treinta días siguientes a aquél en el que se dé alguno de los supuestos siguientes: a) Que haya surtido efectos la notificación de la resolución impugnada, lo que se determinará conforme a la ley aplicable a ésta, inclusive cuando se controvierta simultáneamente como primer acto de aplicación una regla administrativa de carácter general. b) Hayan iniciado su vigencia el decreto, acuerdo, acto o resolución administrativa de carácter general impugnada cuando sea auto aplicativa. II. De treinta días siguientes a aquél en el que surta efectos la notificación de la resolución de la Sala o Sección que habiendo conocido una queja, decida que la misma es improcedente y deba tramitarse como juicio. Para ello, deberá prevenirse a la persona promovente para que, dentro de dicho plazo, presente demanda en contra de la resolución administrativa que tenga carácter definitivo. III. De cinco años cuando las autoridades demanden la modificación o nulidad de una resolución favorable a una persona particular, los que se contarán a partir del día siguiente a la fecha en que éste se haya emitido, salvo que haya producido efectos de tracto sucesivo, caso en el que se podrá demandar la modificación o nulidad en cualquier época sin exceder de los cinco años del último efecto, pero los efectos de la sentencia, en caso de ser total o parcialmente desfavorable para la persona particular, sólo se retrotraerán a los cinco años anteriores a la presentación de la demanda.",
               "fraccion": "fracción I"
             }
-          ]
+          ],
+          "surteCon": "fin-de-semana"
         },
         {
           "id": "ley-resolucion-mismo-dia",
@@ -352,7 +354,7 @@
           "id": "ley-resolucion-habil",
           "nombre": "La notificación de la resolución surte al día hábil siguiente (según su ley)",
           "surte": "dia-habil-siguiente",
-          "explicacion": "El plazo se cuenta desde que surte efectos la notificación de la resolución impugnada, según la ley aplicable a ésta (no las reglas de notificación del Tribunal). Elige cuándo surte según esa ley.",
+          "explicacion": "El plazo se cuenta desde que surte efectos la notificación de la resolución impugnada, según la ley aplicable a ésta (no las reglas de notificación del Tribunal), y corre en los días en que abren las Salas. Vence hace surtir la notificación el día hábil siguiente contando como inhábiles sólo sábados y domingos, que es la fecha más temprana posible. Si la ley de la resolución declara inhábil algún día, surtiría después. Elige cuándo surte según esa ley.",
           "citas": [
             {
               "fuente": "lfpca",
@@ -361,7 +363,8 @@
               "texto": "ARTÍCULO 13.- La persona demandante podrá presentar su demanda, mediante juicio en la vía tradicional, por escrito ante la Sala Regional competente o, en línea, a través del Sistema de Justicia en Línea, para este último caso, la persona demandante deberá manifestar su opción al momento de presentar la demanda. Una vez que la persona demandante haya elegido su opción no podrá variarla. Cuando la autoridad tenga este carácter la demanda se presentará en todos los casos en línea a través del Sistema de Justicia en Línea. Para el caso de que la persona demandante no manifieste su opción al momento de presentar su demanda se entenderá que eligió tramitar el juicio en la vía tradicional. La demanda deberá presentarse dentro de los plazos que a continuación se indican: I. De treinta días siguientes a aquél en el que se dé alguno de los supuestos siguientes: a) Que haya surtido efectos la notificación de la resolución impugnada, lo que se determinará conforme a la ley aplicable a ésta, inclusive cuando se controvierta simultáneamente como primer acto de aplicación una regla administrativa de carácter general. b) Hayan iniciado su vigencia el decreto, acuerdo, acto o resolución administrativa de carácter general impugnada cuando sea auto aplicativa. II. De treinta días siguientes a aquél en el que surta efectos la notificación de la resolución de la Sala o Sección que habiendo conocido una queja, decida que la misma es improcedente y deba tramitarse como juicio. Para ello, deberá prevenirse a la persona promovente para que, dentro de dicho plazo, presente demanda en contra de la resolución administrativa que tenga carácter definitivo. III. De cinco años cuando las autoridades demanden la modificación o nulidad de una resolución favorable a una persona particular, los que se contarán a partir del día siguiente a la fecha en que éste se haya emitido, salvo que haya producido efectos de tracto sucesivo, caso en el que se podrá demandar la modificación o nulidad en cualquier época sin exceder de los cinco años del último efecto, pero los efectos de la sentencia, en caso de ser total o parcialmente desfavorable para la persona particular, sólo se retrotraerán a los cinco años anteriores a la presentación de la demanda.",
               "fraccion": "fracción I"
             }
-          ]
+          ],
+          "surteCon": "fin-de-semana"
         },
         {
           "id": "ley-resolucion-mismo-dia",
@@ -431,6 +434,29 @@
             "texto": "Artículo 144. La omisión o irregularidad de los requisitos señalados en el artículo 138 de este Código, producirá la anulabilidad del acto administrativo. El acto anulable se considerará válido, gozará de presunción de legitimidad y ejecutividad y será subsanable por las autoridades administrativas mediante el pleno cumplimiento de los requisitos exigidos por el ordenamiento jurídico para la plena validez y eficacia del acto. Tanto los servidores públicos como los particulares tendrán obligación de cumplirlo. Cuando el acto anulable se subsane producirá efectos retroactivos y se considerará como si siempre hubiese sido válido. Si se incumple con el requisito contemplado en la fracción V del artículo 138 de este Código, los interesados contarán con el doble del plazo que establecen las disposiciones legales o reglamentarias para interponer el recurso o el proceso administrativo, según corresponda.",
             "fraccion": "último párrafo"
           }
+        }
+      ],
+      "formas": [
+        {
+          "id": "acto-autoridad",
+          "nombre": "Notificación del acto: surte al día hábil siguiente (días de la autoridad)",
+          "surte": "dia-habil-siguiente",
+          "surteCon": "fin-de-semana",
+          "explicacion": "El plazo de la demanda se cuenta desde que surte efectos la notificación del acto impugnado, que hizo la autoridad, no el Juzgado: surte el día hábil siguiente (art. 44). Vence lo cuenta como hábil aunque el Juzgado esté de vacaciones y sólo salta sábados y domingos: es la fecha más temprana posible. Si la autoridad tuvo inhábil ese día, surtiría después. Los días del plazo corren con el calendario del Juzgado.",
+          "citas": [
+            {
+              "fuente": "cpjaemg",
+              "articulo": "44",
+              "pagina": 13,
+              "texto": "Artículo 44. Las notificaciones surtirán sus efectos el día hábil siguiente a aquél en que se practiquen."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "33",
+              "pagina": 10,
+              "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+            }
+          ]
         }
       ]
     },
@@ -546,6 +572,29 @@
             "fraccion": "último párrafo"
           },
           "nota": "No es claro si el plazo doble alcanza a la vía sumaria: Vence lo muestra como escenario."
+        }
+      ],
+      "formas": [
+        {
+          "id": "acto-autoridad",
+          "nombre": "Notificación del acto: surte al día hábil siguiente (días de la autoridad)",
+          "surte": "dia-habil-siguiente",
+          "surteCon": "fin-de-semana",
+          "explicacion": "El plazo de la demanda se cuenta desde que surte efectos la notificación del acto impugnado, que hizo la autoridad, no el Juzgado: surte el día hábil siguiente (art. 44). Vence lo cuenta como hábil aunque el Juzgado esté de vacaciones y sólo salta sábados y domingos: es la fecha más temprana posible. Si la autoridad tuvo inhábil ese día, surtiría después. Los días del plazo corren con el calendario del Juzgado.",
+          "citas": [
+            {
+              "fuente": "cpjaemg",
+              "articulo": "44",
+              "pagina": 13,
+              "texto": "Artículo 44. Las notificaciones surtirán sus efectos el día hábil siguiente a aquél en que se practiquen."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "33",
+              "pagina": 10,
+              "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+            }
+          ]
         }
       ]
     },
@@ -747,6 +796,58 @@
         "pagina": 47,
         "texto": "Los incidentes de nulidad de notificaciones y de recusación de la persona perita, se deberán interponer dentro del plazo de tres días siguientes a aquél en que se conoció del hecho o se tuvo por designado a la persona perita, respectivamente, y la contraparte deberá contestar la vista en igual término."
       }
+    },
+    "cpj-sumaria-nulidad-notificaciones": {
+      "actuacion": "Promover el incidente de nulidad de notificaciones (vía sumaria)",
+      "quien": "Parte afectada",
+      "dias": 3,
+      "diasProbable": 5,
+      "tipoDias": "habiles",
+      "estado": "por-confirmar",
+      "cita": {
+        "fuente": "cpjaemg",
+        "articulo": "304 N",
+        "pagina": 68,
+        "texto": "Artículo 304 N. A falta de disposición expresa que establezca el plazo respectivo en la vía sumaria, se aplicará el de tres días."
+      },
+      "formas": [
+        {
+          "id": "conocimiento",
+          "nombre": "Desde que se tuvo conocimiento de la notificación",
+          "surte": {
+            "seguro": "mismo-dia",
+            "probable": "dia-habil-siguiente"
+          },
+          "explicacion": "Corre desde el día siguiente a aquel en que se tuvo conocimiento de la notificación. En la vía sumaria el código no fija el plazo de este incidente: con el artículo 304 N son tres días y, si se aplica el artículo 294 por la remisión del 304 A, cinco. Si se lee como notificación que surte al día hábil siguiente, sería un día después. Vence usa la lectura más temprana.",
+          "citas": [
+            {
+              "fuente": "cpjaemg",
+              "articulo": "304 N",
+              "pagina": 68,
+              "texto": "Artículo 304 N. A falta de disposición expresa que establezca el plazo respectivo en la vía sumaria, se aplicará el de tres días."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "294",
+              "pagina": 64,
+              "texto": "Artículo 294. El incidente de nulidad de notificaciones se interpondrá dentro de los cinco días siguientes a aquél en que se haya tenido conocimiento de la notificación. Si se declara la nulidad, se ordenará reponer el procedimiento desde la fecha de la notificación anulada. Asimismo, se podrá sancionar al actuario, en los términos que señale la Ley de Responsabilidades Administrativas de los Servidores Públicos del Estado de Guanajuato y sus Municipios."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "304 A",
+              "pagina": 66,
+              "texto": "Artículo 304 A. El proceso administrativo se tramitará y resolverá en la vía sumaria, de conformidad con las disposiciones del presente capítulo y, en lo no previsto, se aplicarán las demás disposiciones del presente Código."
+            },
+            {
+              "fuente": "cpjaemg",
+              "articulo": "33",
+              "pagina": 10,
+              "texto": "Artículo 33. El cómputo de los plazos se sujetará a las siguientes reglas: I. Comenzarán a correr desde el día siguiente al en que surta efectos la notificación y se incluirán en ellos el día del vencimiento que se considerará completo; II. En los plazos fijados en días por las disposiciones legales o las autoridades, sólo se computarán los hábiles; III. Cuando los plazos se fijen por mes o por año, se entenderá, en el primer caso, que el plazo vence el mismo día del mes de calendario posterior a aquél en que se inició, y en el segundo caso, el mismo día del siguiente año de calendario, a aquél en que se inició. Cuando no exista el mismo día en los plazos que se fijen por mes, éste se prorrogará hasta el primer día hábil del siguiente mes de calendario, en ambos casos se entenderán comprendidos los días inhábiles; y IV. Los plazos señalados en horas se contarán de momento a momento."
+            }
+          ]
+        }
+      ],
+      "nota": "En la vía sumaria el código no fija el plazo del incidente de nulidad de notificaciones: el supletorio es de 3 días (304 N) y el de la vía ordinaria, de 5 (294, aplicable si se lee que el 304 A remite a él). Vence te da la fecha de 3 días y te avisa la de 5, igual que con la revisión en la vía sumaria. Cuál rige está por confirmar."
     }
   },
   "procedimientos": [
@@ -1527,7 +1628,8 @@
             "articulo": "290",
             "pagina": 63,
             "texto": "Artículo 290. Serán incidentes de previo y especial pronunciamiento que suspenden la tramitación del proceso administrativo hasta su resolución: I. La acumulación de autos; y II. La nulidad de notificaciones."
-          }
+          },
+          "plazo": "cpj-sumaria-nulidad-notificaciones"
         },
         {
           "id": "cpj-queja-cumplimiento",

@@ -57,13 +57,29 @@ test('variables: una suspensión abierta deja el plazo detenido y dice cuánto f
 });
 
 test('variables: suspensión «hasta un año» con tope', () => {
+  // Esta prueba esperaba antes vence = 2027-11-08 con la suspensión SIN fecha de fin: daba por hecho que
+  // la suspensión dura el año completo y entregaba esa fecha como vencimiento firme. Estaba mal. El año es
+  // sólo el tope: la incapacidad suspende el plazo «hasta por un año» y «La suspensión cesará tan pronto
+  // como se acredite que se ha aceptado el cargo de persona tutora» (LFPCA, art. 13, texto en data/reglas.json).
+  // Si el cargo se acepta antes, el plazo vence semanas después de esa aceptación, no en noviembre de 2027:
+  // 2027-11-08 es la fecha MÁS TARDÍA posible, contra la regla de Vence de dar la más temprana
+  // (auditoría adversarial, R30 y d-tfja-suspendido). Mientras no se registre el fin, el plazo queda detenido.
   const r = calcularPlazo({
     notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
     suspensiones: [{ desde: '2026-11-05', hasta: null, topeMeses: 12, motivo: 'Incapacidad decretada' }],
   });
-  // suspendido del 5-nov-2026 al 4-nov-2027; corre el 5-nov-2027 (vie) y el 8-nov-2027 (lun)
   assert.equal(mismoDiaMeses('2026-11-05', 12), '2027-11-05');
-  assert.equal(r.vence, '2027-11-08');
+  // surte mar 3; corre mié 4 (1); detenido desde el jue 5 con 2 por correr; el tope termina el 4-nov-2027,
+  // así que a más tardar vuelve a correr el vie 5-nov-2027.
+  assert.equal(r.vence ?? null, null);
+  assert.deepEqual(r.suspendido, { desde: '2026-11-05', corridos: 1, faltan: 2, reanudaAMasTardar: '2027-11-05' });
+  // La fecha que antes se daba como firme sigue saliendo cuando se registra que la suspensión duró el año:
+  // suspendido del 5-nov-2026 al 4-nov-2027; corre el 5-nov-2027 (vie) y el 8-nov-2027 (lun).
+  const cerrada = calcularPlazo({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    suspensiones: [{ desde: '2026-11-05', hasta: '2027-11-04', topeMeses: 12, motivo: 'Incapacidad decretada' }],
+  });
+  assert.equal(cerrada.vence, '2027-11-08');
 });
 
 test('variables: plazos por mes y por año, fecha a fecha', () => {

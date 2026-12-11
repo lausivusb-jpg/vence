@@ -164,7 +164,7 @@ function calcularUno({ a, proc, def, plazo, suspensiones = [] }) {
     plazo: {
       dias: def.dias, tipoDias: def.tipoDias ?? 'habiles', diasProbable: def.diasProbable, tipoProbable: def.tipoProbable,
     },
-    computo: { surte: forma?.surte ?? 'dia-habil-siguiente', corre: forma?.corre },
+    computo: { surte: forma?.surte ?? 'dia-habil-siguiente', corre: forma?.corre, surteCon: forma?.surteCon },
     calendario: cal,
     suspensiones,
     modificadores: mods,
@@ -199,7 +199,7 @@ function calcularAsunto(a) {
   }
   for (const inc of a.incidentes ?? []) {
     const tipo = (proc.incidentes ?? []).find((t) => t.id === inc.tipo);
-    const d = tipo?.id ? estado.reglas.plazos[tipo.id] : null;
+    const d = tipo?.id ? estado.reglas.plazos[tipo.plazo ?? tipo.id] : null;
     if (!d || inc.promovido || !inc.notificacion) continue;
     res.incidentes.push({ inc, tipo, calc: calcularUno({ a, proc, def: d, plazo: { notificacion: inc.notificacion, forma: inc.forma } }) });
   }
@@ -277,7 +277,7 @@ function tarjeta(a, c, i = 0) {
     c.incidentes.length ? `${plural(c.incidentes.length, 'incidente', 'incidentes')} por promover` : '',
     a.ficticio ? 'ficticio' : '',
   ].filter(Boolean).map((n) => `<span>${esc(n)}</span>`).join('');
-  const lecturas = p?.r.difieren ? `<span class="r-lecturas">${icono('controvertido')}dos lecturas</span>` : '';
+  const lecturas = p?.r.difieren || p?.r.otraLecturaSuspendida ? `<span class="r-lecturas">${icono('controvertido')}dos lecturas</span>` : '';
 
   let fecha = '<div class="r-fecha"><span class="r-dia">—</span></div>';
   let accion = 'Sin plazo en curso';
@@ -293,7 +293,7 @@ function tarjeta(a, c, i = 0) {
   } else if (c.nivel === 'suspendido') {
     fecha = '<div class="r-fecha"><span class="r-dia">∥</span><span class="r-mes">detenido</span></div>';
     accion = p.def.actuacion;
-    restan = `Faltan ${plural(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude`;
+    restan = `Faltan ${plural(p.r.suspendido.faltan, 'día', 'días')} cuando se reanude${p.r.suspendido.reanudaAMasTardar ? `; a más tardar el ${fechaCorta(p.r.suspendido.reanudaAMasTardar)}` : ''}`;
   }
   return `
     <article class="renglon nivel-${c.nivel}" data-abrir="${esc(a.id)}" tabindex="0">
@@ -389,7 +389,8 @@ function cuentaHtml(calc) {
   if (r.vence) filas.push(`<li class="vence"><div class="tipo">Vence</div><div class="cuando">${esc(fechaLarga(r.vence))}</div></li>`);
   if (r.suspendido) {
     filas.push(`<li class="vence"><div class="tipo">Detenido desde el ${esc(fechaLarga(r.suspendido.desde))}</div>
-      <div class="cuando">Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')} cuando se reanude</div></li>`);
+      <div class="cuando">Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')} cuando se reanude</div>
+      ${r.suspendido.reanudaAMasTardar ? `<div class="por">Por el tope legal, vuelve a correr a más tardar el ${esc(fechaLarga(r.suspendido.reanudaAMasTardar))}</div>` : ''}</li>`);
   }
   return `<ol class="cuenta">${filas.join('')}</ol>`;
 }
@@ -423,7 +424,8 @@ function plazoCaja(calc) {
     return `<div class="plazo-caja nivel-suspendido">
       <p class="accion">${esc(def.actuacion)} <span>· ${esc(nombreDias(def, r.seguro.dias))}</span></p>
       <p class="vence">Plazo <strong>suspendido</strong> desde el ${esc(fechaLarga(r.suspendido.desde))}</p>
-      <p class="restan">${icono('suspendido')}Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')}. Al registrar el fin de la suspensión, Vence recalcula.</p>
+      <p class="restan">${icono('suspendido')}Han corrido ${plural(r.suspendido.corridos, 'día', 'días')}; faltan ${plural(r.suspendido.faltan, 'día', 'días')}</p>
+      <p class="ayuda">Al registrar el fin de la suspensión, Vence recalcula.${r.suspendido.reanudaAMasTardar ? ` Si nadie la levanta antes, por el tope legal el plazo vuelve a correr a más tardar el <strong>${esc(fechaLarga(r.suspendido.reanudaAMasTardar))}</strong>.` : ''}</p>
     </div>`;
   }
   const duda = r.difieren
@@ -1073,9 +1075,13 @@ function calcularPresc() {
         if (x.tipo === 'tope') return `<li class="inhabil"><div class="tipo">Tope de ${x.anios} años desde que el crédito pudo exigirse (sin contar suspensiones)</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         if (x.tipo === 'recorre') return `<li class="inhabil"><div class="tipo">El último día es inhábil: se recorre</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         if (x.tipo === 'fin') return `<li class="vence"><div class="tipo">Se consuma</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
+        if (x.tipo === 'prorroga-mes') return `<li class="inhabil"><div class="tipo">No existe ese día en el mes: vence el primer día hábil del mes siguiente (CFF, art. 12)</div><div class="cuando">${esc(fechaLarga(x.fecha))}</div></li>`;
         return '';
       }).join('');
-      const ignoradas = segura.ignoradas.map((x) => `<li>${esc(fechaCorta(x.fecha))} · ${esc(x.motivo)}: no cuenta porque ${esc(x.razon)}.</li>`).join('');
+      const ignoradas = [
+        ...segura.ignoradas.map((x) => `<li>${esc(fechaCorta(x.fecha))} · ${esc(x.motivo)}: no cuenta porque ${esc(x.razon)}.</li>`),
+        ...(segura.suspensionesIgnoradas ?? []).map((x) => `<li>Suspensión del ${esc(fechaCorta(x.desde))}${x.hasta ? ` al ${esc(fechaCorta(x.hasta))}` : ''} · ${esc(x.motivo)}: no cuenta porque ${esc(x.razon)}.</li>`),
+      ].join('');
       const lecturas = a.fin !== b.fin
         ? `<div class="duda">⚠ La ley no dice si después de una interrupción el plazo vuelve a correr el mismo día o al día siguiente (es criterio judicial, no verificado aquí). Con la otra lectura se consumaría el ${esc(fechaLarga(a.fin === segura.fin ? b.fin : a.fin))}. Vence te da la fecha más tardía para que no la alegues antes de tiempo.</div>`
         : '';
@@ -1105,7 +1111,7 @@ function abrirFuentes() {
       <td>${citaConTexto(d.cita)}</td><td class="${ok ? 'estado-ok' : 'estado-duda'}">${ok ? '✓ verificado' : '⚠ por confirmar'}</td></tr>`;
   };
   const procs = reglas.procedimientos.map((p) => {
-    const ids = [...new Set([...p.etapas.filter((e) => e.plazo).map((e) => e.plazo), ...(p.incidentes ?? []).filter((i) => i.id).map((i) => i.id)])];
+    const ids = [...new Set([...p.etapas.filter((e) => e.plazo).map((e) => e.plazo), ...(p.incidentes ?? []).filter((i) => i.id).map((i) => i.plazo ?? i.id)])];
     const formas = (p.computo.formas ?? []).map((f) => `<div class="fuente"><strong>${esc(f.nombre)}:</strong> ${esc(f.explicacion)}</div>${(f.citas ?? []).map(citaConTexto).join('')}`).join('');
     return `<h3>${esc(p.nombre)} · ${esc(p.via)}</h3>${formas}
       <table class="tabla"><thead><tr><th>Actuación</th><th>Plazo</th><th>Fundamento</th><th>Estado</th></tr></thead><tbody>${ids.map((id) => filaPlazo(reglas.plazos[id])).join('')}</tbody></table>`;

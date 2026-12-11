@@ -59,6 +59,8 @@ export function motivosDelDia(isoFecha, calendario) {
         tipo: regla.tipo,
         clase: regla.clase ?? null,
         abierta: regla.abierta ?? false,
+        // Suspensión abierta con tope legal («hasta un año»): el día en que, a más tardar, el plazo vuelve a correr.
+        reanudaAMasTardar: regla.reanudaAMasTardar ?? null,
         cita: regla.cita ?? null,
         fuente: regla.fuente ?? null,
         // Lo que no dice expresamente 'verificado' se trata como dudoso.
