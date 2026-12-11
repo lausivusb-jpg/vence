@@ -22,6 +22,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[c]));
 const plural = (n, uno, varios) => `${n} ${Math.abs(n) === 1 ? uno : varios}`;
+const inicial = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
 // ------------------------------------------------------------------ datos
 
@@ -149,7 +150,7 @@ function tarjeta(a, c) {
   ].join('');
   const plazo = c.vence
     ? `<div class="t-accion">${esc(c.def.actuacion)}</div>
-       <div class="t-fecha">${esc(fechaMini(c.vence))}</div>
+       <div class="t-fecha">${esc(inicial(fechaMini(c.vence)))}</div>
        <div class="t-restan">${esc(textoRestantes(c))}</div>`
     : '<div class="t-accion">Sin plazo en curso</div>';
   return `

@@ -126,7 +126,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 24px 20px 56px; }
 .t-etiquetas { margin-top: 9px; display: flex; gap: 6px; flex-wrap: wrap; }
 .t-plazo { text-align: right; min-width: 180px; }
 .t-accion { font-size: 13px; color: var(--suave); }
-.t-fecha { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; text-transform: capitalize; }
+.t-fecha { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
 .t-restan { font-size: 13px; font-weight: 700; }
 .nivel-vencido .t-restan, .nivel-hoy .t-restan { color: var(--rojo); }
 .nivel-urgente .t-restan { color: var(--naranja); }
