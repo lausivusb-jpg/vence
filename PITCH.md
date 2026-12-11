@@ -1,39 +1,40 @@
 # Pitch de Vence (90 segundos) y preguntas del jurado
 
+Abre la demo en `http://localhost:4173/?hoy=2026-12-11` (o sin `?hoy` para usar la fecha real). Si ya la usaste, pulsa «Restablecer la demostración» al pie.
+
 ## Guion
 
 **[0:00–0:15] Gancho**
-> «Hoy me notifican un acuerdo. ¿Cuándo vence? Una calculadora me da una fecha. Vence me da la fecha correcta… y me enseña por qué.»
+> «Me notifican una sentencia de amparo el martes 8 de diciembre. ¿Cuándo vence la revisión? Depende del juzgado. Y casi nadie lo sabe.»
 
 **[0:15–0:35] Problema**
-> «Un plazo mal contado es un juicio perdido, y no hay segunda oportunidad. Contarlo bien exige tres cosas que hoy viven en la cabeza del abogado: cuándo surte efectos la notificación según cada ley, qué días no corren en *ese* tribunal —vacaciones, circulares, festivos que cambian de una ley a otra— y qué plazo abre cada acuerdo.»
+> «Desde 2023 cada Juzgado de Distrito toma su propia quincena de vacaciones. En León, el Cuarto descansa en diciembre y el Tercero en enero. Si tu calculadora supone que todos descansan en diciembre, te dice 11 de enero. En el Tercero, vence el 23 de diciembre. Llegas en enero y perdiste.»
 
 **[0:35–1:10] Demostración**
-1. Abro **Leer acuerdo**, elijo el asunto y pego (o subo) el acuerdo.
-2. Vence me dice qué entendió, con **la frase literal** de donde lo sacó.
-3. Confirmo: el asunto cambia de etapa y aparece **«Presenta a más tardar el…»**.
-4. Abro **la cuenta**: notificación, surte efectos, corre, *no corre* por las vacaciones del tribunal (con el acuerdo que lo dice), vence. Cada regla enlaza a su artículo en la página exacta del PDF oficial.
-5. Enseño el asunto de León: el juzgado no ha publicado su calendario, y Vence **no adivina**: da la fecha más temprana y avisa qué días están en duda.
+1. Abro el asunto de *Comercializadora Ejemplo*: Juzgado Cuarto, **vence el 11 de enero**. Cambio el juzgado al Tercero: **23 de diciembre**. La cuenta enseña por qué, con el calendario oficial del Órgano de Administración Judicial enlazado.
+2. **Leer acuerdo** → «TFJA · contestación». Vence entiende la actuación, enseña la frase literal y propone la ampliación: **18 de enero de 2027**, porque el TFJA cerró del 14 de diciembre al 1 de enero (Acuerdo SS/2/2026).
+3. Enseño las variables: el **plazo doble** de León cuando el acto no dijo el medio de defensa; un **incidente** de nulidad de notificaciones que, al promoverse, **suspende el juicio**; la **suspensión «hasta un año»** por fallecimiento.
+4. **Prescripción y caducidad** → «crédito fiscal municipal en Guanajuato». Exigible desde el 14 de agosto de 2020, con un requerimiento de pago notificado el 20 de febrero de 2023: se consuma el **lunes 21 de febrero de 2028** (la interrupción reinicia los cinco años y el domingo 20 se recorre al día hábil siguiente).
 
 **[1:10–1:30] Cierre**
-> «Vence no inventa: lo verifica o lo marca. Es para el despacho que no se puede dar el lujo de perder un plazo. Y el cliente recibe, en lenguaje sencillo, en qué va su asunto. Gracias.»
+> «Cada regla tiene su texto literal y su página en la fuente oficial; las pruebas no dejan entrar ninguna que no la tenga. Cuando la ley admite dos lecturas, Vence no adivina: te da la fecha segura y te enseña la otra. Es para el despacho que no se puede dar el lujo de perder un plazo.»
 
 ## Preguntas que nos pueden hacer
 
 **¿Y si la IA lee mal el acuerdo?**
-Vence enseña la frase de la que sacó la actuación y el abogado confirma antes de que cambie nada. Además, sin IA también funciona: el lector de reglas entiende los acuerdos en texto; la IA sólo hace falta para PDFs escaneados y fotos.
+Vence enseña la frase de la que sacó cada dato y el abogado confirma antes de que cambie nada. Si el acuerdo dice un número de días distinto al de la ley, lo avisa. Sin IA también funciona: el lector de reglas entiende los acuerdos en texto; la IA es para PDFs escaneados y fotos.
 
 **¿Por qué a veces da dos fechas?**
-Porque a veces un día inhábil no se puede verificar (un calendario sin publicar, una circular que no ha llegado). Contarlo como inhábil cuando no lo es hace perder el plazo; contarlo como hábil sólo hace presentar un día antes. Vence siempre recomienda la fecha más temprana y explica la otra.
+Porque la ley a veces admite dos lecturas, o un calendario no está publicado. Para presentar, Vence recomienda la fecha más temprana; para alegar una prescripción, la más tardía. Nunca te deja llegar tarde ni alegar antes de tiempo.
 
 **¿Qué pasa cuando un tribunal suspende labores de último momento?**
-Se agrega el día al calendario de ese órgano con su circular, y todos los asuntos que lo cruzan se recalculan solos.
+Se agrega el día al calendario de ese órgano con su acuerdo o circular, y todos los asuntos que lo cruzan se recalculan solos.
 
 **¿Quién garantiza que las reglas son correctas?**
-Cada regla trae su texto literal, la página del PDF oficial y la fecha en que se cotejó; la ventana *Fuentes* las enseña todas. Lo que no se pudo cotejar se marca con ⚠ y nunca se presenta como cierto.
+Cada regla se copió por script del PDF oficial y trae su página; la ventana *Fuentes* las enseña todas, y la compuerta de pruebas falla si alguna no trae fuente. Lo que no se pudo verificar se marca con ⚠.
 
 **¿Escala a otras materias?**
-Cada procedimiento es un conjunto de datos: etapas, plazos con su artículo y el calendario del órgano. Agregar civil, laboral o penal es agregar datos verificados, no reescribir el motor.
+Cada procedimiento es un conjunto de datos: etapas, plazos con su artículo, formas de cómputo, incidentes y el calendario del órgano. Agregar civil, laboral o penal es agregar datos verificados, no reescribir el motor.
 
 **¿Y los datos de los clientes?**
 Los asuntos viven en el navegador del despacho. Sólo el lector con IA envía el documento a Claude, y sólo si el despacho lo activa.

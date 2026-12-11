@@ -2,15 +2,16 @@
 
 **Que no se te venza ningún plazo.** Tablero de plazos y etapas para el despacho litigante.
 
-> Proyecto de hackathon, construido desde cero a partir del 11 de diciembre de 2026. Los asuntos de demostración son ficticios.
+> Proyecto de hackathon, construido desde cero a partir del 11 de diciembre de 2026. Los asuntos y acuerdos de demostración son ficticios.
 
 ## El problema
 
-Un plazo mal contado pierde un juicio, y no hay segunda oportunidad. Contarlo bien exige tres cosas que hoy viven en la cabeza del abogado:
+Un plazo mal contado pierde un juicio, y no hay segunda oportunidad. Contarlo bien exige cosas que hoy viven en la cabeza del abogado:
 
-1. **Cuándo surte efectos la notificación**, que cambia de una ley a otra.
-2. **Qué días no corren en ese órgano**: fines de semana, festivos (que tampoco son los mismos en todas las leyes), vacaciones y circulares de cada tribunal.
-3. **Qué plazo abre cada acuerdo**, y para quién.
+1. **Cuándo surte efectos la notificación**, que cambia de una ley a otra y, en amparo, según a quién se notifica y cómo.
+2. **Qué días no corren en ese órgano.** Desde 2023, cada Juzgado de Distrito toma su propia quincena de vacaciones. En León, el Cuarto descansa en diciembre y el Tercero en enero. El TFJA cerró del 14 de diciembre de 2026 al 1 de enero de 2027, y los Juzgados Administrativos de León, del 22 de diciembre al 6 de enero.
+3. **Qué plazo abre cada acuerdo** y qué lo cambia: plazo doble, suspensiones, incidentes que suspenden el juicio, la aclaración que interrumpe el término.
+4. **Prescripción y caducidad**, en años, con interrupciones, suspensiones y topes.
 
 Hoy eso se hace a mano, en Excel o con calculadoras que dan una fecha sin enseñar la cuenta.
 
@@ -18,21 +19,31 @@ Hoy eso se hace a mano, en Excel o con calculadoras que dan una fecha sin enseñ
 
 | | |
 |---|---|
-| **Lee el acuerdo** | Pegas el texto o subes el PDF o la foto. Vence identifica la actuación (admisión, contestación con ampliación, alegatos, sentencia, suspensión, prevención…), la fecha del acuerdo aunque venga en palabras y el plazo que menciona. Te enseña la frase de la que sacó cada dato y tú confirmas. |
-| **Mueve la etapa y calcula** | Al confirmar, el asunto pasa a su nueva etapa y Vence calcula el siguiente plazo con las reglas de esa ley. |
-| **Enseña su cuenta** | Notificación → surte efectos → días que corren → días que no corren y por qué → vencimiento. Cada regla enlaza a su artículo en el PDF oficial, en la página exacta. |
-| **Calendario de cada órgano** | Inhábiles por ley y por acuerdo de cada tribunal, con su fuente. |
-| **Nunca adivina** | Si un día inhábil no se pudo verificar (por ejemplo, un calendario que el juzgado no ha publicado), Vence lo cuenta como hábil y te da la **fecha más temprana**, avisándote qué día está en duda y qué fecha resultaría si se confirma. |
-| **Tablero del despacho** | Qué vence hoy, qué vence esta semana, qué cruza vacaciones y en qué etapa va cada asunto. |
-| **Mensaje para el cliente** | En lenguaje sencillo, listo para copiar en WhatsApp: en qué va su asunto y qué sigue. |
+| **Lee el acuerdo** | Pegas el texto o subes el PDF o la foto. Vence identifica la actuación, la fecha (aunque venga en palabras) y el plazo que menciona el acuerdo, y te enseña la frase literal de la que lo sacó. Si el acuerdo dice un número de días distinto al de la ley, te avisa. Tú confirmas. |
+| **Mueve la etapa y calcula** | El asunto pasa a su nueva etapa y Vence calcula el plazo con las reglas de esa ley y el calendario de ese órgano. |
+| **Enseña su cuenta** | Notificación → surte efectos → días que corren → días que no corren y por qué → vencimiento. Cada regla enlaza a la página exacta del PDF oficial, con su texto literal. |
+| **Todas las variables** | Forma de notificación (en amparo: a una parte, a una autoridad o electrónica); el juzgado y sus vacaciones; plazo doble cuando el acto no indicó el medio de defensa; suspensiones del plazo (con su tope legal, por ejemplo «hasta un año»); interrupción por aclaración de sentencia; plazos en días hábiles, naturales, meses o años fecha a fecha; vencimiento en día inhábil que se recorre. |
+| **Incidentes** | Cada incidente con su plazo propio. Los que suspenden el juicio (nulidad de notificaciones en el TFJA y en los juzgados de León) detienen el plazo principal desde que se promueven y hasta que se resuelven. |
+| **Prescripción y caducidad** | Crédito fiscal federal (CFF 146: interrupciones, suspensiones y tope de diez años), caducidad de facultades (CFF 67), crédito fiscal municipal de Guanajuato (Ley Hacendaria Municipal 262-264), caducidad municipal (241) e inactividad procesal (CPJAEMG 262-IV). |
+| **Nunca adivina** | Cuando la ley admite dos lecturas o un dato no se pudo verificar, Vence te da la fecha segura: la más temprana para presentar, la más tardía para alegar una prescripción. Te dice también la otra fecha y por qué. |
+| **Tablero, cliente y calendario** | Qué vence hoy y qué cruza vacaciones; un mensaje en lenguaje sencillo para el cliente; el vencimiento en tu calendario (.ics) con recordatorios. |
 
 ## Procedimientos incluidos
 
-- **Juicio contencioso administrativo federal** (Tribunal Federal de Justicia Administrativa), vía ordinaria.
-- **Amparo indirecto** (Juzgados de Distrito).
-- **Proceso administrativo ante los Juzgados Administrativos Municipales de León, Guanajuato.**
+- **Amparo indirecto** ante los Juzgados de Distrito en el Estado de Guanajuato, cada uno con su quincena de vacaciones 2026-2027: demanda (15 días; 30 contra norma autoaplicativa), queja (5; 2 contra la suspensión provisional), revisión (10) y reclamación (3).
+- **Juicio contencioso administrativo federal** (TFJA), vías ordinaria y sumaria: demanda (30), ampliación (10; 5 en sumaria), alegatos (5), reclamación (10; 5 en sumaria) e incidentes.
+- **Proceso administrativo ante los Juzgados Administrativos Municipales de León**, vías ordinaria y sumaria: demanda (30, o el doble), prevención (5), ampliación (7; 3 en sumaria), revisión (10), aclaración (3) e incidentes.
 
-Cada plazo y cada día inhábil está en `data/` con su texto literal, la página del PDF oficial y la fecha en que se cotejó. La ventana **Fuentes** de la aplicación los muestra todos.
+## Fuentes verificadas el 11 de diciembre de 2026
+
+Cada texto se copió por script del PDF oficial y se cotejó; nada se tecleó a mano. La ventana **Fuentes** de la aplicación muestra cada regla con su enlace y su texto.
+
+- Ley de Amparo (última reforma DOF 16-10-2025) y Ley Federal de Procedimiento Contencioso Administrativo (DOF 09-06-2026, con sus transitorios), en la Cámara de Diputados.
+- Código de Procedimiento y Justicia Administrativa para el Estado y los Municipios de Guanajuato (P.O. 03-11-2025) y Ley del Trabajo de los Servidores Públicos al Servicio del Estado y de los Municipios (P.O. 29-06-2026), en el Congreso de Guanajuato.
+- Código Fiscal de la Federación (DOF 09-04-2026) y Ley Hacendaria Municipal para el Estado de Guanajuato (P.O. 08-07-2026).
+- Acuerdo SS/2/2026 del Pleno General del TFJA (DOF 12-01-2026); calendario de vacaciones de los Juzgados de Distrito 2026 (Órgano de Administración Judicial) y artículo 16 Decies del Acuerdo General del CJF (DOF 07-09-2023); Circular 004/JAM LEÓN/2026 (P.O. 27-02-2026).
+
+`npm test` corre una **compuerta de datos**: falla si cualquier plazo, forma de cómputo, suspensión, incidente, día inhábil o regla de prescripción no trae artículo, texto literal, página y enlace a una fuente oficial.
 
 ## Cómo correrlo
 
@@ -41,14 +52,14 @@ Requiere Node.js 20 o superior.
 ```bash
 npm install
 npm start        # http://localhost:4173
-npm test         # pruebas del motor y del lector
+npm test         # 38 pruebas: motor, variables, prescripción, lector, calendario y compuerta de datos
 ```
 
 Para fijar la fecha de la demostración: `http://localhost:4173/?hoy=2026-12-11`.
 
 ### Lector con IA (opcional)
 
-El lector de reglas funciona sin conexión. Para leer PDFs y fotos, el servidor usa Claude (`claude-opus-5-5`) a través del SDK oficial de Anthropic, con respaldo automático del servidor si el modelo declina una petición. Credenciales:
+El lector de reglas funciona sin conexión. Para PDFs escaneados y fotos, el servidor usa Claude (`claude-opus-5-5`) con el SDK oficial de Anthropic, salida JSON estructurada y respaldo automático del servidor si el modelo declina una petición. Credenciales:
 
 ```bash
 ant auth login   # o define ANTHROPIC_API_KEY
@@ -58,16 +69,17 @@ ant auth login   # o define ANTHROPIC_API_KEY
 
 - `src/fechas.js` — aritmética de fechas en UTC, Pascua y n-ésimos días de la semana.
 - `src/calendario.js` — reglas de inhabilidad con fuente y estado (`verificado` / `por-confirmar`).
-- `src/motor.js` — cálculo del plazo día por día, en dos escenarios (seguro y probable).
-- `src/lector.js` — lector de acuerdos por reglas: actuación, fechas en palabras, plazo y cita.
-- `src/lector-ia.mjs` — lector con IA para PDFs y fotos (sólo servidor), con salida JSON estructurada.
-- `data/` — reglas verificadas, calendarios, asuntos y acuerdos ficticios.
-- `public/` — interfaz sin compilación (HTML, CSS y módulos de JavaScript).
+- `src/motor.js` — cálculo día por día en dos escenarios, con suspensiones, modificadores, meses y años.
+- `src/prescripcion.js` — prescripción y caducidad con interrupciones, suspensiones y tope.
+- `src/lector.js` y `src/lector-ia.mjs` — lector de acuerdos por reglas y con IA.
+- `data/` — reglas, calendarios, prescripciones, asuntos y acuerdos ficticios.
+- `public/` — interfaz sin compilación.
 
 Los asuntos se guardan en el navegador (localStorage). Sólo el lector con IA envía el documento a Claude, y sólo cuando está activado.
 
 ## Límites conocidos
 
 - Es una herramienta de apoyo: el abogado confirma cada lectura y cada fecha.
-- Los calendarios se actualizan a mano con cada acuerdo o circular del órgano.
-- Los procedimientos incluidos cubren sus plazos principales, no todos los incidentes.
+- Calendarios cargados: del TFJA, sus fines de semana y su cierre del 14 de diciembre de 2026 al 1 de enero de 2027; de los Juzgados de León, su segundo periodo de vacaciones de 2026; de los Juzgados de Distrito, la quincena de invierno de cada uno. Los calendarios de 2027 aún no se publican. Lo que no está cargado se cuenta como hábil, y la fecha sale antes, nunca después.
+- Los plazos que admiten dos lecturas quedan marcados con ⚠ y Vence enseña ambas fechas.
+- El lector con IA no se probó en vivo en el hackathon (requiere credenciales); el lector de reglas sí.
