@@ -57,6 +57,9 @@ export function motivosDelDia(isoFecha, calendario) {
       motivos.push({
         motivo: regla.motivo,
         tipo: regla.tipo,
+        clase: regla.clase ?? null,
+        abierta: regla.abierta ?? false,
+        cita: regla.cita ?? null,
         fuente: regla.fuente ?? null,
         // Lo que no dice expresamente 'verificado' se trata como dudoso.
         estado: regla.estado === 'verificado' ? 'verificado' : 'por-confirmar',

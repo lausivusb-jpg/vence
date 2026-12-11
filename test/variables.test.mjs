@@ -1,0 +1,96 @@
+// Variables que cambian el cómputo: plazo doble, suspensiones, meses y años, cómputo desde el mismo día.
+// Calendario de PRUEBA, inventado: no representa a ningún órgano real.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+
+import { calcularPlazo, calcularConEscenarios, sumarMesesFechaAFecha, mismoDiaMeses } from '../src/motor.js';
+
+const cal = {
+  dias: [
+    { tipo: 'fin-de-semana', motivo: 'Sábado o domingo', estado: 'verificado' },
+    { tipo: 'fijo', mes: 1, dia: 1, motivo: '1 de enero', estado: 'verificado' },
+  ],
+};
+const computo = { surte: 'dia-habil-siguiente' };
+
+test('variables: plazo doble verificado aplica en los dos escenarios', () => {
+  const r = calcularConEscenarios({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    modificadores: [{ nombre: 'Plazo doble', multiplicar: 2, estado: 'verificado' }],
+  });
+  // surte mar 3; corre 4, 5, 6, 9, 10, 11 → 6 días
+  assert.equal(r.seguro.dias, 6);
+  assert.equal(r.presentarA, '2026-11-11');
+  assert.equal(r.difieren, false);
+});
+
+test('variables: plazo doble dudoso sólo en el escenario probable', () => {
+  const r = calcularConEscenarios({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    modificadores: [{ nombre: 'Plazo doble', multiplicar: 2, estado: 'por-confirmar' }],
+  });
+  assert.equal(r.seguro.vence, '2026-11-06');
+  assert.equal(r.probable.vence, '2026-11-11');
+  assert.equal(r.presentarA, '2026-11-06');
+  assert.match(r.dudas.map((d) => d.motivo).join(' '), /Plazo doble/);
+});
+
+test('variables: una suspensión cerrada detiene el plazo', () => {
+  const r = calcularPlazo({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    suspensiones: [{ desde: '2026-11-05', hasta: '2026-11-10', motivo: 'Incidente de previo y especial pronunciamiento' }],
+  });
+  // corre 4 (1); suspendido del 5 al 10; corre 11 (2), 12 (3)
+  assert.equal(r.vence, '2026-11-12');
+  assert.ok(r.pasos.some((p) => p.tipo === 'inhabil' && p.motivos.some((m) => m.clase === 'suspension')));
+});
+
+test('variables: una suspensión abierta deja el plazo detenido y dice cuánto falta', () => {
+  const r = calcularConEscenarios({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    suspensiones: [{ desde: '2026-11-05', hasta: null, motivo: 'Fallecimiento del interesado' }],
+  });
+  assert.equal(r.presentarA, null);
+  assert.equal(r.suspendido.desde, '2026-11-05');
+  assert.equal(r.suspendido.corridos, 1);
+  assert.equal(r.suspendido.faltan, 2);
+});
+
+test('variables: suspensión «hasta un año» con tope', () => {
+  const r = calcularPlazo({
+    notificacion: '2026-11-02', plazo: { dias: 3, tipoDias: 'habiles' }, computo, calendario: cal,
+    suspensiones: [{ desde: '2026-11-05', hasta: null, topeMeses: 12, motivo: 'Incapacidad decretada' }],
+  });
+  // suspendido del 5-nov-2026 al 4-nov-2027; corre el 5-nov-2027 (vie) y el 8-nov-2027 (lun)
+  assert.equal(mismoDiaMeses('2026-11-05', 12), '2027-11-05');
+  assert.equal(r.vence, '2027-11-08');
+});
+
+test('variables: plazos por mes y por año, fecha a fecha', () => {
+  // 31 de enero + 1 mes: no existe el 31 de febrero → primer día hábil de marzo (2027-03-01, lunes)
+  assert.deepEqual(sumarMesesFechaAFecha('2027-01-31', 1, cal), { fecha: '2027-03-01', prorrogado: true });
+  const r = calcularPlazo({
+    notificacion: '2021-03-12', plazo: { dias: 5, tipoDias: 'anios' }, computo, calendario: cal,
+  });
+  // surte lun 15-mar-2021; inicia mar 16; 5 años → lun 16-mar-2026
+  assert.equal(r.inicio, '2021-03-16');
+  assert.equal(r.vence, '2026-03-16');
+});
+
+test('variables: plazo en años que vence en inhábil se recorre', () => {
+  const r = calcularPlazo({
+    notificacion: '2021-01-07', plazo: { dias: 1, tipoDias: 'anios' }, computo, calendario: cal,
+  });
+  // surte vie 8; inicia sáb 9-ene-2021; vence dom 9-ene-2022 → se recorre al lun 10
+  assert.equal(r.vence, '2022-01-10');
+  assert.ok(r.pasos.some((p) => p.tipo === 'recorre'));
+});
+
+test('variables: cómputo «a partir del día» (corre el mismo día)', () => {
+  const r = calcularPlazo({
+    notificacion: '2026-11-02', plazo: { dias: 2, tipoDias: 'habiles' },
+    computo: { surte: 'mismo-dia', corre: 'mismo-dia' }, calendario: cal,
+  });
+  assert.equal(r.inicio, '2026-11-02');
+  assert.equal(r.vence, '2026-11-03');
+});
