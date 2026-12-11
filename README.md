@@ -63,7 +63,11 @@ El lector de reglas funciona sin conexión. Para PDFs escaneados y fotos, el ser
 
 ```bash
 ant auth login   # o define ANTHROPIC_API_KEY
+# o toma SÓLO esa llave de un .env que ya tengas fuera del repo:
+node server.mjs --llaves=C:\ruta\a\tu\.env
 ```
+
+La llave nunca se guarda en el proyecto. Para probarlo hay un acuerdo **ficticio** en PDF en `public/demo/acuerdo-ficticio-tfja.pdf` (también en `http://localhost:4173/demo/acuerdo-ficticio-tfja.pdf`): arrástralo al lector.
 
 ## Cómo está hecho
 

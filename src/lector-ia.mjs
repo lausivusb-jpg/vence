@@ -98,7 +98,9 @@ export async function leerConIA({ base64, tipo, nombre }) {
   } catch (error) {
     if (error instanceof Anthropic.AuthenticationError) throw new ErrorDeLector('Las credenciales de Claude no son válidas.', 503);
     if (error instanceof Anthropic.RateLimitError) throw new ErrorDeLector('Claude está saturado; intenta en un momento.', 503);
-    if (error instanceof Anthropic.BadRequestError) throw new ErrorDeLector(`Claude no aceptó el documento: ${error.message}`, 400);
+    if (error instanceof Anthropic.BadRequestError) {
+      throw new ErrorDeLector(`Claude no aceptó la petición (revisa el documento o el saldo de la cuenta del API). Detalle: ${error.message}`, 400);
+    }
     if (error instanceof Anthropic.APIConnectionError) throw new ErrorDeLector('No hay conexión con Claude.', 503);
     if (error instanceof Anthropic.APIError) throw new ErrorDeLector(`Error de Claude (${error.status}).`, 502);
     throw error;

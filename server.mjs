@@ -3,11 +3,26 @@
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { extname, join, normalize, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { leerAcuerdo } from './src/lector.js';
 import { leerConIA, iaDisponible, ErrorDeLector } from './src/lector-ia.mjs';
+
+// `node server.mjs --llaves=C:\ruta\.env` toma SÓLO ANTHROPIC_API_KEY de un archivo .env que ya exista
+// fuera del repositorio. La llave nunca se escribe en el proyecto.
+const argLlaves = process.argv.find((a) => a.startsWith('--llaves='));
+if (argLlaves && !process.env.ANTHROPIC_API_KEY) {
+  try {
+    const linea = readFileSync(argLlaves.slice('--llaves='.length), 'utf8')
+      .split(/\r?\n/)
+      .find((l) => /^\s*ANTHROPIC_API_KEY\s*=/.test(l));
+    if (linea) process.env.ANTHROPIC_API_KEY = linea.split('=').slice(1).join('=').trim().replace(/^['"]|['"]$/g, '');
+  } catch (error) {
+    console.error('No pude leer el archivo de llaves:', error.message);
+  }
+}
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const PUERTO = Number(process.env.PORT) || 4173;
