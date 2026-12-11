@@ -43,6 +43,8 @@ Cada texto se copió por script del PDF oficial y se cotejó; nada se tecleó a 
 - Código Fiscal de la Federación (DOF 09-04-2026) y Ley Hacendaria Municipal para el Estado de Guanajuato (P.O. 08-07-2026).
 - Acuerdo SS/2/2026 del Pleno General del TFJA (DOF 12-01-2026); calendario de vacaciones de los Juzgados de Distrito 2026 (Órgano de Administración Judicial) y artículo 16 Decies del Acuerdo General del CJF (DOF 07-09-2023); Circular 004/JAM LEÓN/2026 (P.O. 27-02-2026).
 
+Además, todas las reglas pasaron por un **careo con GPT-6.2**: seis errores reales detectados, verificados contra la fuente oficial y corregidos (acta en `docs/careo-gpt-2026-12-11.md`).
+
 `npm test` corre una **compuerta de datos**: falla si cualquier plazo, forma de cómputo, suspensión, incidente, día inhábil o regla de prescripción no trae artículo, texto literal, página y enlace a una fuente oficial.
 
 ## Cómo correrlo

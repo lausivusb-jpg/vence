@@ -36,7 +36,7 @@
       },
       "suspensiones": {
         "permitidas": true,
-        "etiqueta": "Procedimiento administrativo de ejecución suspendido, o domicilio abandonado o mal señalado"
+        "etiqueta": "Procedimiento administrativo de ejecución suspendido, o el contribuyente desocupó su domicilio fiscal sin presentar el aviso de cambio o lo señaló de manera incorrecta"
       },
       "estado": "verificado",
       "citas": [

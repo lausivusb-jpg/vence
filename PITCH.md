@@ -12,7 +12,7 @@ Abre la demo en `http://localhost:4173/?hoy=2026-12-11` (o sin `?hoy` para usar 
 
 **[0:35–1:10] Demostración**
 1. Abro el asunto de *Comercializadora Ejemplo*: Juzgado Cuarto, **vence el 11 de enero**. Cambio el juzgado al Tercero: **23 de diciembre**. La cuenta enseña por qué, con el calendario oficial del Órgano de Administración Judicial enlazado.
-2. **Leer acuerdo** → «TFJA · contestación». Vence entiende la actuación, enseña la frase literal y propone la ampliación: **18 de enero de 2027**, porque el TFJA cerró del 14 de diciembre al 1 de enero (Acuerdo SS/2/2026).
+2. **Leer acuerdo** → «TFJA · contestación». Vence entiende la actuación, enseña la frase literal y propone la ampliación: **19 de enero de 2027**. El TFJA cerró del 14 de diciembre al 1 de enero (Acuerdo SS/2/2026) y la notificación por Boletín surte al segundo día hábil (art. 65): surte el 5 de enero. Si rige todavía el tercer día (transitorio Tercero), sería el 20, y Vence lo avisa.
 3. Enseño las variables: el **plazo doble** de León cuando el acto no dijo el medio de defensa; un **incidente** de nulidad de notificaciones que, al promoverse, **suspende el juicio**; la **suspensión «hasta un año»** por fallecimiento.
 4. **Prescripción y caducidad** → «crédito fiscal municipal en Guanajuato». Exigible desde el 14 de agosto de 2020, con un requerimiento de pago notificado el 20 de febrero de 2023: se consuma el **lunes 21 de febrero de 2028** (la interrupción reinicia los cinco años y el domingo 20 se recorre al día hábil siguiente).
 
@@ -41,3 +41,6 @@ Los asuntos viven en el navegador del despacho. Sólo el lector con IA envía el
 
 **¿Lo empezaron antes del hackathon?**
 No. El repositorio nace el día del arranque y el historial de commits lo muestra paso a paso. Trajimos lo que sabemos de litigio; el código, los datos y las reglas se escribieron y verificaron durante el evento.
+
+**¿Cómo saben que no se equivocaron?**
+Sometimos todas las reglas a un careo con otra IA (GPT-6.2), con reglas simétricas: nada sin cita textual. Encontró seis errores reales; el más grave, que en la vía sumaria federal la nulidad de notificaciones es de tres días y no de cinco. Cada uno lo verificamos contra el texto oficial antes de corregirlo, y el acta está en el repositorio (`docs/careo-gpt-2026-12-11.md`).

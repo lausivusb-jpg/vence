@@ -86,6 +86,30 @@ test('variables: plazo en años que vence en inhábil se recorre', () => {
   assert.ok(r.pasos.some((p) => p.tipo === 'recorre'));
 });
 
+test('variables: surte al segundo o al tercer día hábil (Boletín Jurisdiccional)', () => {
+  // Publicación el viernes 6-nov-2026: hábiles siguientes lun 9 (1.º), mar 10 (2.º), mié 11 (3.º).
+  const base = { notificacion: '2026-11-06', plazo: { dias: 1, tipoDias: 'habiles' }, calendario: cal };
+  const segundo = calcularPlazo({ ...base, computo: { surte: 'segundo-dia-habil-siguiente' } });
+  assert.equal(segundo.surte, '2026-11-10');
+  assert.equal(segundo.vence, '2026-11-11');
+  const r = calcularConEscenarios({ ...base, computo: { surte: { seguro: 'segundo-dia-habil-siguiente', probable: 'tercer-dia-habil-siguiente' } } });
+  assert.equal(r.presentarA, '2026-11-11');
+  assert.equal(r.probable.vence, '2026-11-12');
+});
+
+test('variables: constancia electrónica en día inhábil surte el día hábil siguiente', () => {
+  const sabado = calcularPlazo({
+    notificacion: '2026-11-07', plazo: { dias: 1, tipoDias: 'habiles' }, computo: { surte: 'mismo-dia-o-habil-siguiente' }, calendario: cal,
+  });
+  assert.equal(sabado.surte, '2026-11-09'); // lunes
+  assert.equal(sabado.vence, '2026-11-10');
+  const lunes = calcularPlazo({
+    notificacion: '2026-11-09', plazo: { dias: 1, tipoDias: 'habiles' }, computo: { surte: 'mismo-dia-o-habil-siguiente' }, calendario: cal,
+  });
+  assert.equal(lunes.surte, '2026-11-09');
+  assert.equal(lunes.vence, '2026-11-10');
+});
+
 test('variables: cómputo «a partir del día» (corre el mismo día)', () => {
   const r = calcularPlazo({
     notificacion: '2026-11-02', plazo: { dias: 2, tipoDias: 'habiles' },

@@ -36,7 +36,8 @@ const revisarCita = (cita, donde) => {
   assert.ok(reglas.fuentes[cita.fuente], `${donde}: fuente desconocida ${cita.fuente}`);
   assert.ok(cita.articulo, `${donde}: falta el artículo`);
   assert.ok(typeof cita.texto === 'string' && cita.texto.length > 20, `${donde}: falta el texto literal`);
-  assert.ok(Number.isInteger(cita.pagina) && cita.pagina > 0, `${donde}: falta la página del PDF`);
+  // Una ley se ancla a la página del PDF; una tesis, a su registro digital en el Semanario.
+  assert.ok((Number.isInteger(cita.pagina) && cita.pagina > 0) || /^\d{6,8}$/.test(cita.registro ?? ''), `${donde}: falta la página del PDF o el registro`);
 };
 
 test('datos: fecha de verificación y ordenamientos con enlace oficial', () => {

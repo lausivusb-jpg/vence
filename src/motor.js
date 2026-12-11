@@ -15,6 +15,11 @@ import { sumarDias, iso, aFecha } from './fechas.js';
 import { esInhabil, motivosQueCuentan } from './calendario.js';
 
 const LEJANO = '9999-12-31';
+const HABILES_PARA_SURTIR = {
+  'dia-habil-siguiente': 1,
+  'segundo-dia-habil-siguiente': 2,
+  'tercer-dia-habil-siguiente': 3,
+};
 const TOPE_ITERACIONES = 20000;
 
 function lecturaDeSurte(computo, escenario) {
@@ -108,13 +113,31 @@ export function calcularPlazo({
     surte = notificacion;
   } else if (lectura === 'dia-siguiente') {
     surte = sumarDias(notificacion, 1);
-  } else if (lectura === 'dia-habil-siguiente') {
-    let f = sumarDias(notificacion, 1);
+  } else if (HABILES_PARA_SURTIR[lectura]) {
+    // Surte el primer, segundo o tercer día hábil siguiente a la notificación.
+    const n = HABILES_PARA_SURTIR[lectura];
+    let f = notificacion;
+    let habiles = 0;
+    let vueltas = 0;
+    while (habiles < n) {
+      f = sumarDias(f, 1);
+      if (inhabil(f)) {
+        const m = motivos(f);
+        if (m.some((x) => x.abierta)) return { ...base, surte: null, suspendido: { desde: f, corridos: 0, faltan: dias } };
+        pasos.push({ fecha: f, tipo: 'inhabil', fase: 'surte', motivos: m });
+      } else {
+        habiles += 1;
+        if (habiles < n) pasos.push({ fecha: f, tipo: 'espera-surte', n: habiles });
+      }
+      if (++vueltas > TOPE_ITERACIONES) throw new Error('El calendario no deja ningún día hábil.');
+    }
+    surte = f;
+  } else if (lectura === 'mismo-dia-o-habil-siguiente') {
+    // Surte el mismo día si es hábil; si es inhábil, el día hábil siguiente.
+    let f = notificacion;
     let vueltas = 0;
     while (inhabil(f)) {
-      const m = motivos(f);
-      if (m.some((x) => x.abierta)) return { ...base, surte: null, suspendido: { desde: f, corridos: 0, faltan: dias } };
-      pasos.push({ fecha: f, tipo: 'inhabil', fase: 'surte', motivos: m });
+      if (f !== notificacion) pasos.push({ fecha: f, tipo: 'inhabil', fase: 'surte', motivos: motivos(f) });
       f = sumarDias(f, 1);
       if (++vueltas > TOPE_ITERACIONES) throw new Error('El calendario no deja ningún día hábil.');
     }

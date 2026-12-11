@@ -266,6 +266,10 @@ function tarjeta(a, c) {
 
 function enlaceCita(cita) {
   if (!cita?.fuente) return '';
+  if (cita.registro) {
+    const url = `https://sjf2.scjn.gob.mx/detalle/tesis/${encodeURIComponent(cita.registro)}`;
+    return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(cita.articulo)}</a>`;
+  }
   const f = estado.reglas.fuentes[cita.fuente];
   const nombre = f?.corto ?? cita.fuente;
   const etiqueta = /^Transitorio/.test(cita.articulo)
@@ -309,6 +313,9 @@ function cuentaHtml(calc) {
       return `<li><div class="tipo">${titulo}${g.tambienSurte ? ' · surte efectos el mismo día' : ''}</div><div class="cuando">${esc(fechaLarga(g.desde))}</div></li>`;
     }
     if (g.tipo === 'surte') return `<li class="surte"><div class="tipo">Surte efectos</div><div class="cuando">${esc(fechaLarga(g.desde))}</div></li>`;
+    if (g.tipo === 'espera-surte') {
+      return `<li><div class="tipo">${g.n === 1 ? 'Primer' : 'Segundo'} día hábil después de la notificación: todavía no surte efectos</div><div class="cuando">${esc(fechaLarga(g.desde))}</div></li>`;
+    }
     if (g.tipo === 'inhabil') {
       const dudoso = g.motivos.some((m) => m.estado === 'por-confirmar');
       return `<li class="inhabil${dudoso ? ' duda-dia' : ''}"><div class="tipo">No corre${g.cuantos > 1 ? ` · ${g.cuantos} días` : ''}</div>
@@ -391,6 +398,12 @@ function variablesHtml(a, c) {
   const { proc } = c;
   const formas = formasDe(proc, p.def);
   const campos = [];
+  if (p.def.variantes?.length > 1) {
+    campos.push(`<label class="campo">Supuesto<select data-var="variante">${p.def.variantes.map((id) => {
+      const d = estado.reglas.plazos[id];
+      return `<option value="${esc(id)}"${id === a.plazo.id ? ' selected' : ''}>${esc(d.actuacion)} (${esc(nombreDias(d))})</option>`;
+    }).join('')}</select></label>`);
+  }
   campos.push(`<label class="campo">Fecha de notificación<input type="date" data-var="notificacion" value="${esc(a.plazo.notificacion)}"></label>`);
   if (formas.length > 1) {
     campos.push(`<label class="campo">Forma de notificación o cómputo<select data-var="forma">${formas.map((f) => `<option value="${esc(f.id)}"${f.id === p.forma?.id ? ' selected' : ''}>${esc(f.nombre)}</option>`).join('')}</select></label>`);
@@ -413,6 +426,7 @@ function variablesHtml(a, c) {
     <div class="variables">
       <div class="fila">${campos.join('')}</div>
       ${mods ? `<div class="checks">${mods}</div>` : ''}
+      ${(p.def.sinPlazo ?? []).map((s) => `<p class="ayuda">⚠ ${esc(s.nombre)} · ${enlaceCita(s.cita)}</p>`).join('')}
       ${interrupcion}
       <div class="suspensiones">
         <div class="fuente"><strong>Suspensiones del plazo</strong></div>
@@ -527,6 +541,11 @@ function cambiarVariable(el) {
   actualizar(a, (x) => {
     if (v === 'notificacion' && esIsoValida(el.value)) x.plazo.notificacion = el.value;
     if (v === 'forma') x.plazo.forma = el.value;
+    if (v === 'variante' && estado.reglas.plazos[el.value]) {
+      x.plazo.id = el.value;
+      delete x.plazo.forma;
+      x.plazo.modificadores = [];
+    }
     if (v === 'organo') {
       const proc = procedimiento(x.procedimiento);
       const o = proc.organos.find((y) => y.nombre === el.value);

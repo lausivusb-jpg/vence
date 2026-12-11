@@ -469,12 +469,12 @@
     {
       "id": "tfja",
       "nombre": "Salas Regionales del Tribunal Federal de Justicia Administrativa",
-      "nota": "Cargados del Acuerdo SS/2/2026: los fines de semana y del 14 de diciembre de 2026 al 1 de enero de 2027. Los demás días inhábiles de 2026 y el calendario de 2027 no están cargados: Vence los cuenta como hábiles. Que la Oficialía de Partes reciba promociones en vacaciones (Acuerdo SS/20/2026) no vuelve hábiles esos días: la guardia no habilita (LFPCA, artículo 74, fracción II).",
+      "nota": "Cargado el calendario completo de 2026 del Acuerdo SS/2/2026 y el 1 de enero de 2027. El de 2027 aún no se publica: Vence cuenta esos días como hábiles. Que la Oficialía reciba promociones en vacaciones no vuelve hábiles esos días: la guardia no habilita (LFPCA, artículo 74, fracción II).",
       "fuentes": {
         "ss2": {
           "nombre": "Acuerdo SS/2/2026 del Pleno General del TFJA (DOF 12-01-2026), punto PRIMERO",
           "url": "https://dof.gob.mx/nota_detalle.php?codigo=5778118&fecha=12/01/2026",
-          "texto": "PRIMERO.- Se declaran inhábiles los días sábados y domingos, además de los que se indican a continuación: [...] DICIEMBRE | Lunes 14, del Martes 15 al Jueves 31 (segundo periodo vacacional) y Viernes 1° de enero de 2027",
+          "texto": "PRIMERO.- Se declaran inhábiles los días sábados y domingos, además de los que se indican a continuación: Mes Día FEBRERO Lunes 2 (en conmemoración del 5 de febrero) MARZO Lunes 16 (en conmemoración del 21 de marzo, día del Benemérito de las Américas) ABRIL Miércoles 1°, Jueves 2 y Viernes 3 MAYO Viernes 1°, Lunes 4 y Martes 5 JULIO Lunes 13, Martes 14, y del Miércoles 15 al Viernes 31 (primer periodo vacacional) AGOSTO Viernes 28 (en conmemoración del 27 de agosto, día del empleado del Tribunal Federal de Justicia Administrativa) SEPTIEMBRE Lunes 14, Martes 15 y Miércoles 16 OCTUBRE Lunes 12 NOVIEMBRE Lunes 2 y Lunes 16 (en conmemoración del 20 de noviembre) DICIEMBRE Lunes 14, del Martes 15 al Jueves 31 (segundo periodo vacacional) y Viernes 1° de enero de 2027",
           "pagina": 387
         },
         "lfpca74": {
@@ -516,6 +516,133 @@
           "tipo": "dia",
           "fecha": "2027-01-01",
           "motivo": "Suspensión de labores (1 de enero de 2027)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-02-02",
+          "motivo": "Suspensión de labores (5 de febrero)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-03-16",
+          "motivo": "Suspensión de labores (21 de marzo)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-04-01",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-04-02",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-04-03",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-05-01",
+          "motivo": "Suspensión de labores (1 de mayo)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-05-04",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-05-05",
+          "motivo": "Suspensión de labores (5 de mayo)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-07-13",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-07-14",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-08-28",
+          "motivo": "Día del empleado del TFJA",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-09-14",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-09-15",
+          "motivo": "Suspensión de labores",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-09-16",
+          "motivo": "Suspensión de labores (16 de septiembre)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-10-12",
+          "motivo": "Suspensión de labores (12 de octubre)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-11-02",
+          "motivo": "Suspensión de labores (2 de noviembre)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "dia",
+          "fecha": "2026-11-16",
+          "motivo": "Suspensión de labores (20 de noviembre)",
+          "estado": "verificado",
+          "fuente": "ss2"
+        },
+        {
+          "tipo": "rango",
+          "desde": "2026-07-15",
+          "hasta": "2026-07-31",
+          "motivo": "Primer periodo vacacional del TFJA",
           "estado": "verificado",
           "fuente": "ss2"
         }
