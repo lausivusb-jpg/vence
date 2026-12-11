@@ -52,7 +52,7 @@ Requiere Node.js 20 o superior.
 ```bash
 npm install
 npm start        # http://localhost:4173
-npm test         # 38 pruebas: motor, variables, prescripción, lector, calendario y compuerta de datos
+npm test         # 39 pruebas: motor, variables, prescripción, lector, calendario y compuerta de datos
 ```
 
 Para fijar la fecha de la demostración: `http://localhost:4173/?hoy=2026-12-11`.
