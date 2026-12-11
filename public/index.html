@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vence · plazos y etapas del despacho</title>
+  <meta name="description" content="Tablero de plazos y etapas para el despacho litigante: lee el acuerdo, enseña su cuenta y usa el calendario de cada órgano.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M18 34l9 9 19-21' stroke='white' stroke-width='7' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="22" height="22"><path d="M14 34l11 11 25-27" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <div>
+        <h1>Vence</h1>
+        <p>Que no se te venza ningún plazo</p>
+      </div>
+    </div>
+    <div class="hoy" id="hoy"></div>
+    <nav class="acciones" aria-label="Acciones">
+      <button class="btn primario" data-accion="leer">Leer acuerdo</button>
+      <button class="btn" data-accion="nuevo">Nuevo asunto</button>
+      <button class="btn fantasma" data-accion="fuentes">Fuentes</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="resumen" class="resumen" aria-label="Resumen"></section>
+    <section id="lista" class="lista" aria-label="Asuntos"></section>
+    <p class="pie">
+      Los asuntos de demostración son <strong>ficticios</strong>. Cada regla de plazo y cada día inhábil lleva su fuente oficial;
+      lo que no se pudo verificar se marca con ⚠ y Vence te da la fecha más temprana.
+      <button class="enlace" data-accion="restablecer">Restablecer la demostración</button>
+    </p>
+  </main>
+
+  <dialog id="dlg-detalle" class="panel"></dialog>
+  <dialog id="dlg-leer" class="panel"></dialog>
+  <dialog id="dlg-nuevo" class="panel"></dialog>
+  <dialog id="dlg-fuentes" class="panel ancho"></dialog>
+  <dialog id="dlg-cliente" class="panel"></dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
